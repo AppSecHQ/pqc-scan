@@ -1,0 +1,36 @@
+{
+  "bearer": {
+    "version": "2.1.3",
+    "sha256": {
+      "linux_amd64": "974d4ad7bb71bc578675684d444e345e8fbad91c85557aac035406ef5cc04c68",
+      "linux_arm64": "93e340650311d4129689a25e7063dd146bcda2e33d22adf15ffba5fc8b112260"
+    }
+  },
+  "pqc_rules": {
+    "repo": "Bearer/pqc-rules",
+    "commit": "a714adde37af44d12173908eb8e320730a2a674b",
+    "mapping_sha256": "e0e1efa45dcf44490d402248cf8a086952725369bb0be1d26ea5ef4885d9777d"
+  },
+  "bearer_rules": {
+    "repo": "Bearer/bearer-rules",
+    "version": "v0.48.4",
+    "sha256": {
+      "go": "0d406d5295d3bcc408c856ba80a2fcfb29e28e3f316afb68d0d3bc2aab103643",
+      "java": "0b0c2ccfd10fa2b8d9df792274dc162fa9b058614bf2203449817c0ab5ee4bc3",
+      "javascript": "08c12673a8bdcf0cb0332aac93c1657baba1d2d27503e954f564268f76482688",
+      "php": "4197647742328a32c0b4cd00feaa33ff125cf41ce8842369523346a722411ab0",
+      "python": "771bf56a12e6abbf36549174f32b93d83244e879dc36247e2281f9e755cc6208",
+      "ruby": "86dd93dd2fe0ab95cc5bafd0ab4722aa60733c8722774b2029e4b1f81b42dfa0"
+    }
+  },
+  "cbomkit_action": {
+    "image": "ghcr.io/cbomkit/cbomkit-action@sha256:7dfc905c614549fdb630d41a33b34a039af7f60c982501c6d74dfc63ef700512",
+    "version": "edge@7dfc905c6145"
+  },
+  "cbomkit_theia": {
+    "image": "ghcr.io/cbomkit/cbomkit-theia@sha256:46a72eadc9849b919fc4c72e1c851f9783e03c35db8fad49ba99341ac97f8dea",
+    "version": "1.1.2"
+  },
+  "base_image": "eclipse-temurin@sha256:d8c4be3c3bfbb003cf84ce7ad32dd73533cee8f21bd8a0a1f9a38eaddcdfd443",
+  "cyclonedx_spec": "1.6"
+}

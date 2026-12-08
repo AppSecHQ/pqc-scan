@@ -1,0 +1,5 @@
+*
+!requirements.txt
+!pqcscan/**
+!scripts/fetch_tools.py
+**/__pycache__

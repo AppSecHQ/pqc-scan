@@ -1,0 +1,26 @@
+name: Report removal request
+description: Ask for a published report about your repository to be taken down
+title: "[Removal] "
+labels: ["report-removal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If you own or maintain a repository that was scanned and want its report removed, tell us which one.
+        A maintainer will remove the report from the `reports` branch. See SECURITY.md for the process.
+
+  - type: input
+    id: repo_url
+    attributes:
+      label: Repository URL
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Your relationship to the repository, and anything else that helps.
+    validations:
+      required: false

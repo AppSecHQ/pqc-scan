@@ -1,0 +1,71 @@
+# Maintainer guide
+
+## One-time repository setup
+
+1. **Labels.** Create these labels (the workflows add and remove them, and `scan-request` must exist for the
+   issue form to apply it):
+
+   ```bash
+   for label in scan-request awaiting-approval scanning scan-completed scan-failed scan-rejected report-removal; do
+     gh label create "$label" --repo AppSecHQ/pqc-scan --force
+   done
+   ```
+
+2. **Actions permissions.** Settings → Actions → General → Workflow permissions: leave the default at
+   *Read repository contents*. Each workflow asks for what it needs.
+3. **Private vulnerability reporting.** Settings → Code security → enable *Private vulnerability reporting*, so
+   the link in `SECURITY.md` works.
+4. **Branch protection for `main`.** Require pull requests and the *CI* checks. The pipeline always runs the
+   workflows and engine from the default branch, so whoever can push to `main` controls the pipeline.
+5. **Leave the `reports` branch unprotected**, or allow `github-actions[bot]` to push to it. The Scan workflow
+   creates it on the first report.
+
+No secrets or personal access tokens are needed.
+
+## Handling a request
+
+1. The bot's triage comment shows the repository, the exact commit, the size, and the language coverage. Read it.
+2. Comment `/approve` to scan, or `/reject <reason>` to decline. The command must be the first line of the
+   comment. Only repository admins can use them.
+3. If the requester edits the issue after triage, wait for the new triage comment before approving. The pipeline
+   refuses an approval that predates an edit.
+4. If a scan fails, the bot says so and links the run. Comment `/rescan` to try again.
+
+Reasons to decline: the repository is not source code, the request is spam, the coverage table says the report
+would be empty, or the owner has asked not to be scanned.
+
+## Removing a report
+
+```bash
+git fetch origin reports && git switch reports
+git rm -r reports/<owner>/<repo>
+git commit -m "Remove report for <owner>/<repo> at the owner's request"
+git push origin reports
+```
+
+Then close the removal request and the original scan request. To remove it from history as well, rewrite the
+`reports` branch; it holds only generated files.
+
+## Updating a pinned tool
+
+Everything external is pinned in `pqcscan/data/tools.lock.json`.
+
+| To update | Change | Then |
+|---|---|---|
+| Bearer CLI | `bearer.version` and both `sha256` values, from the release's `checksums.txt` | |
+| pqc-rules | `pqc_rules.commit`; copy the new `mapping.csv` to `pqcscan/data/pqc-rules-mapping.csv`; set `mapping_sha256` | If a finding family was added, describe it in `pqcscan/data/families.yml` |
+| Bearer's default rules | `bearer_rules.version` and the six `sha256` values | |
+| CBOMkit, theia, base image | The image reference with its new `@sha256:` digest, and `version` | |
+| GitHub Actions | The commit SHA and the version comment in each workflow | |
+| Python dependencies | Regenerate `requirements.txt` and `requirements-dev.txt` with `pip-compile --generate-hashes` | |
+
+After any change: `scripts/build-image.sh`, then `python -m pytest` and `python -m pytest -m integration`. If the
+tools now report something different for `tests/fixtures/sample-app`, the integration test says so; check the
+difference is intended, then update the expectations and re-record `tests/fixtures/sample-raw` from a
+`--keep-raw` run.
+
+## Changing the risk policy
+
+`pqcscan/data/crypto-risk.yml` decides the risk class of every asset. Rules are tried in order. Add a case to
+`test_classify_name` in `tests/test_cbom.py` for anything you change, and raise `version` so reports record
+which policy classified them.

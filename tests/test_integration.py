@@ -1,0 +1,111 @@
+"""Runs the real scanners in the container image against tests/fixtures/sample-app.
+
+Needs Docker and a built image (scripts/build-image.sh). Select with ``pytest -m integration``.
+"""
+
+import json
+import os
+import shutil
+import subprocess
+
+import pytest
+
+from pqcscan.cbom.validate import bom_errors
+
+from .conftest import FIXTURES
+
+pytestmark = pytest.mark.integration
+
+IMAGE = os.environ.get("PQCSCAN_IMAGE", "pqc-scan:local")
+SAMPLE_APP = FIXTURES / "sample-app"
+
+# What Bearer + pqc-rules must report for the sample app: (rule, file, line).
+EXPECTED_FINDINGS = {
+    ("go_pqc_key_generation", "go/main.go", 15),
+    ("go_pqc_key_generation", "go/main.go", 16),
+    ("go_pqc_tls_max_version", "go/main.go", 19),
+    ("java_pqc_key_generation", "java/src/main/java/demo/App.java", 13),
+    ("java_pqc_signature", "java/src/main/java/demo/App.java", 17),
+    ("javascript_pqc_key_agreement", "js/app.js", 5),
+    ("javascript_pqc_jwt_algorithm", "js/app.js", 10),
+    ("javascript_pqc_key_generation", "js/app.js", 14),
+    ("php_pqc_key_generation", "php/app.php", 5),
+    ("php_pqc_signature", "php/app.php", 10),
+    ("python_pqc_key_generation", "python/app.py", 8),
+    ("python_pqc_key_generation", "python/app.py", 9),
+    ("python_pqc_key_agreement", "python/app.py", 14),
+    ("python_pqc_signature", "python/app.py", 18),
+    ("ruby_pqc_key_generation", "ruby/app.rb", 5),
+    ("ruby_pqc_signature", "ruby/app.rb", 9),
+}
+
+
+@pytest.fixture(scope="module")
+def report(tmp_path_factory):
+    if shutil.which("docker") is None:
+        pytest.skip("docker is not available")
+    out = tmp_path_factory.mktemp("report")
+    out.chmod(0o777)
+    cmd = [
+        "docker", "run", "--rm",
+        "--network", "none",
+        "--read-only", "--tmpfs", "/tmp:exec,size=2g",
+        "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
+        "--user", f"{os.getuid()}:{os.getgid()}",
+        "-v", f"{SAMPLE_APP}:/src:ro",
+        "-v", f"{out}:/out",
+        IMAGE, "run", "/src", "--out", "/out", "--keep-raw", "/out/raw",
+    ]  # fmt: skip
+    result = subprocess.run(cmd, capture_output=True, text=True, timeout=900, check=False)
+    assert result.returncode == 0, result.stdout + result.stderr
+    return out
+
+
+def load(report, name):
+    return json.loads((report / name).read_text())
+
+
+def test_every_scanner_ran_offline_in_the_locked_down_container(report):
+    statuses = {s["name"]: s["status"] for s in load(report, "summary.json")["scanners"]}
+    assert statuses == {"bearer-pqc": "ok", "bearer-weak": "ok", "cbomkit": "ok", "theia": "ok"}
+
+
+def test_pqc_findings_match_the_sample_app(report):
+    found = {(f["rule_id"], f["path"], f["line"]) for f in load(report, "pqc-findings.json")["findings"]}
+    assert found == EXPECTED_FINDINGS
+
+
+def test_cbom_is_valid_and_merges_all_three_sources(report):
+    cbom = load(report, "cbom.cdx.json")
+    assert bom_errors(cbom) == []
+    detectors = {}
+    for component in cbom["components"]:
+        key = (component["name"], component["cryptoProperties"]["assetType"])
+        detectors[key] = {p["value"] for p in component["properties"] if p["name"] == "pqcscan:detector"}
+    assert detectors[("RSA-2048", "algorithm")] >= {"cbomkit", "bearer-pqc-rules"}
+    assert detectors[("MD5", "algorithm")] >= {"cbomkit", "bearer-rules"}  # Java, Python, Go via CBOMkit; the rest via rules
+    assert detectors[("ECDH", "algorithm")] == {"bearer-pqc-rules"}  # JavaScript: only a rule match can see it
+    assert detectors[("pqc-scan-test-fixture.invalid", "certificate")] == {"cbomkit-theia"}
+    assert detectors[("RSA-2048", "related-crypto-material")] == {"cbomkit-theia"}  # the key file
+    assert detectors[("TLSv1.2", "protocol")] == {"bearer-pqc-rules"}
+
+
+def test_key_material_is_never_extracted(report):
+    published = "".join(p.read_text() for p in report.iterdir() if p.is_file())
+    key_body = (SAMPLE_APP / "certs" / "test-only-key.pem").read_text().splitlines()[1]
+    assert key_body not in published and "BEGIN" not in published
+
+
+def test_coverage_statement_names_what_was_not_read(report):
+    coverage = load(report, "summary.json")["coverage"]
+    assert next(r for r in coverage["languages"] if r["name"] == "Rust")["scanners"] == []
+    assert "| Rust |" in (report / "report.md").read_text()
+
+
+def test_recorded_fixture_is_current(report):
+    """tests/fixtures/sample-raw is this scan's raw output, recorded. Fail when the tools start to disagree with it."""
+    recorded = json.loads((FIXTURES / "sample-raw" / "bearer-pqc.json").read_text())
+    fresh = json.loads((report / "raw" / "bearer-pqc.json").read_text())
+    def key(doc):
+        return sorted((f["id"], f["filename"], f["line_number"]) for group in doc.values() for f in group)
+    assert key(recorded) == key(fresh)

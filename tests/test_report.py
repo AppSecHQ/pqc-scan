@@ -1,0 +1,176 @@
+import json
+import re
+from datetime import datetime, timezone
+
+import pytest
+
+from pqcscan.cbom.validate import bom_errors
+from pqcscan.cli import main
+from pqcscan.report import build_report
+
+from .conftest import FIXTURES, HOSTILE, SHA, bearer_finding, crypto_component, write_raw
+
+NOW = datetime(2026, 12, 6, 12, 0, tzinfo=timezone.utc)
+SAMPLE_RAW = FIXTURES / "sample-raw"
+FILES = {"report.md", "comment.md", "summary.json", "cbom.cdx.json", "pqc.sarif", "pqc-findings.json", "scan-meta.json"}
+
+
+def load(out, name):
+    return json.loads((out / name).read_text())
+
+
+def test_sample_app_report(tmp_path):
+    """The recorded scanner output for tests/fixtures/sample-app, through the whole report stage."""
+    out = tmp_path / "report"
+    links = {"report": f"https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/o/r/{SHA}", "run": "https://github.com/AppSecHQ/pqc-scan/actions/runs/1"}
+    summary = build_report(SAMPLE_RAW, out, slug="o/r", sha=SHA, links=links, now=NOW)
+
+    assert {p.name for p in out.iterdir()} == FILES
+    assert summary["pqc"]["total"] == 16
+    assert summary["pqc"]["by_severity"] == {"high": 2, "medium": 14}
+    assert [r["family"] for r in summary["pqc"]["by_family"]] == ["key_agreement", "tls_max_version", "signature", "jwt_algorithm", "key_generation"]
+    assert set(summary["pqc"]["by_language"]) == {"Go", "Java", "JavaScript", "PHP", "Python", "Ruby"}
+
+    cbom = load(out, "cbom.cdx.json")
+    assert bom_errors(cbom) == []
+    names = {c["name"] for c in cbom["components"]}
+    assert {"RSA-2048", "MD5", "SHA-1", "ECDH", "TLSv1.2", "RSA-PKCS1-1.5-SHA-256", "pqc-scan-test-fixture.invalid"} <= names
+    assert summary["inventory"]["by_risk"]["weak"] >= 2 and summary["inventory"]["by_risk"]["quantum-vulnerable"] >= 8
+
+    # Coverage: the Rust file is counted and reported as not covered.
+    coverage = summary["coverage"]
+    rust = next(r for r in coverage["languages"] if r["name"] == "Rust")
+    assert rust["scanners"] == [] and 0 < coverage["pqc_rules_percent"] < 100
+
+    report = (out / "report.md").read_text()
+    for heading in ("## Summary", "## Coverage", "## Cryptographic inventory", "## PQC findings", "## Where to start", "## Method and limits"):
+        assert heading in report
+    assert report.index("## Coverage") < report.index("## Cryptographic inventory")
+    assert f"https://github.com/o/r/blob/{SHA}/go/main.go#L15" in report
+    assert "| Rust |" in report and "**not covered**" in report
+
+    comment = (out / "comment.md").read_text()
+    assert len(comment) < 60000 and f"reports/o/r/{SHA}/report.md" in comment and "### High-severity locations" in comment
+
+    sarif = load(out, "pqc.sarif")
+    run = sarif["runs"][0]
+    assert sarif["version"] == "2.1.0" and len(run["results"]) == 16
+    assert run["versionControlProvenance"] == [{"repositoryUri": "https://github.com/o/r", "revisionId": SHA}]
+    assert {r["ruleId"] for r in run["results"]} == {d["id"] for d in run["tool"]["driver"]["rules"]}
+    assert all(not r["locations"][0]["physicalLocation"]["artifactLocation"]["uri"].startswith("/") for r in run["results"])
+
+
+def test_no_source_code_or_key_material_is_published(tmp_path):
+    out = tmp_path / "report"
+    build_report(SAMPLE_RAW, out, slug="o/r", sha=SHA, now=NOW)
+    published = "".join(p.read_text() for p in out.iterdir())
+    # Lines of the fixture's source, present in Bearer's raw output as code extracts.
+    for snippet in ("rsa.GenerateKey(rand.Reader", "createECDH('prime256v1')", "generate_private_key(public_exponent", "OpenSSL::PKey::RSA.new"):
+        assert snippet in (SAMPLE_RAW / "bearer-pqc.json").read_text()
+        assert snippet not in published
+    assert "BEGIN" not in published
+    materials = [c["cryptoProperties"]["relatedCryptoMaterialProperties"] for c in load(out, "cbom.cdx.json")["components"] if c["cryptoProperties"]["assetType"] == "related-crypto-material"]
+    assert materials and all("value" not in m for m in materials)
+    assert '"value": "M' in (SAMPLE_RAW / "theia.json").read_text()  # the raw output did carry a public key value
+    assert '"/src' not in published and "full_filename" not in published  # no absolute paths from the scan host
+
+
+def _hostile_raw(tmp_path):
+    hostile_path = "dir/@attacker <img src=x onerror=alert(1)> [x](https://evil.example) `tick` |pipe|.py"
+    pqc = {
+        "high": [bearer_finding("python_pqc_key_agreement", hostile_path, 3, "ec.ECDH() # @attacker https://evil.example")],
+        "medium": [bearer_finding("python_pqc_signature", "ok.py", 1, text) for text in HOSTILE] + [{"id": "x"}, 7, None],
+    }
+    cbomkit = {
+        "components": [crypto_component(text, "algorithm", {"primitive": "hash", "parameterSetIdentifier": text}, [(hostile_path, 9)], ref=f"r{i}") for i, text in enumerate(HOSTILE)]
+        + [crypto_component("@attacker.example", "certificate", {"subjectName": "</summary><script>x</script>", "issuerName": "@attacker https://evil.example"}, [("c.pem", None)])],
+        "dependencies": [{"ref": "r0", "dependsOn": ["r1", "nope", 5]}, "junk"],
+    }
+    languages = {"languages": [{"name": "Python", "bytes": 10, "files": 1}, {"name": "<script>", "bytes": 10}, {"name": "Rust", "bytes": -5}, "junk"]}
+    meta = {
+        "target": {"slug": "evil/override", "sha": "f" * 40, "path": "/src", "name": "@attacker"},
+        "tools": {"bearer": "9.9.9 @attacker", "<img>": "x"},
+        "scanners": [{"name": "bearer-pqc", "status": "ok", "duration_s": 1}, {"name": "cbomkit", "status": "ok", "duration_s": "NaN", "detail": "@attacker <b>x</b>"}, {"name": "<evil>", "status": "ok"}, "junk"],
+    }
+    raw = write_raw(tmp_path / "raw", pqc=pqc, cbomkit=cbomkit, languages=languages)
+    (raw / "scan-meta.json").write_text(json.dumps(meta))
+    return raw
+
+
+def test_hostile_scanner_output_cannot_inject_into_the_report(tmp_path):
+    out = tmp_path / "report"
+    summary = build_report(_hostile_raw(tmp_path), out, slug="o/r", sha=SHA, now=NOW)
+
+    # The approved target wins over whatever the artifact claims.
+    assert summary["target"]["slug"] == "o/r" and summary["target"]["sha"] == SHA
+    assert summary["tools"]["bearer"] == "2.1.3" and "<img>" not in summary["tools"]
+    assert [s["name"] for s in summary["scanners"]] == ["bearer-pqc", "bearer-weak", "cbomkit", "theia"]
+    assert [s["status"] for s in summary["scanners"]] == ["ok", "missing", "ok", "missing"]
+    assert [row["name"] for row in summary["coverage"]["languages"]] == ["Python"]
+    assert bom_errors(load(out, "cbom.cdx.json")) == []
+
+    for name in ("report.md", "comment.md"):
+        text = (out / name).read_text()
+        outside_code = re.sub(r"`[^`\n]*`", "", re.sub(r"<code>.*?</code>", "", text))
+        assert "@attacker" not in outside_code, name  # mentions only ever inside code spans
+        assert "<img" not in outside_code and "<script" not in outside_code and "</details><" not in outside_code
+        assert "](https://evil.example" not in outside_code  # no attacker-controlled link target
+        assert not re.search(r"(?<!\()https://evil\.example", outside_code)  # no bare URL to autolink
+        assert "\u202e" not in text
+        links = re.findall(r"\]\((https?://[^)]+)\)", outside_code)
+        assert links and all(u.startswith(("https://github.com/o/r/", "https://github.com/o/r)", "https://github.com/Bearer/", "https://github.com/cbomkit")) or u == "https://github.com/o/r" for u in links)
+        # Every table row keeps its column count: no cell content broke out through a pipe.
+        for block in re.findall(r"(?:^\|.*\n)+", text, flags=re.MULTILINE):
+            rows = [re.sub(r"`[^`]*`", "", row) for row in block.strip().split("\n")]
+            counts = {len(re.findall(r"(?<!\\)\|", row)) for row in rows}
+            assert len(counts) == 1, block[:200]
+
+
+def test_failed_and_missing_scanners_are_reported_not_hidden(tmp_path):
+    raw = write_raw(tmp_path / "raw", pqc={"high": [bearer_finding("go_pqc_key_agreement", "a.go", 1)]}, cbomkit="{not json", theia={"components": []}, statuses={"theia": "timeout"})
+    out = tmp_path / "report"
+    summary = build_report(raw, out, now=NOW)
+    status = {s["name"]: s["status"] for s in summary["scanners"]}
+    assert status == {"bearer-pqc": "ok", "bearer-weak": "skipped", "cbomkit": "failed", "theia": "timeout"}
+    assert any("Incomplete scan" in h and "cbomkit" in h and "theia" in h for h in summary["highlights"])
+    report = (out / "report.md").read_text()
+    assert "FAILED (unreadable output)" in report and "TIMED OUT" in report
+
+
+def test_empty_raw_directory_still_produces_an_honest_report(tmp_path):
+    (tmp_path / "raw").mkdir()
+    summary = build_report(tmp_path / "raw", tmp_path / "report", now=NOW)
+    assert summary["pqc"]["total"] == 0 and summary["inventory"]["total"] == 0
+    assert all(s["status"] == "missing" for s in summary["scanners"])
+    assert "Incomplete scan" in summary["highlights"][0]
+    assert "DID NOT RUN" in (tmp_path / "report" / "report.md").read_text()
+
+
+def test_low_coverage_is_called_out(tmp_path):
+    languages = {"languages": [{"name": "Rust", "bytes": 9000, "files": 9}, {"name": "Python", "bytes": 1000, "files": 1}]}
+    raw = write_raw(tmp_path / "raw", pqc={}, weak={}, theia={"components": []}, languages=languages)
+    summary = build_report(raw, tmp_path / "report", now=NOW)
+    assert summary["coverage"]["pqc_rules_percent"] == 10.0
+    assert any("Only 10.0% of the code" in h for h in summary["highlights"])
+
+
+def test_local_run_without_a_repository_has_no_links(tmp_path):
+    out = tmp_path / "report"
+    build_report(SAMPLE_RAW, out, now=NOW)
+    report = (out / "report.md").read_text()
+    assert "github.com/None" not in report and "`go/main.go:15`" in report and "/blob/" not in report
+
+
+def test_oversized_raw_files_are_ignored(tmp_path):
+    from pqcscan.config import Limits
+
+    raw = write_raw(tmp_path / "raw", pqc={"high": [bearer_finding("go_pqc_key_agreement", "a.go", 1)]})
+    summary = build_report(raw, tmp_path / "report", limits=Limits(max_raw_file_bytes=10), now=NOW)
+    assert summary["pqc"]["total"] == 0
+
+
+def test_cli_report_validates_arguments(tmp_path, capsys):
+    assert main(["report", "--raw", str(SAMPLE_RAW), "--out", str(tmp_path / "r"), "--slug", "o/r", "--sha", SHA]) == 0
+    assert main(["report", "--raw", str(SAMPLE_RAW), "--out", str(tmp_path / "r"), "--slug", "o/r; id", "--sha", SHA]) == 2
+    with pytest.raises(SystemExit):
+        main(["report", "--raw", str(SAMPLE_RAW), "--out", str(tmp_path / "r"), "--report-url", "https://evil.example/x"])

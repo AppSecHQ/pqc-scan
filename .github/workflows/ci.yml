@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Unit tests and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies (hash-pinned)
+        run: python -m pip install --quiet --require-hashes -r requirements.txt -r requirements-dev.txt
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Audit the workflows
+        run: |
+          zizmor --offline .github/workflows
+          go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+
+      - name: Unit tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: python -m pytest -q
+
+  integration:
+    name: Image build and real scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies (hash-pinned)
+        run: python -m pip install --quiet --require-hashes -r requirements.txt -r requirements-dev.txt
+
+      - name: Build the scanner image from pinned tools
+        run: scripts/build-image.sh pqc-scan:local
+
+      - name: Scan the sample application with the real scanners, offline
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+          PQCSCAN_IMAGE: pqc-scan:local
+        run: python -m pytest -q -m integration

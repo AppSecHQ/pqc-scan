@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pqcscan"
+version = "0.1.0"
+description = "Post-quantum vulnerable cryptography scan and CycloneDX CBOM generator"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Elastic-2.0" }
+dependencies = ["PyYAML>=6.0", "jsonschema>=4.18"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+pqc-scan = "pqcscan.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pqcscan*"]
+
+[tool.setuptools.package-data]
+pqcscan = ["data/*", "data/schema/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: runs the real scanners in the container image (needs Docker)"]
+addopts = "-m 'not integration'"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "PLW1510"]
+ignore = ["E501"]

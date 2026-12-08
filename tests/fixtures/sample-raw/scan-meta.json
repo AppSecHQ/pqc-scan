@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "pqcscan_version": "0.1.0",
+  "target": {
+    "slug": null,
+    "sha": null,
+    "ref": null,
+    "path": "/src",
+    "name": "src"
+  },
+  "started_at": "2026-12-06T18:59:56Z",
+  "finished_at": "2026-12-06T19:00:00Z",
+  "tools": {
+    "bearer": "2.1.3",
+    "pqc-rules": "a714adde37af44d12173908eb8e320730a2a674b",
+    "bearer-rules": "v0.48.4",
+    "cbomkit-action": "edge@7dfc905c6145",
+    "cbomkit-theia": "1.1.2"
+  },
+  "scanners": [
+    {
+      "name": "bearer-pqc",
+      "status": "ok",
+      "duration_s": 1.6,
+      "detail": "",
+      "output": "bearer-pqc.json"
+    },
+    {
+      "name": "bearer-weak",
+      "status": "ok",
+      "duration_s": 1.4,
+      "detail": "",
+      "output": "bearer-weak.json"
+    },
+    {
+      "name": "cbomkit",
+      "status": "ok",
+      "duration_s": 1.1,
+      "detail": "",
+      "output": "cbomkit.json"
+    },
+    {
+      "name": "theia",
+      "status": "ok",
+      "duration_s": 0.0,
+      "detail": "",
+      "output": "theia.json"
+    }
+  ]
+}

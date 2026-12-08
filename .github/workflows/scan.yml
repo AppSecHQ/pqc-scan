@@ -1,0 +1,190 @@
+name: Scan
+
+# Runs when someone comments /approve, /reject or /rescan on a scan request.
+#
+# Three jobs with separate privileges:
+#
+#   authorize  issues: write    Checks the commenter is a repo admin and that the issue has not changed since
+#                               triage. Emits the validated target (owner/repo and commit SHA). No target code.
+#   scan       contents: read   The only job that touches the target. Clones it without executing anything and
+#                               runs the scanners in a container with no network. No write token, no secrets.
+#   report     contents: write  Reads the scan job's artifact as untrusted data, builds the report, publishes it
+#              issues: write    to the `reports` branch and comments on the issue.
+#
+# Security: comment and issue text are attacker-controlled. No step interpolates them into a script. The only
+# values passed between jobs are `slug`, `sha`, `ref` and `issue`, each validated in pqcscan/pipeline.py.
+
+on:
+  # Approval by comment is the design (PRD D3). The trigger is dangerous when a workflow runs code from the
+  # commenter or interpolates the comment; this one does neither. See docs/SECURITY-MODEL.md.
+  issue_comment: # zizmor: ignore[dangerous-triggers]
+    types: [created]
+
+permissions: {}
+
+jobs:
+  authorize:
+    name: Authorize command
+    if: >-
+      !github.event.issue.pull_request && (
+        startsWith(github.event.comment.body, '/approve') ||
+        startsWith(github.event.comment.body, '/reject') ||
+        startsWith(github.event.comment.body, '/rescan')
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    outputs:
+      action: ${{ steps.authorize.outputs.action }}
+      slug: ${{ steps.authorize.outputs.slug }}
+      sha: ${{ steps.authorize.outputs.sha }}
+      ref: ${{ steps.authorize.outputs.ref }}
+      issue: ${{ steps.authorize.outputs.issue }}
+    steps:
+      - name: Check out the pipeline (default branch)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Authorize
+        id: authorize
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PYTHONPATH: ${{ github.workspace }}
+        run: python -m pqcscan.cli authorize
+
+  scan:
+    name: Scan target (no network, no token)
+    needs: authorize
+    if: needs.authorize.outputs.action == 'scan'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    concurrency:
+      group: scan-issue-${{ needs.authorize.outputs.issue }}
+      cancel-in-progress: false
+    env:
+      SLUG: ${{ needs.authorize.outputs.slug }}
+      SHA: ${{ needs.authorize.outputs.sha }}
+      REF: ${{ needs.authorize.outputs.ref }}
+      PYTHONPATH: ${{ github.workspace }}
+    steps:
+      - name: Check out the pipeline (default branch)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the scanner image from pinned tools
+        run: scripts/build-image.sh pqc-scan:ci
+
+      - name: Fetch the approved commit (nothing from it is executed)
+        run: |
+          mkdir -p "$RUNNER_TEMP/raw"
+          python3 -m pqcscan.cli clone --slug "$SLUG" --sha "$SHA" \
+            --dest "$RUNNER_TEMP/target" --error-file "$RUNNER_TEMP/raw/clone-error.txt"
+
+      - name: Run the scanners
+        run: |
+          args=(scan /src --out /out --slug "$SLUG" --sha "$SHA")
+          if [ -n "$REF" ]; then args+=(--ref "$REF"); fi
+          timeout 35m docker run --rm \
+            --network none \
+            --read-only --tmpfs /tmp:exec,size=4g \
+            --cap-drop ALL --security-opt no-new-privileges \
+            --memory 6g --cpus 4 --pids-limit 2048 \
+            --user "$(id -u):$(id -g)" \
+            -v "$RUNNER_TEMP/target:/src:ro" \
+            -v "$RUNNER_TEMP/raw:/out" \
+            pqc-scan:ci "${args[@]}"
+
+      - name: Upload raw scanner output
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: raw-scan
+          path: ${{ runner.temp }}/raw
+          if-no-files-found: ignore
+          retention-days: 7
+
+  report:
+    name: Build and publish report
+    needs: [authorize, scan]
+    if: always() && needs.authorize.outputs.action == 'scan'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      issues: write
+    env:
+      SLUG: ${{ needs.authorize.outputs.slug }}
+      SHA: ${{ needs.authorize.outputs.sha }}
+      REF: ${{ needs.authorize.outputs.ref }}
+      ISSUE: ${{ needs.authorize.outputs.issue }}
+      SCAN_RESULT: ${{ needs.scan.result }}
+      GITHUB_TOKEN: ${{ github.token }}
+      PYTHONPATH: ${{ github.workspace }}
+    steps:
+      - name: Check out the pipeline (default branch)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies (hash-pinned)
+        run: python -m pip install --quiet --require-hashes -r requirements.txt
+
+      - name: Download raw scanner output
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: raw-scan
+          path: ${{ runner.temp }}/raw
+
+      - name: Build the report (scanner output is untrusted input)
+        id: build
+        if: needs.scan.result == 'success'
+        run: |
+          base="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          args=(report --raw "$RUNNER_TEMP/raw" --out "$RUNNER_TEMP/report" --slug "$SLUG" --sha "$SHA")
+          if [ -n "$REF" ]; then args+=(--ref "$REF"); fi
+          python -m pqcscan.cli "${args[@]}" \
+            --issue-url "$base/issues/$ISSUE" \
+            --run-url "$base/actions/runs/$GITHUB_RUN_ID" \
+            --report-url "$base/blob/reports/reports/$SLUG/$SHA"
+
+      - name: Upload report
+        if: steps.build.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pqc-report
+          path: ${{ runner.temp }}/report
+          retention-days: 90
+
+      - name: Publish to the reports branch
+        id: publish
+        if: steps.build.outcome == 'success'
+        run: scripts/publish-report.sh "$RUNNER_TEMP/report" "$SLUG" "$SHA"
+
+      - name: Post the report on the issue
+        if: steps.publish.outcome == 'success'
+        run: |
+          python -m pqcscan.cli notify --issue "$ISSUE" --status completed \
+            --comment-file "$RUNNER_TEMP/report/comment.md" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+      - name: Post the failure on the issue
+        if: always() && steps.publish.outcome != 'success'
+        run: |
+          python -m pqcscan.cli notify --issue "$ISSUE" --status failed \
+            --reason-file "$RUNNER_TEMP/raw/clone-error.txt" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

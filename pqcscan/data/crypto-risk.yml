@@ -1,0 +1,245 @@
+# Risk classification policy for cryptographic assets.
+#
+# Each asset name is normalized (camelCase split, "with" and "_" turned into "-", upper-cased) and tested against
+# the rules in order. A rule adds its class to the asset; "stop" ends evaluation. "tokens" are regular expressions
+# that must match a whole token, that is, not be preceded or followed by a letter or digit. "regex" is used as
+# written. "unless" suppresses a rule when it matches the name. "no-known-issue" is only given to an asset that
+# received no other class.
+#
+# Sources: NIST IR 8547 (transition to PQC), FIPS 203/204/205, NIST SP 800-131A Rev. 2, SP 800-208, CNSA 2.0.
+version: 1
+
+classes:
+  weak:
+    label: Classically weak or deprecated
+    summary: Broken or deprecated today, regardless of quantum computers.
+  quantum-vulnerable:
+    label: Quantum-vulnerable
+    summary: Broken by a large quantum computer. NIST IR 8547 deprecates these after 2030 and disallows them after 2035.
+  pre-standard-pqc:
+    label: Pre-standard post-quantum
+    summary: An early version of a post-quantum algorithm, superseded by the final FIPS standards.
+  needs-review:
+    label: Needs review
+    summary: Acceptable or not depending on parameters or context the scan could not determine.
+  no-known-issue:
+    label: No known issue
+    summary: Considered adequate against classical and quantum attack at current parameter sizes.
+  post-quantum:
+    label: Post-quantum
+    summary: A standardized post-quantum algorithm, or a hybrid that includes one.
+
+# Exact names (compared case-insensitively) rewritten to one spelling so that different tools' names merge.
+aliases:
+  SHA1: SHA-1
+  SHA224: SHA-224
+  SHA256: SHA-256
+  SHA384: SHA-384
+  SHA512: SHA-512
+  SHA-1-160: SHA-1
+  MD-5: MD5
+  SHA1-RSA: RSA-PKCS1-1.5-SHA-1
+  SHA256-RSA: RSA-PKCS1-1.5-SHA-256
+  SHA384-RSA: RSA-PKCS1-1.5-SHA-384
+  SHA512-RSA: RSA-PKCS1-1.5-SHA-512
+  MD5-RSA: RSA-PKCS1-1.5-MD5
+  SHA256-RSAPSS: RSASSA-PSS-SHA-256
+  SHA384-RSAPSS: RSASSA-PSS-SHA-384
+  SHA512-RSAPSS: RSASSA-PSS-SHA-512
+  ECDSA-SHA1: ECDSA-SHA-1
+  ECDSA-SHA256: ECDSA-SHA-256
+  ECDSA-SHA384: ECDSA-SHA-384
+  ECDSA-SHA512: ECDSA-SHA-512
+  DSA-SHA1: DSA-SHA-1
+  DSA-SHA256: DSA-SHA-256
+  PURE-ED25519: Ed25519
+  ED25519: Ed25519
+  ED448: Ed448
+  X25519: X25519
+  X448: X448
+
+replacements:
+  signature: ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)
+  key-establishment: ML-KEM (FIPS 203), as a hybrid with a classical exchange during the transition
+  public-key: ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures
+  hash: SHA-256 or stronger (SHA-2 or SHA-3)
+  cipher: AES-256 in an authenticated mode (GCM) or ChaCha20-Poly1305
+  protocol: TLS 1.3 with a hybrid group such as X25519MLKEM768
+  pqc-final: The final parameter sets, ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)
+
+rules:
+  - class: post-quantum
+    stop: true
+    reason: Standardized post-quantum algorithm (FIPS 203, 204, 205 or SP 800-208), or a hybrid that includes one.
+    tokens:
+      - 'ML-?KEM(-?\d+)?'
+      - 'ML-?DSA(-?\d+)?'
+      - 'SLH-?DSA[A-Z0-9-]*'
+      - 'LMS'
+      - 'HSS'
+      - 'XMSS(MT)?'
+      - 'X25519-?MLKEM-?768'
+      - 'SECP256R1-?MLKEM-?768'
+      - 'SECP384R1-?MLKEM-?1024'
+      - 'MLKEM768-?X25519'
+    quantum_levels:
+      "ML-?KEM-?512": 1
+      "ML-?KEM-?768": 3
+      "ML-?KEM-?1024": 5
+      "ML-?DSA-?44": 2
+      "ML-?DSA-?65": 3
+      "ML-?DSA-?87": 5
+
+  - class: weak
+    stop: true
+    reason: SIDH and SIKE were broken by a classical attack in 2022.
+    replacement: pqc-final
+    tokens: ['SIKE[A-Z0-9-]*', 'SIDH[A-Z0-9-]*']
+
+  - class: pre-standard-pqc
+    stop: true
+    reason: Pre-standard post-quantum algorithm; the final standards differ and are not interoperable with it.
+    replacement: pqc-final
+    tokens:
+      - '(CRYSTALS-?)?KYBER[A-Z0-9-]*'
+      - '(CRYSTALS-?)?DILITHIUM[A-Z0-9-]*'
+      - 'SPHINCS\+?[A-Z0-9-]*'
+      - 'FALCON[A-Z0-9-]*'
+      - 'FRODO(KEM)?[A-Z0-9-]*'
+      - 'NTRU[A-Z0-9-]*'
+      - 'SNTRUP[A-Z0-9-]*'
+      - 'BIKE[A-Z0-9-]*'
+      - 'HQC[A-Z0-9-]*'
+      - '(CLASSIC-?)?MCELIECE[A-Z0-9-]*'
+      - 'CSIDH[A-Z0-9-]*'
+      - 'X25519-?KYBER[A-Z0-9-]*'
+
+  - class: weak
+    reason: MD2, MD4 and MD5 are broken; collisions are practical.
+    replacement: hash
+    tokens: [MD2, MD4, MD5]
+
+  - class: weak
+    reason: SHA-1 is deprecated; collisions have been demonstrated and NIST disallows it for signatures.
+    replacement: hash
+    unless: HMAC
+    tokens: ["SHA-?1"]
+
+  - class: weak
+    reason: DES and Triple DES are disallowed for new use (SP 800-131A); the 64-bit block is too small.
+    replacement: cipher
+    tokens: [DES, 3DES, TDEA, TDES, 'DES-?EDE3?', 'TRIPLE-?DES']
+
+  - class: weak
+    reason: RC2, RC4 and Blowfish are obsolete ciphers.
+    replacement: cipher
+    tokens: [RC2, RC4, ARC4, ARCFOUR, BLOWFISH]
+
+  - class: weak
+    reason: ECB mode reveals patterns in the plaintext.
+    replacement: cipher
+    tokens: [ECB]
+
+  - class: weak
+    reason: SSL, TLS 1.0 and TLS 1.1 are deprecated (RFC 8996).
+    replacement: protocol
+    regex: '(?<![A-Z0-9])(SSL ?V?[23](\.0)?|TLS ?V?1(\.[01])?)(?![A-Z0-9.])'
+
+  - class: weak
+    reason: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A).
+    replacement: public-key
+    max_bits: 2047
+    tokens: ['RSA[A-Z0-9-]*', 'DSA[A-Z0-9-]*', 'DH[A-Z0-9-]*']
+
+  - class: quantum-vulnerable
+    reason: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035.
+    nist_quantum_level: 0
+    unless: MLKEM|ML-KEM|KYBER
+    tokens:
+      - 'RSA'
+      - 'RSASSA'
+      - 'RSAES'
+      - 'DSA'
+      - 'DSS'
+      - 'ECDSA'
+      - 'ECDH'
+      - 'ECDHE'
+      - 'ECIES'
+      - 'ECMQV'
+      - 'MQV'
+      - 'EC'
+      - 'ECC'
+      - 'DH'
+      - 'DHE'
+      - 'FFDH'
+      - 'DIFFIE-?HELLMAN'
+      - 'ELGAMAL'
+      - 'ED25519'
+      - 'ED448'
+      - 'EDDSA'
+      - 'X25519'
+      - 'X448'
+      - 'CURVE25519'
+      - 'CURVE448'
+      - 'SECP\d+[RK]1'
+      - 'PRIME\d+V1'
+      - 'P-?(256|384|521)'
+      - 'BRAINPOOL[A-Z0-9]*'
+      - 'RS(256|384|512)'
+      - 'PS(256|384|512)'
+      - 'ES(256|384|512|256K)'
+      - 'DHKEM[A-Z0-9-]*'
+      - 'ID-ECDH'
+      - 'DHKEYAGREEMENT'
+
+  - class: needs-review
+    reason: AES-128 meets NIST security category 1, but CNSA 2.0 and long-lived data call for AES-256.
+    replacement: cipher
+    tokens: ["AES-?128[A-Z0-9-]*"]
+
+  - class: needs-review
+    reason: HMAC-SHA-1 is not broken, but SHA-1 is being retired everywhere; plan to move to HMAC-SHA-256.
+    replacement: hash
+    regex: 'HMAC-?SHA-?1(?![0-9])'
+
+  - class: needs-review
+    reason: SHA-224 offers less than the 128-bit collision resistance expected of new designs.
+    replacement: hash
+    tokens: ["SHA-?224"]
+
+  - class: no-known-issue
+    reason: Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes).
+    tokens:
+      - 'AES(-?(192|256))?[A-Z0-9-]*'
+      - 'SHA-?(256|384|512)(/\d+)?'
+      - 'SHA-?2'
+      - 'SHA-?3(-\d+)?'
+      - 'SHAKE-?\d*'
+      - 'KECCAK[A-Z0-9-]*'
+      - 'BLAKE[23][A-Z0-9-]*'
+      - 'HMAC[A-Z0-9-]*'
+      - 'CMAC'
+      - 'GMAC'
+      - 'KMAC\d*'
+      - 'POLY1305'
+      - 'X?CHACHA20[A-Z0-9-]*'
+      - 'HKDF[A-Z0-9-]*'
+      - 'PBKDF2[A-Z0-9-]*'
+      - 'ARGON2[A-Z0-9]*'
+      - 'SCRYPT'
+      - 'BCRYPT'
+      - 'CAMELLIA[A-Z0-9-]*'
+      - 'ARIA[A-Z0-9-]*'
+      - 'NATIVEPRNG[A-Z]*'
+      - '((HASH|HMAC|CTR)-?)?DRBG'
+    quantum_levels:
+      "AES-?128": 1
+      "AES-?192": 3
+      "AES-?256": 5
+      "SHA-?256": 2
+      "SHA-?384": 4
+      "SHA-?512": 5
+
+  - class: no-known-issue
+    reason: TLS 1.3 is current. It is quantum-safe only when a hybrid or ML-KEM group is negotiated.
+    regex: '(?<![A-Z0-9])TLS ?V?1\.3(?![0-9])'

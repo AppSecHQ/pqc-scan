@@ -1,0 +1,47 @@
+name: Scan request
+description: Request a post-quantum cryptography scan of a public GitHub repository
+title: "[Scan] "
+labels: ["scan-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Give the repository to scan. A bot checks the request and comments with what would be scanned and how
+        much of the code the scanners can read. A maintainer then approves or declines.
+
+        The report is public. It lists the cryptography found, with file and line references, and contains no
+        source code.
+
+  - type: input
+    id: repo_url
+    attributes:
+      label: Repository URL
+      description: A public repository on github.com, exactly in this form.
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+
+  - type: input
+    id: ref
+    attributes:
+      label: Git ref
+      description: Branch, tag or commit SHA to scan. Leave empty for the default branch.
+      placeholder: main
+    validations:
+      required: false
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything the maintainers should know. Optional; it is not used by the scan.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: acknowledgement
+    attributes:
+      label: Acknowledgement
+      options:
+        - label: The repository is public, and I understand the report will be published in this repository.
+          required: true

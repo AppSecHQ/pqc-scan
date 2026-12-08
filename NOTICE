@@ -1,0 +1,29 @@
+pqc-scan
+Licensed under the Elastic License 2.0. See LICENSE.
+
+pqc-scan runs the following third-party tools as separate programs. They are downloaded when the container image
+is built; they are not part of this repository.
+
+  Bearer CLI                 https://github.com/Bearer/bearer            Elastic License 2.0
+  Bearer pqc-rules           https://github.com/Bearer/pqc-rules         Elastic License 2.0
+  Bearer rules               https://github.com/Bearer/bearer-rules      Elastic License 2.0
+  CBOMkit-action             https://github.com/cbomkit/cbomkit-action   Apache License 2.0
+    (includes the Sonar Cryptography Plugin, https://github.com/cbomkit/sonar-cryptography)
+  CBOMkit-theia              https://github.com/cbomkit/cbomkit-theia    Apache License 2.0
+  Eclipse Temurin JRE        https://adoptium.net                        GPL-2.0 with Classpath Exception
+
+This repository includes the following third-party data:
+
+  pqcscan/data/pqc-rules-mapping.csv
+    The rule mapping table from Bearer/pqc-rules (mapping.csv), unmodified, at the commit named in
+    pqcscan/data/tools.lock.json. Elastic License 2.0.
+
+  pqcscan/data/families.yml
+    Descriptions of the pqc-rules finding families, adapted from the pqc-rules README. Elastic License 2.0.
+
+  pqcscan/data/schema/bom-1.6.schema.json, spdx.schema.json, jsf-0.82.schema.json
+    JSON schemas from the CycloneDX specification, https://github.com/CycloneDX/specification, version 1.6.2.
+    Apache License 2.0. Copyright OWASP Foundation.
+
+Python dependencies (PyYAML, jsonschema and their dependencies) are listed with their versions in
+requirements.txt and are installed from PyPI under their own licenses (MIT and similar).

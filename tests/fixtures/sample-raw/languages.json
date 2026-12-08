@@ -1,0 +1,72 @@
+{
+  "languages": [
+    {
+      "name": "Java",
+      "bytes": 967,
+      "files": 1,
+      "percent": 27.9,
+      "scanners": [
+        "bearer-pqc-rules",
+        "cbomkit"
+      ]
+    },
+    {
+      "name": "Python",
+      "bytes": 614,
+      "files": 1,
+      "percent": 17.7,
+      "scanners": [
+        "bearer-pqc-rules",
+        "cbomkit"
+      ]
+    },
+    {
+      "name": "JavaScript",
+      "bytes": 567,
+      "files": 1,
+      "percent": 16.3,
+      "scanners": [
+        "bearer-pqc-rules"
+      ]
+    },
+    {
+      "name": "Go",
+      "bytes": 465,
+      "files": 1,
+      "percent": 13.4,
+      "scanners": [
+        "bearer-pqc-rules",
+        "cbomkit"
+      ]
+    },
+    {
+      "name": "PHP",
+      "bytes": 325,
+      "files": 1,
+      "percent": 9.4,
+      "scanners": [
+        "bearer-pqc-rules"
+      ]
+    },
+    {
+      "name": "Rust",
+      "bytes": 317,
+      "files": 1,
+      "percent": 9.1,
+      "scanners": []
+    },
+    {
+      "name": "Ruby",
+      "bytes": 217,
+      "files": 1,
+      "percent": 6.2,
+      "scanners": [
+        "bearer-pqc-rules"
+      ]
+    }
+  ],
+  "total_bytes": 3472,
+  "pqc_rules_percent": 90.9,
+  "cbomkit_percent": 58.9,
+  "truncated": false
+}
