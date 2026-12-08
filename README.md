@@ -111,6 +111,10 @@ cryptography inside third-party dependencies and binaries; or what a live connec
 PQC rules match algorithm names written in code, so an algorithm chosen through configuration or a variable is
 not reported.
 
+Bearer leaves test and example code out of the findings: it skips directories named `test`, `tests`, `spec`,
+`__tests__`, `fixtures`, `examples`, `mocks` and `node_modules`. Cryptography there can still appear in the
+inventory, because the other scanners read those files.
+
 ## Development
 
 ```bash

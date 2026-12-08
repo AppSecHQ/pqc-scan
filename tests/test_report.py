@@ -46,6 +46,7 @@ def test_sample_app_report(tmp_path):
     for heading in ("## Summary", "## Coverage", "## Cryptographic inventory", "## PQC findings", "## Where to start", "## Method and limits"):
         assert heading in report
     assert report.index("## Coverage") < report.index("## Cryptographic inventory")
+    assert "Test and example code is left out of the findings" in report
     assert f"https://github.com/o/r/blob/{SHA}/go/main.go#L15" in report
     assert "| Rust |" in report and "**not covered**" in report
 

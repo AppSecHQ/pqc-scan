@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Approved 2026-12-06; M0 to M3 built, M4 in progress (see section 13) |
+| Status | Approved 2026-12-06; M0 to M4 built and live (see section 13) |
 | Date | 2026-12-05 |
 | Repository | [AppSecHQ/pqc-scan](https://github.com/AppSecHQ/pqc-scan) |
 | License (this project) | Elastic License 2.0 |
@@ -358,7 +358,7 @@ scanner marked failed in the coverage statement.
 | M1 | Engine core | **Done.** Hardened clone, Bearer adapters, findings validation, report, summary, SARIF, CLI. |
 | M2 | CBOM | **Done.** CBOMkit and theia adapters, Bearer-derived assets, merge, risk policy, schema validation. |
 | M3 | GitHub pipeline | **Built, not yet run on GitHub.** Issue forms, `triage.yml`, `scan.yml`, `reports` branch publishing, sanitization, limits. Verified locally: 249 unit tests including hostile-input cases, 6 integration tests in the locked-down container, a dry run of clone, scan and report against a real repository, and a linux/amd64 image build. The workflows themselves first run when the repository is pushed. |
-| M4 | Launch | **Partly done.** README, security model, maintainer guide, `SECURITY.md`, removal-request form are written. Remaining: push, create labels and settings (docs/MAINTAINERS.md), first live scan. |
+| M4 | Launch | **Done 2026-12-07.** Pushed to AppSecHQ/pqc-scan; labels and settings created; CI green; first live request (issue #1, this repository scanned) ran triage, `/approve`, scan and report publication. Not yet set: branch protection on `main` (docs/MAINTAINERS.md). |
 | M5 | Later | Reports index site on Pages, rescans and diffs between commits, badges, CycloneDX 1.7, a published container image, JS/TS symmetric and hash inventory. |
 
 ## 14. Decisions

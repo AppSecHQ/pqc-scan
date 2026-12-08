@@ -220,6 +220,9 @@ _METHOD = [
     "- **PQC findings** come from [Bearer CLI](https://github.com/Bearer/bearer) running "
     "[Bearer/pqc-rules](https://github.com/Bearer/pqc-rules). The rules match algorithm names written in code. "
     "An algorithm chosen through configuration or a variable is not reported.",
+    "- **Test and example code is left out of the findings.** Bearer skips directories named `test`, `tests`, "
+    "`spec`, `__tests__`, `fixtures`, `examples`, `mocks` and `node_modules`. Cryptography there can still appear "
+    "in the inventory, because the other scanners read those files.",
     "- **The inventory** merges [CBOMkit](https://github.com/cbomkit) sonar-cryptography (Java, Python, Go source), "
     "CBOMkit-theia (certificates, key files, OpenSSL and `java.security` configuration) and entries derived from "
     "Bearer rule matches. The \"Found by\" column says which.",
