@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "pqc-scan",
+          "informationUri": "https://github.com/AppSecHQ/pqc-scan",
+          "version": "0.1.0",
+          "rules": [
+            {
+              "id": "go_pqc_key_generation",
+              "name": "go_pqc_key_generation",
+              "shortDescription": {
+                "text": "Quantum-vulnerable key pair generation"
+              },
+              "fullDescription": {
+                "text": "A new RSA or elliptic-curve key pair is created."
+              },
+              "help": {
+                "text": "A new RSA or elliptic-curve key pair is created.\n\nWhat to do: Record what the key is for; use ML-KEM or ML-DSA in new code.\n\nReplacement: FIPS 203, FIPS 204, FIPS 205\nNIST IR 8547: IR 8547 Tables 2 and 4\nCNSA 2.0: ML-KEM-1024, ML-DSA-87\n\nThis rule matches key generation in `crypto/rsa`, `crypto/ecdsa`, `crypto/ed25519`, `crypto/dsa`, `crypto/elliptic` and `crypto/ecdh`, NaCl `box` and `sign`, circl `ed448`, `x25519` and `x448`, and the secp256k1 and ECIES packages.\n\nStandards:\n- OWASP Top 10: OWASP Top 10 A04:2025 Cryptographic Failures (A02:2021)\n- OWASP ASVS: OWASP ASVS 5.0 (11.1.2, 11.2.2, 11.6.1)\n- PCI DSS: PCI DSS 4.0.1 (12.3.3, 3.7)\n- NIST SP 800-53: NIST SP 800-53 Rev. 5 (SC-12, SC-13)\n- ISO/IEC 27001: ISO/IEC 27001:2022 A.8.24\n- NIST CSF: NIST CSF 2.0 (ID.AM-08)\n- NIS2: NIS2 Implementing Regulation (EU) 2024/2690, Annex 9.2"
+              },
+              "helpUri": "https://github.com/Bearer/pqc-rules/blob/main/docs/RULES.md",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "CWE-327",
+                  "key_generation"
+                ],
+                "security-severity": "5.0"
+              }
+            }
+          ],
+          "properties": {
+            "bearer": "2.1.3",
+            "pqc-rules": "a714adde37af44d12173908eb8e320730a2a674b"
+          }
+        }
+      },
+      "results": [
+        {
+          "ruleId": "go_pqc_key_generation",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable key pair generation. Record what the key is for; use ML-KEM or ML-DSA in new code."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cmd/cmd.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2356,
+                  "endLine": 2356,
+                  "startColumn": 45,
+                  "endColumn": 77
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "bba7c0858d2bd04a2e7025dd29020f82_0"
+          }
+        }
+      ],
+      "columnKind": "unicodeCodePoints",
+      "versionControlProvenance": [
+        {
+          "repositoryUri": "https://github.com/ollama/ollama",
+          "revisionId": "07bf76bd3dc4d6d28f7bbabeb1aa1391b42f0721"
+        }
+      ]
+    }
+  ]
+}

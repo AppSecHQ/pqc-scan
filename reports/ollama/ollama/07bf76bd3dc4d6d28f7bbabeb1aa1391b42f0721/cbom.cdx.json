@@ -1,0 +1,412 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:60e5136f-fbf0-5af9-bf70-5b00e305dd89",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-08T15:03:24Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "pqc-scan",
+          "version": "0.1.0"
+        },
+        {
+          "type": "application",
+          "name": "bearer",
+          "version": "2.1.3"
+        },
+        {
+          "type": "application",
+          "name": "bearer-rules",
+          "version": "v0.48.4"
+        },
+        {
+          "type": "application",
+          "name": "cbomkit-action",
+          "version": "edge@7dfc905c6145"
+        },
+        {
+          "type": "application",
+          "name": "cbomkit-theia",
+          "version": "1.1.2"
+        },
+        {
+          "type": "application",
+          "name": "pqc-rules",
+          "version": "a714adde37af44d12173908eb8e320730a2a674b"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "target",
+      "name": "ollama/ollama",
+      "version": "07bf76bd3dc4d6d28f7bbabeb1aa1391b42f0721",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "pqcscan:risk-policy-version",
+        "value": "1"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ed25519",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "curve": "Edwards25519",
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.112"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cmd/cmd.go",
+            "line": 2356
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/md5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "128",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/wintray/tray.go",
+            "line": 6
+          },
+          {
+            "location": "app/wintray/tray.go",
+            "line": 436
+          },
+          {
+            "location": "server/upload.go",
+            "line": 5
+          },
+          {
+            "location": "server/upload.go",
+            "line": 185
+          },
+          {
+            "location": "server/upload.go",
+            "line": 192
+          },
+          {
+            "location": "server/upload.go",
+            "line": 230
+          },
+          {
+            "location": "transfer/upload.go",
+            "line": 8
+          },
+          {
+            "location": "transfer/upload.go",
+            "line": 565
+          },
+          {
+            "location": "transfer/upload.go",
+            "line": 584
+          },
+          {
+            "location": "transfer/upload.go",
+            "line": 634
+          },
+          {
+            "location": "transfer/upload.go",
+            "line": 719
+          },
+          {
+            "location": "transfer/upload.go",
+            "line": 731
+          },
+          {
+            "location": "transfer/upload.go",
+            "line": 750
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "bearer-rules"
+        },
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit"
+        },
+        {
+          "name": "pqcscan:weak-rule",
+          "value": "go_gosec_blocklist_md5"
+        },
+        {
+          "name": "pqcscan:weak-rule",
+          "value": "go_lang_weak_hash_md5"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "MD2, MD4 and MD5 are broken; collisions are practical."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Reported by Bearer's weak-cryptography rules."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "SHA-256 or stronger (SHA-2 or SHA-3)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/nativeprng",
+      "name": "NATIVEPRNG",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "drbg"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cmd/cmd.go",
+            "line": 2356
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "no-known-issue"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes)."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/store/image.go",
+            "line": 72
+          },
+          {
+            "location": "app/updater/updater.go",
+            "line": 292
+          },
+          {
+            "location": "cmd/create_safetensors_remote.go",
+            "line": 125
+          },
+          {
+            "location": "manifest/layer.go",
+            "line": 52
+          },
+          {
+            "location": "manifest/layer.go",
+            "line": 96
+          },
+          {
+            "location": "manifest/manifest.go",
+            "line": 319
+          },
+          {
+            "location": "manifest/manifest.go",
+            "line": 842
+          },
+          {
+            "location": "manifest/manifest.go",
+            "line": 970
+          },
+          {
+            "location": "manifest/manifest.go",
+            "line": 1288
+          },
+          {
+            "location": "manifest/manifest.go",
+            "line": 1461
+          },
+          {
+            "location": "manifest/manifest.go",
+            "line": 1485
+          },
+          {
+            "location": "manifest/manifest.go",
+            "line": 1676
+          },
+          {
+            "location": "mlx/tensor_file.go",
+            "line": 149
+          },
+          {
+            "location": "mlx/tensor_file.go",
+            "line": 220
+          },
+          {
+            "location": "mlxrunner/cache_identity.go",
+            "line": 119
+          },
+          {
+            "location": "mlxrunner/cache_identity.go",
+            "line": 159
+          },
+          {
+            "location": "mlxrunner/media.go",
+            "line": 34
+          },
+          {
+            "location": "openai/responses_compact.go",
+            "line": 373
+          },
+          {
+            "location": "parser/parser.go",
+            "line": 326
+          },
+          {
+            "location": "server/auth.go",
+            "line": 64
+          },
+          {
+            "location": "server/images.go",
+            "line": 1681
+          },
+          {
+            "location": "transfer/download.go",
+            "line": 301
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "no-known-issue"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes)."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-512",
+      "name": "SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "512",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.2.3"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cmd/cmd.go",
+            "line": 2356
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "no-known-issue"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes)."
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "crypto/algorithm/ed25519",
+      "dependsOn": [
+        "crypto/algorithm/nativeprng",
+        "crypto/algorithm/sha-512"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "pqcscan_version": "0.1.0",
+  "generated_at": "2026-12-08T15:03:24Z",
+  "target": {
+    "slug": "ollama/ollama",
+    "url": "https://github.com/ollama/ollama",
+    "sha": "07bf76bd3dc4d6d28f7bbabeb1aa1391b42f0721",
+    "ref": "main",
+    "name": "src"
+  },
+  "links": {
+    "issue": "https://github.com/AppSecHQ/pqc-scan/issues/3",
+    "run": "https://github.com/AppSecHQ/pqc-scan/actions/runs/48088216670",
+    "report": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/ollama/ollama/07bf76bd3dc4d6d28f7bbabeb1aa1391b42f0721"
+  },
+  "tools": {
+    "bearer": "2.1.3",
+    "pqc-rules": "a714adde37af44d12173908eb8e320730a2a674b",
+    "bearer-rules": "v0.48.4",
+    "cbomkit-action": "edge@7dfc905c6145",
+    "cbomkit-theia": "1.1.2"
+  },
+  "scanners": [
+    {
+      "name": "bearer-pqc",
+      "status": "ok",
+      "duration_s": 41.3,
+      "detail": ""
+    },
+    {
+      "name": "bearer-weak",
+      "status": "ok",
+      "duration_s": 42.3,
+      "detail": ""
+    },
+    {
+      "name": "cbomkit",
+      "status": "ok",
+      "duration_s": 13.8,
+      "detail": ""
+    },
+    {
+      "name": "theia",
+      "status": "ok",
+      "duration_s": 5.9,
+      "detail": ""
+    }
+  ],
+  "coverage": {
+    "languages": [
+      {
+        "name": "Go",
+        "bytes": 14433493,
+        "files": 1301,
+        "percent": 77.0,
+        "scanners": [
+          "bearer-pqc-rules",
+          "cbomkit"
+        ]
+      },
+      {
+        "name": "C",
+        "bytes": 3120982,
+        "files": 47,
+        "percent": 16.7,
+        "scanners": []
+      },
+      {
+        "name": "TypeScript",
+        "bytes": 771322,
+        "files": 108,
+        "percent": 4.1,
+        "scanners": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "name": "C++",
+        "bytes": 195619,
+        "files": 4,
+        "percent": 1.0,
+        "scanners": []
+      },
+      {
+        "name": "Objective-C",
+        "bytes": 85083,
+        "files": 4,
+        "percent": 0.5,
+        "scanners": []
+      },
+      {
+        "name": "Shell",
+        "bytes": 66304,
+        "files": 9,
+        "percent": 0.4,
+        "scanners": []
+      },
+      {
+        "name": "PowerShell",
+        "bytes": 63203,
+        "files": 2,
+        "percent": 0.3,
+        "scanners": []
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 1304,
+        "files": 2,
+        "percent": 0.0,
+        "scanners": [
+          "bearer-pqc-rules"
+        ]
+      }
+    ],
+    "total_bytes": 18737310,
+    "pqc_rules_percent": 81.2,
+    "cbomkit_percent": 77.0
+  },
+  "pqc": {
+    "total": 1,
+    "by_severity": {
+      "medium": 1
+    },
+    "by_family": [
+      {
+        "family": "key_generation",
+        "title": "Key generation",
+        "severity": "medium",
+        "count": 1,
+        "meaning": "A new RSA or elliptic-curve key pair is created.",
+        "action": "Record what the key is for; use ML-KEM or ML-DSA in new code.",
+        "replacement": "FIPS 203, FIPS 204, FIPS 205"
+      }
+    ],
+    "by_language": {
+      "Go": 1
+    },
+    "dropped_invalid": 0
+  },
+  "inventory": {
+    "total": 5,
+    "by_type": {
+      "algorithm": 5
+    },
+    "by_risk": {
+      "weak": 1,
+      "quantum-vulnerable": 1,
+      "no-known-issue": 3
+    },
+    "risk_policy_version": 1,
+    "merge": {
+      "tool_components": {
+        "cbomkit": 5,
+        "theia": 0
+      },
+      "dropped_invalid": 0,
+      "dropped_filtered": 4,
+      "derived_added": 7,
+      "derived_skipped": 8,
+      "total": 5
+    },
+    "assets": [
+      {
+        "ref": "crypto/algorithm/ed25519",
+        "name": "Ed25519",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/md5",
+        "name": "MD5",
+        "type": "algorithm",
+        "kind": "hash",
+        "risk": [
+          "weak"
+        ],
+        "occurrences": 13,
+        "detectors": [
+          "bearer-rules",
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/nativeprng",
+        "name": "NATIVEPRNG",
+        "type": "algorithm",
+        "kind": "random generator",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/sha-256",
+        "name": "SHA-256",
+        "type": "algorithm",
+        "kind": "hash",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 22,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/sha-512",
+        "name": "SHA-512",
+        "type": "algorithm",
+        "kind": "hash",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit"
+        ]
+      }
+    ]
+  },
+  "highlights": [
+    "1 asset is classically weak or deprecated today: MD5."
+  ]
+}
