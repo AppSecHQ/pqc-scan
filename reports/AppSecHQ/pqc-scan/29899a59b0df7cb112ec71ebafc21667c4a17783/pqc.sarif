@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "pqc-scan",
+          "informationUri": "https://github.com/AppSecHQ/pqc-scan",
+          "version": "0.1.0",
+          "rules": [],
+          "properties": {
+            "bearer": "2.1.3",
+            "pqc-rules": "a714adde37af44d12173908eb8e320730a2a674b"
+          }
+        }
+      },
+      "results": [],
+      "columnKind": "unicodeCodePoints",
+      "versionControlProvenance": [
+        {
+          "repositoryUri": "https://github.com/AppSecHQ/pqc-scan",
+          "revisionId": "29899a59b0df7cb112ec71ebafc21667c4a17783"
+        }
+      ]
+    }
+  ]
+}

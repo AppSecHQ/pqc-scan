@@ -1,0 +1,374 @@
+{
+  "schema_version": 1,
+  "pqcscan_version": "0.1.0",
+  "generated_at": "2026-12-08T04:57:45Z",
+  "target": {
+    "slug": "AppSecHQ/pqc-scan",
+    "url": "https://github.com/AppSecHQ/pqc-scan",
+    "sha": "29899a59b0df7cb112ec71ebafc21667c4a17783",
+    "ref": "main",
+    "name": "src"
+  },
+  "links": {
+    "issue": "https://github.com/AppSecHQ/pqc-scan/issues/1",
+    "run": "https://github.com/AppSecHQ/pqc-scan/actions/runs/47990356995",
+    "report": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/AppSecHQ/pqc-scan/29899a59b0df7cb112ec71ebafc21667c4a17783"
+  },
+  "tools": {
+    "bearer": "2.1.3",
+    "pqc-rules": "a714adde37af44d12173908eb8e320730a2a674b",
+    "bearer-rules": "v0.48.4",
+    "cbomkit-action": "edge@7dfc905c6145",
+    "cbomkit-theia": "1.1.2"
+  },
+  "scanners": [
+    {
+      "name": "bearer-pqc",
+      "status": "ok",
+      "duration_s": 4.0,
+      "detail": ""
+    },
+    {
+      "name": "bearer-weak",
+      "status": "ok",
+      "duration_s": 4.1,
+      "detail": ""
+    },
+    {
+      "name": "cbomkit",
+      "status": "ok",
+      "duration_s": 5.7,
+      "detail": ""
+    },
+    {
+      "name": "theia",
+      "status": "ok",
+      "duration_s": 0.7,
+      "detail": ""
+    }
+  ],
+  "coverage": {
+    "languages": [
+      {
+        "name": "Python",
+        "bytes": 206517,
+        "files": 32,
+        "percent": 97.2,
+        "scanners": [
+          "bearer-pqc-rules",
+          "cbomkit"
+        ]
+      },
+      {
+        "name": "Shell",
+        "bytes": 3128,
+        "files": 2,
+        "percent": 1.5,
+        "scanners": []
+      },
+      {
+        "name": "Java",
+        "bytes": 967,
+        "files": 1,
+        "percent": 0.5,
+        "scanners": [
+          "bearer-pqc-rules",
+          "cbomkit"
+        ]
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 567,
+        "files": 1,
+        "percent": 0.3,
+        "scanners": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "name": "Go",
+        "bytes": 465,
+        "files": 1,
+        "percent": 0.2,
+        "scanners": [
+          "bearer-pqc-rules",
+          "cbomkit"
+        ]
+      },
+      {
+        "name": "PHP",
+        "bytes": 325,
+        "files": 1,
+        "percent": 0.2,
+        "scanners": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "name": "Rust",
+        "bytes": 317,
+        "files": 1,
+        "percent": 0.1,
+        "scanners": []
+      },
+      {
+        "name": "Ruby",
+        "bytes": 217,
+        "files": 1,
+        "percent": 0.1,
+        "scanners": [
+          "bearer-pqc-rules"
+        ]
+      }
+    ],
+    "total_bytes": 212503,
+    "pqc_rules_percent": 98.4,
+    "cbomkit_percent": 97.9
+  },
+  "pqc": {
+    "total": 0,
+    "by_severity": {},
+    "by_family": [],
+    "by_language": {},
+    "dropped_invalid": 0
+  },
+  "inventory": {
+    "total": 16,
+    "by_type": {
+      "algorithm": 11,
+      "certificate": 1,
+      "related-crypto-material": 4
+    },
+    "by_risk": {
+      "weak": 2,
+      "quantum-vulnerable": 8,
+      "needs-review": 2,
+      "no-known-issue": 3
+    },
+    "risk_policy_version": 1,
+    "merge": {
+      "tool_components": {
+        "cbomkit": 13,
+        "theia": 7
+      },
+      "dropped_invalid": 0,
+      "dropped_filtered": 0,
+      "derived_added": 0,
+      "derived_skipped": 0,
+      "total": 16
+    },
+    "assets": [
+      {
+        "ref": "crypto/algorithm/aes-128-gcm",
+        "name": "AES-128-GCM",
+        "type": "algorithm",
+        "kind": "authenticated encryption",
+        "risk": [
+          "needs-review"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/aes-256",
+        "name": "AES-256",
+        "type": "algorithm",
+        "kind": "block cipher",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/ecdsa-secp256r1",
+        "name": "ECDSA-secp256r1",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/md5",
+        "name": "MD5",
+        "type": "algorithm",
+        "kind": "hash",
+        "risk": [
+          "weak"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/nativeprng",
+        "name": "NATIVEPRNG",
+        "type": "algorithm",
+        "kind": "random generator",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/rsa",
+        "name": "RSA",
+        "type": "algorithm",
+        "kind": "public-key",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/rsa-2",
+        "name": "RSA",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/rsa-2048",
+        "name": "RSA-2048",
+        "type": "algorithm",
+        "kind": "public-key",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 2,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+        "name": "RSA-PKCS1-1.5-SHA-256",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 2,
+        "detectors": [
+          "cbomkit",
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/sha-1",
+        "name": "SHA-1",
+        "type": "algorithm",
+        "kind": "hash",
+        "risk": [
+          "weak"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/sha-256",
+        "name": "SHA-256",
+        "type": "algorithm",
+        "kind": "hash",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 3,
+        "detectors": [
+          "cbomkit",
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/related-crypto-material/key",
+        "name": "key",
+        "type": "related-crypto-material",
+        "kind": "secret key (in code)",
+        "risk": [],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/related-crypto-material/rsa-2048",
+        "name": "RSA-2048",
+        "type": "related-crypto-material",
+        "kind": "public key file",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/related-crypto-material/rsa-2048-2",
+        "name": "RSA-2048",
+        "type": "related-crypto-material",
+        "kind": "private key file",
+        "risk": [
+          "quantum-vulnerable",
+          "needs-review"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/related-crypto-material/secret-key",
+        "name": "secret-key",
+        "type": "related-crypto-material",
+        "kind": "secret key (in code)",
+        "risk": [],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/pqc-scan-test-fixture.invalid",
+        "name": "pqc-scan-test-fixture.invalid",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      }
+    ]
+  },
+  "highlights": [
+    "2 assets are classically weak or deprecated today: MD5, SHA-1.",
+    "1 private key file is committed to the repository. Check whether any is used outside tests."
+  ]
+}

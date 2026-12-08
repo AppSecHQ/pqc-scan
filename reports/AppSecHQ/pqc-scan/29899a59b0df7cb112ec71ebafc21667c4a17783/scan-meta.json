@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "target": {
+    "slug": "AppSecHQ/pqc-scan",
+    "url": "https://github.com/AppSecHQ/pqc-scan",
+    "sha": "29899a59b0df7cb112ec71ebafc21667c4a17783",
+    "ref": "main",
+    "name": "src"
+  },
+  "generated_at": "2026-12-08T04:57:45Z",
+  "tools": {
+    "bearer": "2.1.3",
+    "pqc-rules": "a714adde37af44d12173908eb8e320730a2a674b",
+    "bearer-rules": "v0.48.4",
+    "cbomkit-action": "edge@7dfc905c6145",
+    "cbomkit-theia": "1.1.2"
+  },
+  "scanners": [
+    {
+      "name": "bearer-pqc",
+      "status": "ok",
+      "duration_s": 4.0,
+      "detail": ""
+    },
+    {
+      "name": "bearer-weak",
+      "status": "ok",
+      "duration_s": 4.1,
+      "detail": ""
+    },
+    {
+      "name": "cbomkit",
+      "status": "ok",
+      "duration_s": 5.7,
+      "detail": ""
+    },
+    {
+      "name": "theia",
+      "status": "ok",
+      "duration_s": 0.7,
+      "detail": ""
+    }
+  ],
+  "started_at": "2026-12-08T04:57:19Z",
+  "limits": {
+    "max_repo_mb": 500,
+    "max_findings": 20000,
+    "max_components": 5000
+  }
+}

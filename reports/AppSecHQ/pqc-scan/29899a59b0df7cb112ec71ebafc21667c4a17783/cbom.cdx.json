@@ -1,0 +1,765 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:1e7dc602-fb59-5854-9528-37f0680f9fe3",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-08T04:57:45Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "pqc-scan",
+          "version": "0.1.0"
+        },
+        {
+          "type": "application",
+          "name": "bearer",
+          "version": "2.1.3"
+        },
+        {
+          "type": "application",
+          "name": "bearer-rules",
+          "version": "v0.48.4"
+        },
+        {
+          "type": "application",
+          "name": "cbomkit-action",
+          "version": "edge@7dfc905c6145"
+        },
+        {
+          "type": "application",
+          "name": "cbomkit-theia",
+          "version": "1.1.2"
+        },
+        {
+          "type": "application",
+          "name": "pqc-rules",
+          "version": "a714adde37af44d12173908eb8e320730a2a674b"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "target",
+      "name": "AppSecHQ/pqc-scan",
+      "version": "29899a59b0df7cb112ec71ebafc21667c4a17783",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/AppSecHQ/pqc-scan"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "pqcscan:risk-policy-version",
+        "value": "1"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-128-gcm",
+      "name": "AES-128-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "parameterSetIdentifier": "128",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "encrypt"
+          ]
+        },
+        "oid": "2.16.840.1.101.3.4.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/fixtures/sample-app/java/src/main/java/demo/App.java",
+            "line": 26
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "needs-review"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "AES-128 meets NIST security category 1, but CNSA 2.0 and long-lived data call for AES-256."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "AES-256 in an authenticated mode (GCM) or ChaCha20-Poly1305"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-256",
+      "name": "AES-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/fixtures/sample-app/java/src/main/java/demo/App.java",
+            "line": 23
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "no-known-issue"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes)."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-secp256r1",
+      "name": "ECDSA-secp256r1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "curve": "secp256r1",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/fixtures/sample-app/go/main.go",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/md5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "128",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/fixtures/sample-app/java/src/main/java/demo/App.java",
+            "line": 20
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "MD2, MD4 and MD5 are broken; collisions are practical."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "SHA-256 or stronger (SHA-2 or SHA-3)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/nativeprng",
+      "name": "NATIVEPRNG",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "drbg"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/fixtures/sample-app/go/main.go",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "no-known-issue"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes)."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/fixtures/sample-app/certs/test-only-cert.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/fixtures/sample-app/certs/test-only-cert.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "2048",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/fixtures/sample-app/go/main.go",
+            "line": 15
+          },
+          {
+            "location": "tests/fixtures/sample-app/java/src/main/java/demo/App.java",
+            "line": 13
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+      "name": "RSA-PKCS1-1.5-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048",
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/fixtures/sample-app/certs/test-only-cert.pem"
+          },
+          {
+            "location": "tests/fixtures/sample-app/java/src/main/java/demo/App.java",
+            "line": 17
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit"
+        },
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-1",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "160",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        },
+        "oid": "1.3.14.3.2.26"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/fixtures/sample-app/go/main.go",
+            "line": 17
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "SHA-1 is deprecated; collisions have been demonstrated and NIST disallows it for signatures."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "SHA-256 or stronger (SHA-2 or SHA-3)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/fixtures/sample-app/certs/test-only-cert.pem"
+          },
+          {
+            "location": "tests/fixtures/sample-app/go/main.go",
+            "line": 18
+          },
+          {
+            "location": "tests/fixtures/sample-app/java/src/main/java/demo/App.java",
+            "line": 17
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit"
+        },
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "no-known-issue"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes)."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/key",
+      "name": "key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "secret-key",
+          "size": 2048
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/fixtures/sample-app/java/src/main/java/demo/App.java",
+            "line": 13
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "crypto/algorithm/rsa",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/fixtures/sample-app/certs/test-only-cert.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/rsa-2048-2",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/fixtures/sample-app/certs/test-only-key.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "needs-review"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Private key file committed to the repository."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/secret-key",
+      "name": "secret-key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "secret-key",
+          "size": 256
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/fixtures/sample-app/java/src/main/java/demo/App.java",
+            "line": 23
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/pqc-scan-test-fixture.invalid",
+      "name": "pqc-scan-test-fixture.invalid",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "pqc-scan-test-fixture.invalid",
+          "issuerName": "pqc-scan-test-fixture.invalid",
+          "notValidBefore": "2026-12-06T18:59:56Z",
+          "notValidAfter": "2036-12-03T18:59:56Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-2048",
+          "certificateFormat": "X.509",
+          "certificateExtension": "pem"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/fixtures/sample-app/certs/test-only-cert.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-2048: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "crypto/algorithm/ecdsa-secp256r1",
+      "dependsOn": [
+        "crypto/algorithm/nativeprng"
+      ]
+    },
+    {
+      "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2",
+        "crypto/algorithm/sha-256"
+      ]
+    },
+    {
+      "ref": "crypto/related-crypto-material/key",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2048"
+      ]
+    },
+    {
+      "ref": "crypto/related-crypto-material/secret-key",
+      "dependsOn": [
+        "crypto/algorithm/aes-256"
+      ]
+    }
+  ]
+}
