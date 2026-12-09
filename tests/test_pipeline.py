@@ -41,6 +41,17 @@ def test_triage_accepts_and_records_exactly_what_will_be_scanned():
     assert "| Shell | 10.0% | **not covered** | **not covered** |" in result.comment
 
 
+def test_triage_warns_about_a_large_history_but_does_not_refuse():
+    # GitHub's size includes history; the limit is enforced on the checkout after cloning.
+    result = triage(FakeGitHub(target_routes(size=939 * 1024)), REPO, issue(FORM))
+    assert result.accepted and result.record is not None
+    assert "**Large repository.** GitHub reports 939 MB including history" in result.comment
+    assert "more than 500 MB" in result.comment
+
+    small = triage(FakeGitHub(target_routes()), REPO, issue(FORM))
+    assert "| Size | 20 MB including history |" in small.comment and "Large repository" not in small.comment
+
+
 def test_triage_uses_the_canonical_name_after_a_rename():
     routes = target_routes(full_name="new-owner/new-name")
     routes[("GET", "/repos/new-owner/new-name/commits/main")] = {"sha": SHA}
@@ -56,7 +67,6 @@ def test_triage_uses_the_canonical_name_after_a_rename():
         (FORM, {}, "not found"),
         (FORM, target_routes(private=True), "Only public"),
         (FORM, target_routes(visibility="internal"), "Only public"),
-        (FORM, target_routes(size=600 * 1024), "over the 500 MB limit"),
         (FORM.replace("_No response_", "no-such-branch"), target_routes(), "was not found"),
         (FORM.replace("_No response_", "--upload-pack=x"), target_routes(), "git ref may contain"),
     ],

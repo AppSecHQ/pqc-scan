@@ -100,8 +100,9 @@ immediately.
 ### Abuse
 
 - Nothing is scanned without an admin's approval. Triage costs a few API calls and no clone.
-- A requester may have three open requests at a time. Repositories over 500 MB are refused at triage and again
-  after cloning. A scan is limited to 45 minutes.
+- A requester may have three open requests at a time. A checkout over 500 MB is refused after cloning; triage
+  shows GitHub's size figure, which includes history, and warns the approver when it is over 500 MB. The clone
+  fetch is limited to 10 minutes and a scan to 45.
 - Scans of different issues may run in parallel; two scans of the same issue cannot.
 
 ## Known limits

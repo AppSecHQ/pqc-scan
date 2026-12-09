@@ -118,9 +118,10 @@ def triage(gh: GitHub, repo: str, issue: dict, limits: Limits = LIMITS) -> Triag
         return _rejected("Only public GitHub repositories can be scanned.")
     if meta.get("disabled"):
         return _rejected("The repository is disabled.")
-    size_mb = (meta.get("size") or 0) / 1024
-    if size_mb > limits.max_repo_mb:
-        return _rejected(f"The repository is {size_mb:.0f} MB, over the {limits.max_repo_mb} MB limit.")
+    # GitHub's figure counts the whole history. The scan fetches one commit, so this is only an upper bound:
+    # the limit is enforced on the checkout itself (target.clone), and triage just warns.
+    size = meta.get("size")
+    size_mb = size / 1024 if isinstance(size, int) and not isinstance(size, bool) and size > 0 else 0.0
 
     ref = request.ref or meta.get("default_branch")
     try:
@@ -157,9 +158,16 @@ def triage(gh: GitHub, repo: str, issue: dict, limits: Limits = LIMITS) -> Triag
         "|---|---|",
         f"| Repository | [{md_code(slug)}](https://github.com/{slug})" + (f" ({', '.join(notes)})" if notes else "") + " |",
         f"| Commit | [{md_code(sha[:12])}](https://github.com/{slug}/tree/{sha}) on {md_code(ref)} |",
-        f"| Size | {size_mb:.0f} MB (limit {limits.max_repo_mb} MB) |",
+        f"| Size | {size_mb:.0f} MB including history |",
         "",
     ]
+    if size_mb > limits.max_repo_mb:
+        lines += [
+            f"**Large repository.** GitHub reports {size_mb:.0f} MB including history. The scan fetches one commit; "
+            f"if those files come to more than {limits.max_repo_mb} MB, the scan stops after cloning and reports "
+            "that here.",
+            "",
+        ]
     if coverage["languages"]:
         lines += [
             f"The PQC rules can read **{coverage['pqc_rules_percent']}%** of the code and the source-level inventory "

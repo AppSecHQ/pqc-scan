@@ -329,7 +329,7 @@ not suggestions.
 
 | Limit | Value |
 |---|---|
-| Repository size (GitHub API `size`) | 500 MB |
+| Checkout size (the files of the one scanned commit) | 500 MB, enforced after cloning. Triage shows GitHub's history-inclusive size and warns above 500 MB; it does not refuse (changed 2026-12-09 after a 939 MB repository was refused on history size alone) |
 | Scan job timeout | 45 minutes for the job, 35 for the scanners, per-tool timeouts inside that |
 | Concurrent scans | 1 per issue; different issues in parallel |
 | Open requests per requester | 3 |
