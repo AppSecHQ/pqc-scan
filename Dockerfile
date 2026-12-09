@@ -25,8 +25,11 @@ COPY pqcscan/data/tools.lock.json /fetch/tools.lock.json
 RUN python3 /fetch/fetch_tools.py --lock /fetch/tools.lock.json --dest /fetch/out --platform "linux_${TARGETARCH}"
 
 FROM ${BASE_IMAGE}
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends python3 python3-venv \
+# The Ubuntu mirrors are briefly inconsistent while they sync, which fails `apt-get update`; retry for a while.
+RUN for attempt in 1 2 3 4 5 6; do \
+        apt-get update && apt-get install -y --no-install-recommends python3 python3-venv && ok=1 && break; \
+        echo "apt failed (attempt $attempt), retrying in 20s"; rm -rf /var/lib/apt/lists/*; sleep 20; \
+    done; [ "${ok:-}" = 1 ] \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=cbomkit /cbomkit-action /opt/cbomkit-action
