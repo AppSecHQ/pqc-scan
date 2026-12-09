@@ -1,0 +1,522 @@
+{
+  "schema_version": 1,
+  "pqcscan_version": "0.1.0",
+  "generated_at": "2026-12-09T01:13:30Z",
+  "target": {
+    "slug": "cloudflare/circl",
+    "url": "https://github.com/cloudflare/circl",
+    "sha": "31be93db4772d9482a06c44eb2ed134fdacd2a2b",
+    "ref": "main",
+    "name": "src"
+  },
+  "links": {
+    "issue": "https://github.com/AppSecHQ/pqc-scan/issues/5",
+    "run": "https://github.com/AppSecHQ/pqc-scan/actions/runs/48202669560",
+    "report": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/cloudflare/circl/31be93db4772d9482a06c44eb2ed134fdacd2a2b"
+  },
+  "tools": {
+    "bearer": "2.1.3",
+    "pqc-rules": "a714adde37af44d12173908eb8e320730a2a674b",
+    "bearer-rules": "v0.48.4",
+    "cbomkit-action": "edge@7dfc905c6145",
+    "cbomkit-theia": "1.1.2"
+  },
+  "scanners": [
+    {
+      "name": "bearer-pqc",
+      "status": "ok",
+      "duration_s": 11.4,
+      "detail": ""
+    },
+    {
+      "name": "bearer-weak",
+      "status": "ok",
+      "duration_s": 11.0,
+      "detail": ""
+    },
+    {
+      "name": "cbomkit",
+      "status": "ok",
+      "duration_s": 16.8,
+      "detail": ""
+    },
+    {
+      "name": "theia",
+      "status": "ok",
+      "duration_s": 3.8,
+      "detail": ""
+    }
+  ],
+  "coverage": {
+    "languages": [
+      {
+        "name": "Go",
+        "bytes": 3068216,
+        "files": 606,
+        "percent": 98.4,
+        "scanners": [
+          "bearer-pqc-rules",
+          "cbomkit"
+        ]
+      },
+      {
+        "name": "C",
+        "bytes": 51312,
+        "files": 7,
+        "percent": 1.6,
+        "scanners": []
+      }
+    ],
+    "total_bytes": 3119528,
+    "pqc_rules_percent": 98.4,
+    "cbomkit_percent": 98.4
+  },
+  "pqc": {
+    "total": 82,
+    "by_severity": {
+      "high": 13,
+      "medium": 69
+    },
+    "by_family": [
+      {
+        "family": "key_agreement",
+        "title": "Key exchange",
+        "severity": "high",
+        "count": 13,
+        "meaning": "Two sides agree on a secret key with Diffie-Hellman or an elliptic curve.",
+        "action": "Move to a hybrid exchange that adds ML-KEM.",
+        "replacement": "FIPS 203 (ML-KEM), hybrid per RFC 10024 / SP 800-227"
+      },
+      {
+        "family": "signature",
+        "title": "Signature",
+        "severity": "medium",
+        "count": 4,
+        "meaning": "Data is signed or verified with RSA, DSA, ECDSA or EdDSA.",
+        "action": "Plan a move to ML-DSA together with whoever verifies the signature.",
+        "replacement": "FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA)"
+      },
+      {
+        "family": "key_generation",
+        "title": "Key generation",
+        "severity": "medium",
+        "count": 10,
+        "meaning": "A new RSA or elliptic-curve key pair is created.",
+        "action": "Record what the key is for; use ML-KEM or ML-DSA in new code.",
+        "replacement": "FIPS 203, FIPS 204, FIPS 205"
+      },
+      {
+        "family": "prestandard_algorithm",
+        "title": "Pre-standard post-quantum algorithm",
+        "severity": "medium",
+        "count": 55,
+        "meaning": "An early version of a post-quantum algorithm (Kyber, Dilithium and others) is used.",
+        "action": "Move to the final version (ML-KEM, ML-DSA, SLH-DSA).",
+        "replacement": "FIPS 203, FIPS 204, FIPS 205 final parameter sets"
+      }
+    ],
+    "by_language": {
+      "Go": 82
+    },
+    "dropped_invalid": 0
+  },
+  "inventory": {
+    "total": 28,
+    "by_type": {
+      "algorithm": 28
+    },
+    "by_risk": {
+      "weak": 2,
+      "quantum-vulnerable": 8,
+      "pre-standard-pqc": 6,
+      "no-known-issue": 14
+    },
+    "risk_policy_version": 1,
+    "merge": {
+      "tool_components": {
+        "cbomkit": 16
+      },
+      "dropped_invalid": 0,
+      "dropped_filtered": 0,
+      "derived_added": 109,
+      "derived_skipped": 2,
+      "total": 28
+    },
+    "assets": [
+      {
+        "ref": "crypto/algorithm/aes",
+        "name": "AES",
+        "type": "algorithm",
+        "kind": "block cipher",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 3,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/aes-gcm",
+        "name": "AES-GCM",
+        "type": "algorithm",
+        "kind": "authenticated encryption",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 2,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/dilithium",
+        "name": "Dilithium",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "pre-standard-pqc"
+        ],
+        "occurrences": 3,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/ec-secp256r1",
+        "name": "EC-secp256r1",
+        "type": "algorithm",
+        "kind": "public-key",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/ec-secp384r1",
+        "name": "EC-secp384r1",
+        "type": "algorithm",
+        "kind": "public-key",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/ec-secp521r1",
+        "name": "EC-secp521r1",
+        "type": "algorithm",
+        "kind": "public-key",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/ecdh",
+        "name": "ECDH",
+        "type": "algorithm",
+        "kind": "key agreement",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 5,
+        "detectors": [
+          "bearer-pqc-rules",
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/ed25519",
+        "name": "Ed25519",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 6,
+        "detectors": [
+          "bearer-pqc-rules",
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/ed448",
+        "name": "Ed448",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 4,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/frodokem",
+        "name": "FrodoKEM",
+        "type": "algorithm",
+        "kind": "key encapsulation",
+        "risk": [
+          "pre-standard-pqc"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/hkdf",
+        "name": "HKDF",
+        "type": "algorithm",
+        "kind": "key derivation",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/hkdf-sha-256",
+        "name": "HKDF-SHA-256",
+        "type": "algorithm",
+        "kind": "key derivation",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/hmac",
+        "name": "HMAC",
+        "type": "algorithm",
+        "kind": "MAC",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/kyber",
+        "name": "Kyber",
+        "type": "algorithm",
+        "kind": "key encapsulation",
+        "risk": [
+          "pre-standard-pqc"
+        ],
+        "occurrences": 14,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/nativeprng",
+        "name": "NATIVEPRNG",
+        "type": "algorithm",
+        "kind": "random generator",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 12,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/pre-standard-pqc-algorithm-unspecified",
+        "name": "Pre-standard PQC algorithm (unspecified)",
+        "type": "algorithm",
+        "kind": "algorithm",
+        "risk": [
+          "pre-standard-pqc"
+        ],
+        "occurrences": 8,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/sha-256",
+        "name": "SHA-256",
+        "type": "algorithm",
+        "kind": "hash",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 4,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/sha-512",
+        "name": "SHA-512",
+        "type": "algorithm",
+        "kind": "hash",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 9,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/sha3-224",
+        "name": "SHA3-224",
+        "type": "algorithm",
+        "kind": "hash",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/sha3-256",
+        "name": "SHA3-256",
+        "type": "algorithm",
+        "kind": "hash",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 23,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/sha3-384",
+        "name": "SHA3-384",
+        "type": "algorithm",
+        "kind": "hash",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/sha3-512",
+        "name": "SHA3-512",
+        "type": "algorithm",
+        "kind": "hash",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 16,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/shake128",
+        "name": "SHAKE128",
+        "type": "algorithm",
+        "kind": "extendable-output function",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 14,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/shake256",
+        "name": "SHAKE256",
+        "type": "algorithm",
+        "kind": "extendable-output function",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 81,
+        "detectors": [
+          "cbomkit"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/sidh",
+        "name": "SIDH",
+        "type": "algorithm",
+        "kind": "key agreement",
+        "risk": [
+          "weak",
+          "pre-standard-pqc"
+        ],
+        "occurrences": 29,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/sike",
+        "name": "SIKE",
+        "type": "algorithm",
+        "kind": "key encapsulation",
+        "risk": [
+          "weak",
+          "pre-standard-pqc"
+        ],
+        "occurrences": 29,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/x25519",
+        "name": "X25519",
+        "type": "algorithm",
+        "kind": "key agreement",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 9,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/x448",
+        "name": "X448",
+        "type": "algorithm",
+        "kind": "key agreement",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 5,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      }
+    ]
+  },
+  "highlights": [
+    "13 places establish or encrypt keys with quantum-vulnerable algorithms: key exchange (13). Traffic or data protected this way can be recorded today and decrypted once a quantum computer exists.",
+    "2 assets are classically weak or deprecated today: SIDH, SIKE.",
+    "4 places sign or verify with quantum-vulnerable algorithms: signature (4). Every verifier has to change before the signer does.",
+    "55 places use a pre-standard post-quantum algorithm; move to the final FIPS 203/204/205 versions."
+  ]
+}

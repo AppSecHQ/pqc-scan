@@ -1,0 +1,2344 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "pqc-scan",
+          "informationUri": "https://github.com/AppSecHQ/pqc-scan",
+          "version": "0.1.0",
+          "rules": [
+            {
+              "id": "go_pqc_key_agreement",
+              "name": "go_pqc_key_agreement",
+              "shortDescription": {
+                "text": "Quantum-vulnerable key exchange"
+              },
+              "fullDescription": {
+                "text": "Two sides agree on a secret key with Diffie-Hellman or an elliptic curve."
+              },
+              "help": {
+                "text": "Two sides agree on a secret key with Diffie-Hellman or an elliptic curve.\n\nWhat to do: Move to a hybrid exchange that adds ML-KEM.\n\nReplacement: FIPS 203 (ML-KEM), hybrid per RFC 10024 / SP 800-227\nNIST IR 8547: IR 8547 Table 4\nCNSA 2.0: ML-KEM-1024\n\nThis rule matches `crypto/ecdh` `ECDH` calls, `curve25519` and NaCl `box` from golang.org/x/crypto, legacy `elliptic.Curve.ScalarMult`, the DHKEM constructors of `crypto/hpke` and circl `hpke`, circl `x25519` and `x448`, and the secp256k1 and ECIES shared-secret helpers.\n\nStandards:\n- OWASP Top 10: OWASP Top 10 A04:2025 Cryptographic Failures (A02:2021)\n- OWASP ASVS: OWASP ASVS 5.0 (11.2.2, 11.6.2)\n- PCI DSS: PCI DSS 4.0.1 (12.3.3, 4.2.1)\n- NIST SP 800-53: NIST SP 800-53 Rev. 5 (SC-8, SC-12, SC-13)\n- ISO/IEC 27001: ISO/IEC 27001:2022 A.8.24\n- NIST CSF: NIST CSF 2.0 (PR.DS-02)\n- NIS2: NIS2 Implementing Regulation (EU) 2024/2690, Annex 9.2"
+              },
+              "helpUri": "https://github.com/Bearer/pqc-rules/blob/main/docs/RULES.md",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "CWE-327",
+                  "key_agreement"
+                ],
+                "security-severity": "7.0"
+              }
+            },
+            {
+              "id": "go_pqc_key_generation",
+              "name": "go_pqc_key_generation",
+              "shortDescription": {
+                "text": "Quantum-vulnerable key pair generation"
+              },
+              "fullDescription": {
+                "text": "A new RSA or elliptic-curve key pair is created."
+              },
+              "help": {
+                "text": "A new RSA or elliptic-curve key pair is created.\n\nWhat to do: Record what the key is for; use ML-KEM or ML-DSA in new code.\n\nReplacement: FIPS 203, FIPS 204, FIPS 205\nNIST IR 8547: IR 8547 Tables 2 and 4\nCNSA 2.0: ML-KEM-1024, ML-DSA-87\n\nThis rule matches key generation in `crypto/rsa`, `crypto/ecdsa`, `crypto/ed25519`, `crypto/dsa`, `crypto/elliptic` and `crypto/ecdh`, NaCl `box` and `sign`, circl `ed448`, `x25519` and `x448`, and the secp256k1 and ECIES packages.\n\nStandards:\n- OWASP Top 10: OWASP Top 10 A04:2025 Cryptographic Failures (A02:2021)\n- OWASP ASVS: OWASP ASVS 5.0 (11.1.2, 11.2.2, 11.6.1)\n- PCI DSS: PCI DSS 4.0.1 (12.3.3, 3.7)\n- NIST SP 800-53: NIST SP 800-53 Rev. 5 (SC-12, SC-13)\n- ISO/IEC 27001: ISO/IEC 27001:2022 A.8.24\n- NIST CSF: NIST CSF 2.0 (ID.AM-08)\n- NIS2: NIS2 Implementing Regulation (EU) 2024/2690, Annex 9.2"
+              },
+              "helpUri": "https://github.com/Bearer/pqc-rules/blob/main/docs/RULES.md",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "CWE-327",
+                  "key_generation"
+                ],
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "go_pqc_prestandard_algorithm",
+              "name": "go_pqc_prestandard_algorithm",
+              "shortDescription": {
+                "text": "Pre-standard post-quantum algorithm"
+              },
+              "fullDescription": {
+                "text": "An early version of a post-quantum algorithm (Kyber, Dilithium and others) is used."
+              },
+              "help": {
+                "text": "An early version of a post-quantum algorithm (Kyber, Dilithium and others) is used.\n\nWhat to do: Move to the final version (ML-KEM, ML-DSA, SLH-DSA).\n\nReplacement: FIPS 203, FIPS 204, FIPS 205 final parameter sets\nNIST IR 8547: IR 8547 Tables 3 and 5\nCNSA 2.0: ML-KEM-1024, ML-DSA-87\n\nThis rule matches the cloudflare/circl Kyber, Dilithium, FrodoKEM, SIDH, SIKE and CSIDH packages, circl Kyber hybrids and scheme lookups by name, and liboqs-go `Init` calls with a Kyber, Dilithium, Falcon, SPHINCS+, BIKE, HQC, FrodoKEM, NTRU or Classic McEliece name.\n\nStandards:\n- OWASP Top 10: OWASP Top 10 A04:2025 Cryptographic Failures (A02:2021)\n- OWASP ASVS: OWASP ASVS 5.0 (11.2.2, 11.6.1, 11.6.2)\n- PCI DSS: PCI DSS 4.0.1 (12.3.3)\n- NIST SP 800-53: NIST SP 800-53 Rev. 5 (SC-13)\n- ISO/IEC 27001: ISO/IEC 27001:2022 A.8.24\n- NIST CSF: NIST CSF 2.0 (ID.AM-08)\n- NIS2: NIS2 Implementing Regulation (EU) 2024/2690, Annex 9.2"
+              },
+              "helpUri": "https://github.com/Bearer/pqc-rules/blob/main/docs/RULES.md",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "CWE-327",
+                  "prestandard_algorithm"
+                ],
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "go_pqc_signature",
+              "name": "go_pqc_signature",
+              "shortDescription": {
+                "text": "Quantum-vulnerable digital signature"
+              },
+              "fullDescription": {
+                "text": "Data is signed or verified with RSA, DSA, ECDSA or EdDSA."
+              },
+              "help": {
+                "text": "Data is signed or verified with RSA, DSA, ECDSA or EdDSA.\n\nWhat to do: Plan a move to ML-DSA together with whoever verifies the signature.\n\nReplacement: FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA)\nNIST IR 8547: IR 8547 Table 2\nCNSA 2.0: ML-DSA-87 (LMS/XMSS for firmware)\n\nThis rule matches sign and verify functions of `crypto/rsa`, `crypto/ecdsa`, `crypto/ed25519` and `crypto/dsa`, `Sign` calls that pass `rsa.PSSOptions` or `ed25519.Options`, NaCl `sign` from golang.org/x/crypto, circl `ed448` and secp256k1 `ecdsa`.\n\nStandards:\n- OWASP Top 10: OWASP Top 10 A04:2025 Cryptographic Failures (A02:2021)\n- OWASP ASVS: OWASP ASVS 5.0 (11.2.2, 11.6.1)\n- PCI DSS: PCI DSS 4.0.1 (12.3.3)\n- NIST SP 800-53: NIST SP 800-53 Rev. 5 (SC-13)\n- ISO/IEC 27001: ISO/IEC 27001:2022 A.8.24\n- NIST CSF: NIST CSF 2.0 (ID.AM-08)\n- NIS2: NIS2 Implementing Regulation (EU) 2024/2690, Annex 9.2"
+              },
+              "helpUri": "https://github.com/Bearer/pqc-rules/blob/main/docs/RULES.md",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "CWE-327",
+                  "signature"
+                ],
+                "security-severity": "5.0"
+              }
+            }
+          ],
+          "properties": {
+            "bearer": "2.1.3",
+            "pqc-rules": "a714adde37af44d12173908eb8e320730a2a674b"
+          }
+        }
+      },
+      "results": [
+        {
+          "ruleId": "go_pqc_key_agreement",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Quantum-vulnerable key exchange. Move to a hybrid exchange that adds ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hpke/shortkem.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 50,
+                  "endLine": 50,
+                  "startColumn": 12,
+                  "endColumn": 33
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "1133cbb3648d71c2dece60d5ef2a88f4_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_key_agreement",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Quantum-vulnerable key exchange. Move to a hybrid exchange that adds ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hpke/xkem.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35,
+                  "endLine": 35,
+                  "startColumn": 7,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "7789b0d78ff002f75e6c2e31ef5651be_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_key_agreement",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Quantum-vulnerable key exchange. Move to a hybrid exchange that adds ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hpke/xkem.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 43,
+                  "endLine": 43,
+                  "startColumn": 7,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "7789b0d78ff002f75e6c2e31ef5651be_1"
+          }
+        },
+        {
+          "ruleId": "go_pqc_key_agreement",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Quantum-vulnerable key exchange. Move to a hybrid exchange that adds ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/hybrid/ckem.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 176,
+                  "endLine": 176,
+                  "startColumn": 20,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "36ba8c3e006be213bed64eb270a948a5_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_key_agreement",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Quantum-vulnerable key exchange. Move to a hybrid exchange that adds ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/hybrid/xkem.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 144,
+                  "endLine": 144,
+                  "startColumn": 7,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "bec69ecb2d438cb7389018ccead4d5cd_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_key_agreement",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Quantum-vulnerable key exchange. Move to a hybrid exchange that adds ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/hybrid/xkem.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 152,
+                  "endLine": 152,
+                  "startColumn": 7,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "bec69ecb2d438cb7389018ccead4d5cd_1"
+          }
+        },
+        {
+          "ruleId": "go_pqc_key_agreement",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Quantum-vulnerable key exchange. Move to a hybrid exchange that adds ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/schemes/schemes.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 36,
+                  "endLine": 36,
+                  "startColumn": 2,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "c256d0e9c327505cbceb3726d075c061_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_key_agreement",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Quantum-vulnerable key exchange. Move to a hybrid exchange that adds ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/schemes/schemes.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 37,
+                  "endLine": 37,
+                  "startColumn": 2,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "c256d0e9c327505cbceb3726d075c061_1"
+          }
+        },
+        {
+          "ruleId": "go_pqc_key_agreement",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Quantum-vulnerable key exchange. Move to a hybrid exchange that adds ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/schemes/schemes.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 38,
+                  "endLine": 38,
+                  "startColumn": 2,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "c256d0e9c327505cbceb3726d075c061_2"
+          }
+        },
+        {
+          "ruleId": "go_pqc_key_agreement",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Quantum-vulnerable key exchange. Move to a hybrid exchange that adds ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/schemes/schemes.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 39,
+                  "endLine": 39,
+                  "startColumn": 2,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "c256d0e9c327505cbceb3726d075c061_3"
+          }
+        },
+        {
+          "ruleId": "go_pqc_key_agreement",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Quantum-vulnerable key exchange. Move to a hybrid exchange that adds ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/schemes/schemes.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 40,
+                  "endLine": 40,
+                  "startColumn": 2,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "c256d0e9c327505cbceb3726d075c061_4"
+          }
+        },
+        {
+          "ruleId": "go_pqc_key_agreement",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Quantum-vulnerable key exchange. Move to a hybrid exchange that adds ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/xwing/xwing.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 258,
+                  "endLine": 258,
+                  "startColumn": 2,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "f12f7e78652298e9caff78448681a2fd_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_key_agreement",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Quantum-vulnerable key exchange. Move to a hybrid exchange that adds ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/xwing/xwing.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 292,
+                  "endLine": 292,
+                  "startColumn": 2,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "f12f7e78652298e9caff78448681a2fd_1"
+          }
+        },
+        {
+          "ruleId": "go_pqc_signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable digital signature. Plan a move to ML-DSA together with whoever verifies the signature."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sign/eddilithium2/eddilithium.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 88,
+                  "endLine": 91,
+                  "startColumn": 10
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "9464cf44050b8047c772dc32c5098dea_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable digital signature. Plan a move to ML-DSA together with whoever verifies the signature."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sign/eddilithium2/eddilithium.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 107,
+                  "endLine": 111,
+                  "startColumn": 6
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "9464cf44050b8047c772dc32c5098dea_1"
+          }
+        },
+        {
+          "ruleId": "go_pqc_signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable digital signature. Plan a move to ML-DSA together with whoever verifies the signature."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sign/eddilithium3/eddilithium.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 81,
+                  "endLine": 85,
+                  "startColumn": 10
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "ba3b7289d8fe7e42f6639fbabf3639b9_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable digital signature. Plan a move to ML-DSA together with whoever verifies the signature."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sign/eddilithium3/eddilithium.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 101,
+                  "endLine": 106,
+                  "startColumn": 6
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "ba3b7289d8fe7e42f6639fbabf3639b9_1"
+          }
+        },
+        {
+          "ruleId": "go_pqc_key_generation",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable key pair generation. Record what the key is for; use ML-KEM or ML-DSA in new code."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hpke/xkem.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 153,
+                  "endLine": 153,
+                  "startColumn": 4,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "1b90fae2da41a861bc7d7b4c08c9ce42_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_key_generation",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable key pair generation. Record what the key is for; use ML-KEM or ML-DSA in new code."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hpke/xkem.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 158,
+                  "endLine": 158,
+                  "startColumn": 4,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "1b90fae2da41a861bc7d7b4c08c9ce42_1"
+          }
+        },
+        {
+          "ruleId": "go_pqc_key_generation",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable key pair generation. Record what the key is for; use ML-KEM or ML-DSA in new code."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/hybrid/xkem.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 74,
+                  "endLine": 74,
+                  "startColumn": 3,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "55f6e2bf455b45267983da944eb5341d_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_key_generation",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable key pair generation. Record what the key is for; use ML-KEM or ML-DSA in new code."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/hybrid/xkem.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 79,
+                  "endLine": 79,
+                  "startColumn": 3,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "55f6e2bf455b45267983da944eb5341d_1"
+          }
+        },
+        {
+          "ruleId": "go_pqc_key_generation",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable key pair generation. Record what the key is for; use ML-KEM or ML-DSA in new code."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/xwing/xwing.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 127,
+                  "endLine": 127,
+                  "startColumn": 2,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "2395e8cf06e2ff03cbe58a212d33ad9e_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_key_generation",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable key pair generation. Record what the key is for; use ML-KEM or ML-DSA in new code."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/xwing/xwing.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 254,
+                  "endLine": 254,
+                  "startColumn": 2,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "2395e8cf06e2ff03cbe58a212d33ad9e_1"
+          }
+        },
+        {
+          "ruleId": "go_pqc_key_generation",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable key pair generation. Record what the key is for; use ML-KEM or ML-DSA in new code."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sign/eddilithium2/eddilithium.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 75,
+                  "endLine": 75,
+                  "startColumn": 9,
+                  "endColumn": 41
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "c2f468f5a997ed3e1c720ab4a2aae1fd_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_key_generation",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable key pair generation. Record what the key is for; use ML-KEM or ML-DSA in new code."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sign/eddilithium2/eddilithium.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 131,
+                  "endLine": 131,
+                  "startColumn": 9,
+                  "endColumn": 59
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "c2f468f5a997ed3e1c720ab4a2aae1fd_1"
+          }
+        },
+        {
+          "ruleId": "go_pqc_key_generation",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable key pair generation. Record what the key is for; use ML-KEM or ML-DSA in new code."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sign/eddilithium3/eddilithium.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 68,
+                  "endLine": 68,
+                  "startColumn": 9,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "810d788c4ee79cef3bb8b6ef596d641d_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_key_generation",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable key pair generation. Record what the key is for; use ML-KEM or ML-DSA in new code."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sign/eddilithium3/eddilithium.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 126,
+                  "endLine": 126,
+                  "startColumn": 9,
+                  "endColumn": 57
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "810d788c4ee79cef3bb8b6ef596d641d_1"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hpke/algs.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 283,
+                  "endLine": 283,
+                  "startColumn": 33,
+                  "endColumn": 50
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "63d8c89a8aca10b4e57576bac8712675_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/hybrid/hybrid.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 68,
+                  "endLine": 68,
+                  "startColumn": 2,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "070093e5e767e17f46247afed334c42b_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/hybrid/hybrid.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 74,
+                  "endLine": 74,
+                  "startColumn": 2,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "070093e5e767e17f46247afed334c42b_1"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/hybrid/hybrid.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 80,
+                  "endLine": 80,
+                  "startColumn": 2,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "070093e5e767e17f46247afed334c42b_2"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/hybrid/hybrid.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 86,
+                  "endLine": 86,
+                  "startColumn": 2,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "070093e5e767e17f46247afed334c42b_3"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/hybrid/hybrid.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 92,
+                  "endLine": 92,
+                  "startColumn": 2,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "070093e5e767e17f46247afed334c42b_4"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/schemes/schemes.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 41,
+                  "endLine": 41,
+                  "startColumn": 2,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "1537df7dd0d1cdbfe0a65762a427d091_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/schemes/schemes.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 42,
+                  "endLine": 42,
+                  "startColumn": 2,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "1537df7dd0d1cdbfe0a65762a427d091_1"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/schemes/schemes.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 43,
+                  "endLine": 43,
+                  "startColumn": 2,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "1537df7dd0d1cdbfe0a65762a427d091_2"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/schemes/schemes.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 44,
+                  "endLine": 44,
+                  "startColumn": 2,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "1537df7dd0d1cdbfe0a65762a427d091_3"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/schemes/schemes.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 48,
+                  "endLine": 48,
+                  "startColumn": 2,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "1537df7dd0d1cdbfe0a65762a427d091_4"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/schemes/schemes.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 49,
+                  "endLine": 49,
+                  "startColumn": 2,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "1537df7dd0d1cdbfe0a65762a427d091_5"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/schemes/schemes.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 50,
+                  "endLine": 50,
+                  "startColumn": 2,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "1537df7dd0d1cdbfe0a65762a427d091_6"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/schemes/schemes.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 51,
+                  "endLine": 51,
+                  "startColumn": 2,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "1537df7dd0d1cdbfe0a65762a427d091_7"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/schemes/schemes.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 52,
+                  "endLine": 52,
+                  "startColumn": 2,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "1537df7dd0d1cdbfe0a65762a427d091_8"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep434/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 77,
+                  "endLine": 77,
+                  "startColumn": 11,
+                  "endColumn": 61
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "60a6c55230a2144f0ae25c2b24e5ade9_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep434/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 102,
+                  "endLine": 102,
+                  "startColumn": 8,
+                  "endColumn": 59
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "60a6c55230a2144f0ae25c2b24e5ade9_1"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep434/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 154,
+                  "endLine": 154,
+                  "startColumn": 9,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "60a6c55230a2144f0ae25c2b24e5ade9_2"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep434/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 172,
+                  "endLine": 172,
+                  "startColumn": 13,
+                  "endColumn": 63
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "60a6c55230a2144f0ae25c2b24e5ade9_3"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep434/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 177,
+                  "endLine": 177,
+                  "startColumn": 9,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "60a6c55230a2144f0ae25c2b24e5ade9_4"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep434/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 189,
+                  "endLine": 189,
+                  "startColumn": 8,
+                  "endColumn": 58
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "60a6c55230a2144f0ae25c2b24e5ade9_5"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep434/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 200,
+                  "endLine": 200,
+                  "startColumn": 8,
+                  "endColumn": 59
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "60a6c55230a2144f0ae25c2b24e5ade9_6"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep434/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 208,
+                  "endLine": 208,
+                  "startColumn": 11,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "60a6c55230a2144f0ae25c2b24e5ade9_7"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep503/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 77,
+                  "endLine": 77,
+                  "startColumn": 11,
+                  "endColumn": 61
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "100b2c3905bd9e27dc3d9d85dac2108a_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep503/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 102,
+                  "endLine": 102,
+                  "startColumn": 8,
+                  "endColumn": 59
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "100b2c3905bd9e27dc3d9d85dac2108a_1"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep503/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 154,
+                  "endLine": 154,
+                  "startColumn": 9,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "100b2c3905bd9e27dc3d9d85dac2108a_2"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep503/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 172,
+                  "endLine": 172,
+                  "startColumn": 13,
+                  "endColumn": 63
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "100b2c3905bd9e27dc3d9d85dac2108a_3"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep503/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 177,
+                  "endLine": 177,
+                  "startColumn": 9,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "100b2c3905bd9e27dc3d9d85dac2108a_4"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep503/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 189,
+                  "endLine": 189,
+                  "startColumn": 8,
+                  "endColumn": 58
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "100b2c3905bd9e27dc3d9d85dac2108a_5"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep503/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 200,
+                  "endLine": 200,
+                  "startColumn": 8,
+                  "endColumn": 59
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "100b2c3905bd9e27dc3d9d85dac2108a_6"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep503/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 208,
+                  "endLine": 208,
+                  "startColumn": 11,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "100b2c3905bd9e27dc3d9d85dac2108a_7"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep751/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 77,
+                  "endLine": 77,
+                  "startColumn": 11,
+                  "endColumn": 61
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "9f38df080879ce222b94f1a782c313d1_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep751/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 102,
+                  "endLine": 102,
+                  "startColumn": 8,
+                  "endColumn": 59
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "9f38df080879ce222b94f1a782c313d1_1"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep751/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 154,
+                  "endLine": 154,
+                  "startColumn": 9,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "9f38df080879ce222b94f1a782c313d1_2"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep751/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 172,
+                  "endLine": 172,
+                  "startColumn": 13,
+                  "endColumn": 63
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "9f38df080879ce222b94f1a782c313d1_3"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep751/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 177,
+                  "endLine": 177,
+                  "startColumn": 9,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "9f38df080879ce222b94f1a782c313d1_4"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep751/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 189,
+                  "endLine": 189,
+                  "startColumn": 8,
+                  "endColumn": 58
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "9f38df080879ce222b94f1a782c313d1_5"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep751/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 200,
+                  "endLine": 200,
+                  "startColumn": 8,
+                  "endColumn": 59
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "9f38df080879ce222b94f1a782c313d1_6"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/sikep751/sike.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 208,
+                  "endLine": 208,
+                  "startColumn": 11,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "9f38df080879ce222b94f1a782c313d1_7"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/templates/pkg.templ.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 82,
+                  "endLine": 82,
+                  "startColumn": 11,
+                  "endColumn": 66
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "687203eb635b80e05afd9474e5cfc4bc_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/templates/pkg.templ.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 107,
+                  "endLine": 107,
+                  "startColumn": 8,
+                  "endColumn": 64
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "687203eb635b80e05afd9474e5cfc4bc_1"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/templates/pkg.templ.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 177,
+                  "endLine": 177,
+                  "startColumn": 13,
+                  "endColumn": 68
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "687203eb635b80e05afd9474e5cfc4bc_2"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/templates/pkg.templ.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 194,
+                  "endLine": 194,
+                  "startColumn": 8,
+                  "endColumn": 63
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "687203eb635b80e05afd9474e5cfc4bc_3"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "kem/sike/templates/pkg.templ.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 205,
+                  "endLine": 205,
+                  "startColumn": 8,
+                  "endColumn": 64
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "687203eb635b80e05afd9474e5cfc4bc_4"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sign/eddilithium2/eddilithium.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 74,
+                  "endLine": 74,
+                  "startColumn": 14,
+                  "endColumn": 42
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "a85f6810f98f0d477f51a16b7a2c33d0_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sign/eddilithium2/eddilithium.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 83,
+                  "endLine": 87,
+                  "startColumn": 2
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "a85f6810f98f0d477f51a16b7a2c33d0_1"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sign/eddilithium2/eddilithium.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 100,
+                  "endLine": 104,
+                  "startColumn": 6
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "a85f6810f98f0d477f51a16b7a2c33d0_2"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sign/eddilithium3/eddilithium.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 67,
+                  "endLine": 67,
+                  "startColumn": 14,
+                  "endColumn": 42
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "398a83ef73a68c6dd4113278f44bf44e_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sign/eddilithium3/eddilithium.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 76,
+                  "endLine": 80,
+                  "startColumn": 2
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "398a83ef73a68c6dd4113278f44bf44e_1"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sign/eddilithium3/eddilithium.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 94,
+                  "endLine": 98,
+                  "startColumn": 6
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "398a83ef73a68c6dd4113278f44bf44e_2"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sign/schemes/schemes.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34,
+                  "endLine": 34,
+                  "startColumn": 2,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "909d3e77a2520cf04ceba53b25262a73_0"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sign/schemes/schemes.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35,
+                  "endLine": 35,
+                  "startColumn": 2,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "909d3e77a2520cf04ceba53b25262a73_1"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sign/schemes/schemes.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 36,
+                  "endLine": 36,
+                  "startColumn": 2,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "909d3e77a2520cf04ceba53b25262a73_2"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sign/schemes/schemes.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 37,
+                  "endLine": 37,
+                  "startColumn": 2,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "909d3e77a2520cf04ceba53b25262a73_3"
+          }
+        },
+        {
+          "ruleId": "go_pqc_prestandard_algorithm",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Pre-standard post-quantum algorithm. Move to the final version (ML-KEM, ML-DSA, SLH-DSA)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sign/schemes/schemes.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 38,
+                  "endLine": 38,
+                  "startColumn": 2,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "909d3e77a2520cf04ceba53b25262a73_4"
+          }
+        }
+      ],
+      "columnKind": "unicodeCodePoints",
+      "versionControlProvenance": [
+        {
+          "repositoryUri": "https://github.com/cloudflare/circl",
+          "revisionId": "31be93db4772d9482a06c44eb2ed134fdacd2a2b"
+        }
+      ]
+    }
+  ]
+}

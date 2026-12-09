@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "target": {
+    "slug": "cloudflare/circl",
+    "url": "https://github.com/cloudflare/circl",
+    "sha": "31be93db4772d9482a06c44eb2ed134fdacd2a2b",
+    "ref": "main",
+    "name": "src"
+  },
+  "generated_at": "2026-12-09T01:13:30Z",
+  "tools": {
+    "bearer": "2.1.3",
+    "pqc-rules": "a714adde37af44d12173908eb8e320730a2a674b",
+    "bearer-rules": "v0.48.4",
+    "cbomkit-action": "edge@7dfc905c6145",
+    "cbomkit-theia": "1.1.2"
+  },
+  "scanners": [
+    {
+      "name": "bearer-pqc",
+      "status": "ok",
+      "duration_s": 11.4,
+      "detail": ""
+    },
+    {
+      "name": "bearer-weak",
+      "status": "ok",
+      "duration_s": 11.0,
+      "detail": ""
+    },
+    {
+      "name": "cbomkit",
+      "status": "ok",
+      "duration_s": 16.8,
+      "detail": ""
+    },
+    {
+      "name": "theia",
+      "status": "ok",
+      "duration_s": 3.8,
+      "detail": ""
+    }
+  ],
+  "started_at": "2026-12-09T01:12:32Z",
+  "limits": {
+    "max_repo_mb": 500,
+    "max_findings": 20000,
+    "max_components": 5000
+  }
+}
