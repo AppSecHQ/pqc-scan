@@ -4,7 +4,7 @@
 |---|---|
 | Repository | [`AppSecHQ/pqc-scan`](https://github.com/AppSecHQ/pqc-scan) |
 | Commit | [`29899a59b0df`](https://github.com/AppSecHQ/pqc-scan/tree/29899a59b0df7cb112ec71ebafc21667c4a17783) (`main`) |
-| Scanned | 2026-12-08 04:57:45 UTC |
+| Scanned | 2026-12-09 12:15:30 UTC |
 | Request | https://github.com/AppSecHQ/pqc-scan/issues/1 |
 | Tools | pqc-scan `0.1.0` · bearer `2.1.3` · bearer-rules `v0.48.4` · cbomkit-action `edge@7dfc905` · cbomkit-theia `1.1.2` · pqc-rules `a714adde37af` |
 
@@ -47,10 +47,10 @@ The PQC rules read **98.4%** of this repository's code; the source-level invento
 
 | Scanner | Result | Time |
 |---|---|---:|
-| Bearer CLI + pqc-rules (PQC findings) | completed | 4.0s |
-| Bearer CLI weak-cryptography rules (inventory input) | completed | 4.1s |
-| CBOMkit sonar-cryptography (source inventory: Java, Python, Go) | completed | 5.7s |
-| CBOMkit-theia (certificates, key files, configuration) | completed | 0.7s |
+| Bearer CLI + pqc-rules (PQC findings) | completed | 2.8s |
+| Bearer CLI weak-cryptography rules (inventory input) | completed | 3.0s |
+| CBOMkit sonar-cryptography (source inventory: Java, Python, Go) | completed | 4.2s |
+| CBOMkit-theia (certificates, key files, configuration) | completed | 0.5s |
 
 - Java is analysed from source without building the project, so calls whose types cannot be resolved may be missed.
 - Bearer skips files it recognises as tests. Certificates and key files are reported wherever they are, including test fixtures.
@@ -227,6 +227,7 @@ No quantum-vulnerable cryptography was reported in the code the rules could read
 This is static analysis of source code at one commit. Nothing in the repository was built or run.
 
 - **PQC findings** come from [Bearer CLI](https://github.com/Bearer/bearer) running [Bearer/pqc-rules](https://github.com/Bearer/pqc-rules). The rules match algorithm names written in code. An algorithm chosen through configuration or a variable is not reported.
+- **Test and example code is left out of the findings.** Bearer skips directories named `test`, `tests`, `spec`, `__tests__`, `fixtures`, `examples`, `mocks` and `node_modules`. Cryptography there can still appear in the inventory, because the other scanners read those files.
 - **The inventory** merges [CBOMkit](https://github.com/cbomkit) sonar-cryptography (Java, Python, Go source), CBOMkit-theia (certificates, key files, OpenSSL and `java.security` configuration) and entries derived from Bearer rule matches. The "Found by" column says which.
 - **Risk classes** follow NIST IR 8547, FIPS 203/204/205 and SP 800-131A, applied by the versioned policy in `pqcscan/data/crypto-risk.yml`.
 

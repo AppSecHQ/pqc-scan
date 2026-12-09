@@ -7,7 +7,7 @@
     "ref": "main",
     "name": "src"
   },
-  "generated_at": "2026-12-08T04:57:45Z",
+  "generated_at": "2026-12-09T12:15:30Z",
   "tools": {
     "bearer": "2.1.3",
     "pqc-rules": "a714adde37af44d12173908eb8e320730a2a674b",
@@ -19,31 +19,31 @@
     {
       "name": "bearer-pqc",
       "status": "ok",
-      "duration_s": 4.0,
+      "duration_s": 2.8,
       "detail": ""
     },
     {
       "name": "bearer-weak",
       "status": "ok",
-      "duration_s": 4.1,
+      "duration_s": 3.0,
       "detail": ""
     },
     {
       "name": "cbomkit",
       "status": "ok",
-      "duration_s": 5.7,
+      "duration_s": 4.2,
       "detail": ""
     },
     {
       "name": "theia",
       "status": "ok",
-      "duration_s": 0.7,
+      "duration_s": 0.5,
       "detail": ""
     }
   ],
-  "started_at": "2026-12-08T04:57:19Z",
+  "started_at": "2026-12-09T12:15:07Z",
   "limits": {
-    "max_repo_mb": 500,
+    "max_repo_mb": 600,
     "max_findings": 20000,
     "max_components": 5000
   }

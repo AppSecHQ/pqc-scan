@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pqcscan_version": "0.1.0",
-  "generated_at": "2026-12-08T04:57:45Z",
+  "generated_at": "2026-12-09T12:15:30Z",
   "target": {
     "slug": "AppSecHQ/pqc-scan",
     "url": "https://github.com/AppSecHQ/pqc-scan",
@@ -11,7 +11,7 @@
   },
   "links": {
     "issue": "https://github.com/AppSecHQ/pqc-scan/issues/1",
-    "run": "https://github.com/AppSecHQ/pqc-scan/actions/runs/47990356995",
+    "run": "https://github.com/AppSecHQ/pqc-scan/actions/runs/48299402535",
     "report": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/AppSecHQ/pqc-scan/29899a59b0df7cb112ec71ebafc21667c4a17783"
   },
   "tools": {
@@ -25,25 +25,25 @@
     {
       "name": "bearer-pqc",
       "status": "ok",
-      "duration_s": 4.0,
+      "duration_s": 2.8,
       "detail": ""
     },
     {
       "name": "bearer-weak",
       "status": "ok",
-      "duration_s": 4.1,
+      "duration_s": 3.0,
       "detail": ""
     },
     {
       "name": "cbomkit",
       "status": "ok",
-      "duration_s": 5.7,
+      "duration_s": 4.2,
       "detail": ""
     },
     {
       "name": "theia",
       "status": "ok",
-      "duration_s": 0.7,
+      "duration_s": 0.5,
       "detail": ""
     }
   ],
