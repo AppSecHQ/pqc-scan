@@ -1,6 +1,7 @@
 name: Scan
 
-# Runs when someone comments /approve, /reject or /rescan on a scan request.
+# Runs when someone comments /approve, /reject or /rescan on a scan request. /approve and /rescan accept
+# `max-mb=N` to raise the checkout size limit for that one scan.
 #
 # Three jobs with separate privileges:
 #
@@ -12,7 +13,8 @@ name: Scan
 #              issues: write    to the `reports` branch and comments on the issue.
 #
 # Security: comment and issue text are attacker-controlled. No step interpolates them into a script. The only
-# values passed between jobs are `slug`, `sha`, `ref` and `issue`, each validated in pqcscan/pipeline.py.
+# values passed between jobs are `slug`, `sha`, `ref`, `issue` and `max_mb`, each validated in
+# pqcscan/pipeline.py.
 
 on:
   # Approval by comment is the design (PRD D3). The trigger is dangerous when a workflow runs code from the
@@ -42,6 +44,7 @@ jobs:
       sha: ${{ steps.authorize.outputs.sha }}
       ref: ${{ steps.authorize.outputs.ref }}
       issue: ${{ steps.authorize.outputs.issue }}
+      max_mb: ${{ steps.authorize.outputs.max_mb }}
     steps:
       - name: Check out the pipeline (default branch)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -74,6 +77,7 @@ jobs:
       SLUG: ${{ needs.authorize.outputs.slug }}
       SHA: ${{ needs.authorize.outputs.sha }}
       REF: ${{ needs.authorize.outputs.ref }}
+      MAX_MB: ${{ needs.authorize.outputs.max_mb }}
       PYTHONPATH: ${{ github.workspace }}
     steps:
       - name: Check out the pipeline (default branch)
@@ -87,7 +91,7 @@ jobs:
       - name: Fetch the approved commit (nothing from it is executed)
         run: |
           mkdir -p "$RUNNER_TEMP/raw"
-          python3 -m pqcscan.cli clone --slug "$SLUG" --sha "$SHA" \
+          python3 -m pqcscan.cli clone --slug "$SLUG" --sha "$SHA" --max-mb "$MAX_MB" \
             --dest "$RUNNER_TEMP/target" --error-file "$RUNNER_TEMP/raw/clone-error.txt"
 
       - name: Run the scanners
@@ -127,6 +131,7 @@ jobs:
       SHA: ${{ needs.authorize.outputs.sha }}
       REF: ${{ needs.authorize.outputs.ref }}
       ISSUE: ${{ needs.authorize.outputs.issue }}
+      MAX_MB: ${{ needs.authorize.outputs.max_mb }}
       SCAN_RESULT: ${{ needs.scan.result }}
       GITHUB_TOKEN: ${{ github.token }}
       PYTHONPATH: ${{ github.workspace }}
@@ -155,7 +160,7 @@ jobs:
         if: needs.scan.result == 'success'
         run: |
           base="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
-          args=(report --raw "$RUNNER_TEMP/raw" --out "$RUNNER_TEMP/report" --slug "$SLUG" --sha "$SHA")
+          args=(report --raw "$RUNNER_TEMP/raw" --out "$RUNNER_TEMP/report" --slug "$SLUG" --sha "$SHA" --max-mb "$MAX_MB")
           if [ -n "$REF" ]; then args+=(--ref "$REF"); fi
           python -m pqcscan.cli "${args[@]}" \
             --issue-url "$base/issues/$ISSUE" \

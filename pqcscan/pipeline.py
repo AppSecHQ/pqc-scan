@@ -165,7 +165,8 @@ def triage(gh: GitHub, repo: str, issue: dict, limits: Limits = LIMITS) -> Triag
         lines += [
             f"**Large repository.** GitHub reports {size_mb:.0f} MB including history. The scan fetches one commit; "
             f"if those files come to more than {limits.max_repo_mb} MB, the scan stops after cloning and reports "
-            "that here.",
+            f"that here. An admin can raise the limit for one scan with `/approve max-mb=N`, up to "
+            f"{limits.max_repo_mb_override}.",
             "",
         ]
     if coverage["languages"]:
@@ -245,15 +246,35 @@ class Decision:
     reopen: bool = False
 
 
+_MAX_MB_RE = re.compile(r"^max-mb=([0-9]{1,6})$")
+
+
 def parse_command(body: str) -> tuple[str, str] | None:
-    """``/approve``, ``/rescan`` or ``/reject <reason>`` as the first line of a comment."""
+    """``/approve``, ``/rescan`` or ``/reject <reason>`` as the first line of a comment.
+
+    ``/approve`` and ``/rescan`` take one optional argument, ``max-mb=N``. Anything that starts with
+    ``max-mb`` is returned for :func:`parse_max_mb` to judge, so a mistyped override gets an answer; any
+    other trailing text means the line is not a command.
+    """
     lines = (body or "").strip().splitlines()
     first = lines[0].strip() if lines else ""
     if first in ("/approve", "/rescan"):
         return first[1:], ""
+    verb, _, rest = first.partition(" ")
+    if verb in ("/approve", "/rescan") and rest.strip().startswith("max-mb"):
+        return verb[1:], rest.strip()
     if first == "/reject" or first.startswith("/reject "):
         return "reject", first[len("/reject") :].strip()
     return None
+
+
+def parse_max_mb(argument: str, limits: Limits = LIMITS) -> int | None:
+    """The size limit asked for by ``max-mb=N``, or None if it is malformed or outside 1..ceiling."""
+    match = _MAX_MB_RE.match(argument)
+    if not match:
+        return None
+    value = int(match.group(1))
+    return value if 1 <= value <= limits.max_repo_mb_override else None
 
 
 def latest_triage(comments: list[dict]) -> tuple[dict, datetime] | None:
@@ -281,7 +302,7 @@ def latest_triage(comments: list[dict]) -> tuple[dict, datetime] | None:
     return None
 
 
-def authorize(gh: GitHub, repo: str, event: dict) -> Decision:
+def authorize(gh: GitHub, repo: str, event: dict, limits: Limits = LIMITS) -> Decision:
     issue, comment = event.get("issue") or {}, event.get("comment") or {}
     command = parse_command(comment.get("body") or "")
     labels = _labels(issue)
@@ -304,6 +325,17 @@ def authorize(gh: GitHub, repo: str, event: dict) -> Decision:
             "reject", comment=f"Scan request declined by @{login}.{reason}",
             add=(L_REJECTED,), remove=(L_AWAITING, L_FAILED), close=True,
         )  # fmt: skip
+
+    max_mb = limits.max_repo_mb
+    if argument:
+        override = parse_max_mb(argument, limits)
+        if override is None:
+            return Decision(
+                "none",
+                comment=f"The size limit could not be read, so nothing was started. Use `/{verb} max-mb=N`, where N "
+                f"is a whole number of megabytes from 1 to {limits.max_repo_mb_override}.",
+            )
+        max_mb = override
 
     if L_SCANNING in labels:
         return Decision("none", comment="A scan of this request is already running.")
@@ -332,11 +364,12 @@ def authorize(gh: GitHub, repo: str, event: dict) -> Decision:
         ref = validate_ref(ref)
     except TargetError:
         ref = ""
-    record = {"repo": record["repo"], "sha": record["sha"], "ref": ref}
+    record = {"repo": record["repo"], "sha": record["sha"], "ref": ref, "max_mb": max_mb}
+    override_note = f" Size limit for this scan: {max_mb} MB." if max_mb != limits.max_repo_mb else ""
     return Decision(
         "scan",
-        comment=f"Scan approved by @{login}. Scanning {md_code(record['repo'])} at {md_code(record['sha'][:12])}. "
-        "The report will be posted here when it is ready.",
+        comment=f"Scan approved by @{login}. Scanning {md_code(record['repo'])} at {md_code(record['sha'][:12])}."
+        f"{override_note} The report will be posted here when it is ready.",
         record=record, add=(L_SCANNING,), remove=(L_AWAITING, L_FAILED, L_COMPLETED), reopen=issue.get("state") != "open",
     )  # fmt: skip
 
@@ -370,7 +403,10 @@ def run_authorize() -> int:
             handle.set_state("closed", "not_planned")
     outputs = {"action": decision.action}
     if decision.action == "scan" and decision.record:
-        outputs |= {"slug": decision.record["repo"], "sha": decision.record["sha"], "ref": decision.record["ref"], "issue": str(number)}
+        outputs |= {
+            "slug": decision.record["repo"], "sha": decision.record["sha"], "ref": decision.record["ref"],
+            "issue": str(number), "max_mb": str(int(decision.record["max_mb"])),
+        }  # fmt: skip
     _write_outputs(outputs)
     return 0
 
@@ -394,6 +430,8 @@ def run_notify(number: int, status: str, comment_file: str | None, reason_file: 
     if run_url:
         body += f"Details are in the [workflow run]({run_url}). "
     body += "A repository admin can retry with `/rescan`."
+    if "MB limit" in reason:
+        body += f" To raise the size limit for one scan, use `/rescan max-mb=N`, up to {LIMITS.max_repo_mb_override}."
     handle.comment(body)
     handle.set_labels(add=(L_FAILED,), remove=(L_SCANNING,))
     return 0

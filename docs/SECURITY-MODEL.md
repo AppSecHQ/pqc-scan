@@ -36,8 +36,10 @@ No job uses a personal access token or any repository secret.
 - The repository URL must match `https://github.com/<owner>/<repo>` exactly, is taken only from the form field,
   and is then confirmed and canonicalized through the GitHub API. A git ref is limited to
   `[A-Za-z0-9._/-]`, may not start with `-`, and is resolved to a commit SHA by the API.
-- Only four values pass between jobs: `slug`, `sha`, `ref`, `issue`. Each is validated when produced and again
-  when consumed, and outputs containing a newline are refused.
+- Only five values pass between jobs: `slug`, `sha`, `ref`, `issue`, `max_mb`. Each is validated when produced
+  and again when consumed, and outputs containing a newline are refused.
+- The one argument a command accepts, `max-mb=N` on `/approve` and `/rescan`, must be 1 to 6 ASCII digits and
+  at most 2000. It is parsed to an integer, never echoed, and only an admin's comment gets that far.
 - The triage comment never echoes the requester's text.
 
 ### Approving something other than what was reviewed
@@ -101,8 +103,9 @@ immediately.
 
 - Nothing is scanned without an admin's approval. Triage costs a few API calls and no clone.
 - A requester may have three open requests at a time. A checkout over 500 MB is refused after cloning; triage
-  shows GitHub's size figure, which includes history, and warns the approver when it is over 500 MB. The clone
-  fetch is limited to 10 minutes and a scan to 45.
+  shows GitHub's size figure, which includes history, and warns the approver when it is over 500 MB. An admin
+  can raise the limit for one scan to at most 2000 MB with `/approve max-mb=N`. The clone fetch is limited to
+  10 minutes and a scan to 45.
 - Scans of different issues may run in parallel; two scans of the same issue cannot.
 
 ## Known limits

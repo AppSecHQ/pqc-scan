@@ -39,6 +39,8 @@ class ToolPaths:
 @dataclass(frozen=True)
 class Limits:
     max_repo_mb: int = 500
+    # Ceiling for an admin's per-request override (`/approve max-mb=N`).
+    max_repo_mb_override: int = 2000
     bearer_timeout_s: int = 900
     cbomkit_timeout_s: int = 600
     theia_timeout_s: int = 300

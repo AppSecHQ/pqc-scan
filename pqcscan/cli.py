@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import json
 import re
 import sys
@@ -26,6 +27,12 @@ def _url(value: str) -> str:
     if not _URL_RE.match(value):
         raise argparse.ArgumentTypeError("expected an https://github.com/ URL")
     return value
+
+
+def _max_mb(value: str) -> int:
+    if not re.fullmatch(r"[0-9]{1,6}", value) or not 1 <= int(value) <= LIMITS.max_repo_mb_override:
+        raise argparse.ArgumentTypeError(f"must be a whole number from 1 to {LIMITS.max_repo_mb_override}")
+    return int(value)
 
 
 def _add_target_args(parser: argparse.ArgumentParser) -> None:
@@ -69,7 +76,8 @@ def cmd_report(args) -> int:
 
     slug, sha, ref = _validated_target(args)
     links = {k: v for k, v in (("issue", args.issue_url), ("run", args.run_url), ("report", args.report_url)) if v}
-    summary = build_report(Path(args.raw), Path(args.out), slug, sha, ref, links)
+    limits = dataclasses.replace(LIMITS, max_repo_mb=args.max_mb)
+    summary = build_report(Path(args.raw), Path(args.out), slug, sha, ref, links, limits=limits)
     _print_summary(summary, Path(args.out))
     return 0
 
@@ -150,6 +158,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--issue-url", type=_url)
     p.add_argument("--run-url", type=_url)
     p.add_argument("--report-url", type=_url)
+    p.add_argument("--max-mb", type=_max_mb, default=LIMITS.max_repo_mb, help="size limit the scan ran with, recorded in scan-meta.json")
     _add_target_args(p)
     p.set_defaults(func=cmd_report)
 
@@ -157,7 +166,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--slug", required=True)
     p.add_argument("--sha", required=True)
     p.add_argument("--dest", required=True)
-    p.add_argument("--max-mb", type=int, default=LIMITS.max_repo_mb)
+    p.add_argument("--max-mb", type=_max_mb, default=LIMITS.max_repo_mb, help="largest checkout accepted, in MB")
     p.add_argument("--error-file", help="write a requester-safe error message here on failure")
     p.set_defaults(func=cmd_clone)
 

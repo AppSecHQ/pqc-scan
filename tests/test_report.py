@@ -175,3 +175,13 @@ def test_cli_report_validates_arguments(tmp_path, capsys):
     assert main(["report", "--raw", str(SAMPLE_RAW), "--out", str(tmp_path / "r"), "--slug", "o/r; id", "--sha", SHA]) == 2
     with pytest.raises(SystemExit):
         main(["report", "--raw", str(SAMPLE_RAW), "--out", str(tmp_path / "r"), "--report-url", "https://evil.example/x"])
+
+
+def test_cli_size_limit_is_bounded_and_recorded(tmp_path, capsys):
+    out = tmp_path / "r"
+    assert main(["report", "--raw", str(SAMPLE_RAW), "--out", str(out), "--slug", "o/r", "--sha", SHA, "--max-mb", "1500"]) == 0
+    assert json.loads((out / "scan-meta.json").read_text())["limits"]["max_repo_mb"] == 1500
+    for bad in ("5000", "0", "-1", "1e3", "abc", ""):
+        with pytest.raises(SystemExit):
+            main(["clone", "--slug", "o/r", "--sha", SHA, "--dest", str(tmp_path / "c"), "--max-mb", bad])
+    assert not (tmp_path / "c").exists()

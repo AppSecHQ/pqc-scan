@@ -83,7 +83,7 @@ person asking.
    detected languages with how much of the code each scanner covers, archived/fork status, and whether an existing
    report already covers this commit. Invalid requests (not found, private, over size limit) are labeled
    `scan-rejected` with the reason. Valid ones are labeled `awaiting-approval`.
-3. **Approval.** A repo admin comments `/approve` or `/reject <reason>`. The workflow checks the commenter's
+3. **Approval.** A repo admin comments `/approve` (optionally `/approve max-mb=N` to raise the size limit for that scan) or `/reject <reason>`. The workflow checks the commenter's
    permission on the pqc-scan repository through the GitHub API and requires `admin`. Anything else gets a polite
    refusal comment and no scan.
 4. **Scan.** The pipeline checks out the exact commit SHA from triage, runs the scanners, and builds the report.
@@ -329,7 +329,7 @@ not suggestions.
 
 | Limit | Value |
 |---|---|
-| Checkout size (the files of the one scanned commit) | 500 MB, enforced after cloning. Triage shows GitHub's history-inclusive size and warns above 500 MB; it does not refuse (changed 2026-12-09 after a 939 MB repository was refused on history size alone) |
+| Checkout size (the files of the one scanned commit) | 500 MB, enforced after cloning. Triage shows GitHub's history-inclusive size and warns above 500 MB; it does not refuse (changed 2026-12-09 after a 939 MB repository was refused on history size alone). An admin can raise the limit for one scan with `/approve max-mb=N` or `/rescan max-mb=N`, up to 2000 MB |
 | Scan job timeout | 45 minutes for the job, 35 for the scanners, per-tool timeouts inside that |
 | Concurrent scans | 1 per issue; different issues in parallel |
 | Open requests per requester | 3 |

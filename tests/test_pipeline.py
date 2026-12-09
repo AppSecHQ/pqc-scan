@@ -3,7 +3,7 @@ import json
 import pytest
 
 from pqcscan import pipeline
-from pqcscan.pipeline import authorize, latest_triage, parse_command, triage
+from pqcscan.pipeline import authorize, latest_triage, parse_command, parse_max_mb, triage
 
 from .conftest import SHA, FakeGitHub
 
@@ -46,7 +46,7 @@ def test_triage_warns_about_a_large_history_but_does_not_refuse():
     result = triage(FakeGitHub(target_routes(size=939 * 1024)), REPO, issue(FORM))
     assert result.accepted and result.record is not None
     assert "**Large repository.** GitHub reports 939 MB including history" in result.comment
-    assert "more than 500 MB" in result.comment
+    assert "more than 500 MB" in result.comment and "`/approve max-mb=N`, up to 2000" in result.comment
 
     small = triage(FakeGitHub(target_routes()), REPO, issue(FORM))
     assert "| Size | 20 MB including history |" in small.comment and "Large repository" not in small.comment
@@ -141,6 +141,11 @@ def test_run_triage_ignores_unrelated_events(event, tmp_path, monkeypatch):
         ("/reject", ("reject", "")),
         ("please /approve", None),
         ("/approve now", None),
+        ("/approve max-mb=1500", ("approve", "max-mb=1500")),
+        ("/rescan   max-mb=800  \nbig repo", ("rescan", "max-mb=800")),
+        ("/approve max-mb=lots", ("approve", "max-mb=lots")),  # returned so the admin gets an error, not silence
+        ("/approve 1500", None),
+        ("/reject max-mb=1500", ("reject", "max-mb=1500")),  # for /reject it is just the reason
         ("/approved", None),
         ("> /approve", None),
         ("", None),
@@ -148,6 +153,53 @@ def test_run_triage_ignores_unrelated_events(event, tmp_path, monkeypatch):
 )
 def test_parse_command(body, expected):
     assert parse_command(body) == expected
+
+
+@pytest.mark.parametrize(
+    "argument, expected",
+    [
+        ("max-mb=1500", 1500),
+        ("max-mb=1", 1),
+        ("max-mb=2000", 2000),
+        ("max-mb=2001", None),
+        ("max-mb=0", None),
+        ("max-mb=-5", None),
+        ("max-mb=1e3", None),
+        ("max-mb=1500 --dest /etc", None),
+        ("max-mb=١٥٠٠", None),  # non-ASCII digits
+        ("max-mb=9999999999999999999999", None),
+        ("max-mb", None),
+        ("max-mb=", None),
+    ],
+)
+def test_parse_max_mb(argument, expected):
+    assert parse_max_mb(argument) == expected
+
+
+def test_an_admin_can_raise_the_size_limit_for_one_scan():
+    decision = authorize(FakeGitHub(auth_routes()), REPO, comment_event("/approve max-mb=1500"))
+    assert decision.action == "scan" and decision.record["max_mb"] == 1500
+    assert "Size limit for this scan: 1500 MB." in decision.comment
+
+    plain = authorize(FakeGitHub(auth_routes()), REPO, comment_event())
+    assert plain.record["max_mb"] == 500 and "Size limit" not in plain.comment
+
+    rescan = authorize(
+        FakeGitHub(auth_routes()), REPO, comment_event("/rescan max-mb=900", labels=("scan-request", "scan-failed"))
+    )
+    assert rescan.action == "scan" and rescan.record["max_mb"] == 900
+
+
+@pytest.mark.parametrize("body", ["/approve max-mb=5000", "/approve max-mb=abc", "/approve max-mb=1500; rm -rf /", "/approve max-mb"])
+def test_a_bad_size_override_starts_nothing_and_is_not_echoed(body):
+    decision = authorize(FakeGitHub(auth_routes()), REPO, comment_event(body))
+    assert decision.action == "none" and decision.record is None
+    assert "from 1 to 2000" in decision.comment and "rm -rf" not in decision.comment and "abc" not in decision.comment
+
+
+def test_a_non_admin_cannot_use_the_size_override():
+    decision = authorize(FakeGitHub(auth_routes("write")), REPO, comment_event("/approve max-mb=1500"))
+    assert decision.action == "none" and "only an admin" in decision.comment
 
 
 def triage_comment(record=None, created="2026-12-06T10:00:00Z", user=BOT):
@@ -170,7 +222,7 @@ def comment_event(body="/approve", labels=("scan-request", "awaiting-approval"),
 def test_admin_approval_scans_the_triaged_commit():
     decision = authorize(FakeGitHub(auth_routes()), REPO, comment_event())
     assert decision.action == "scan"
-    assert decision.record == {"repo": "paramiko/paramiko", "sha": SHA, "ref": "main"}
+    assert decision.record == {"repo": "paramiko/paramiko", "sha": SHA, "ref": "main", "max_mb": 500}
     assert decision.add == ("scanning",) and "awaiting-approval" in decision.remove
 
 
@@ -268,7 +320,7 @@ def test_run_authorize_writes_validated_outputs(tmp_path, monkeypatch):
     monkeypatch.setenv("GITHUB_OUTPUT", str(output))
     monkeypatch.setattr(pipeline, "GitHub", lambda: gh)
     assert pipeline.run_authorize() == 0
-    assert output.read_text().splitlines() == ["action=scan", "slug=paramiko/paramiko", f"sha={SHA}", "ref=main", "issue=7"]
+    assert output.read_text().splitlines() == ["action=scan", "slug=paramiko/paramiko", f"sha={SHA}", "ref=main", "issue=7", "max_mb=500"]
     assert gh.sent("POST", "/issues/7/labels") == [{"labels": ["scanning"]}]
     assert "Scan approved by @maintainer" in gh.sent("POST", "/issues/7/comments")[0]["body"]
 
@@ -299,3 +351,11 @@ def test_notify_completed_and_failed(tmp_path, monkeypatch):
     body = gh.sent("POST", "/issues/7/comments")[0]["body"]
     assert "Scan did not complete" in body and "@attacker" not in body and "<img" not in body and "`/rescan`" in body
     assert gh.sent("POST", "/issues/7/labels") == [{"labels": ["scan-failed"]}] and gh.sent("PATCH", "/issues/7") == []
+    assert "max-mb" not in body
+
+    # A checkout over the limit tells the admin how to raise it for one scan.
+    gh.calls.clear()
+    reason.write_text("The checkout is 812 MB, over the 500 MB limit.")
+    assert pipeline.run_notify(7, "failed", None, str(reason), None) == 0
+    body = gh.sent("POST", "/issues/7/comments")[0]["body"]
+    assert "812 MB" in body and "`/rescan max-mb=N`, up to 2000" in body
