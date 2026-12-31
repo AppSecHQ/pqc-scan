@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pqcscan_version": "0.1.0",
-  "generated_at": "2026-12-31T14:13:23Z",
+  "generated_at": "2026-12-31T18:43:39Z",
   "target": {
     "slug": "panva/jose",
     "url": "https://github.com/panva/jose",
@@ -11,8 +11,9 @@
   },
   "links": {
     "issue": "https://github.com/AppSecHQ/pqc-scan/issues/8",
-    "run": "https://github.com/AppSecHQ/pqc-scan/actions/runs/52979401842",
-    "report": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/panva/jose/58bb92ae61193d83eb6cb7dc4a538b435d9eb822"
+    "run": "https://github.com/AppSecHQ/pqc-scan/actions/runs/53019011117",
+    "report": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/panva/jose/58bb92ae61193d83eb6cb7dc4a538b435d9eb822",
+    "index": "https://github.com/AppSecHQ/pqc-scan/tree/reports#readme"
   },
   "tools": {
     "bearer": "2.1.3",
@@ -25,13 +26,13 @@
     {
       "name": "bearer-pqc",
       "status": "ok",
-      "duration_s": 5.3,
+      "duration_s": 4.3,
       "detail": ""
     },
     {
       "name": "bearer-weak",
       "status": "ok",
-      "duration_s": 6.2,
+      "duration_s": 4.6,
       "detail": ""
     },
     {
@@ -43,7 +44,7 @@
     {
       "name": "theia",
       "status": "ok",
-      "duration_s": 1.2,
+      "duration_s": 1.0,
       "detail": ""
     }
   ],
@@ -120,7 +121,13 @@
       "quantum-vulnerable": 13,
       "needs-review": 1
     },
-    "risk_policy_version": 1,
+    "by_transition": {
+      "disallowed-after-2027": 3,
+      "disallowed-after-2032": 7,
+      "undetermined": 3
+    },
+    "transition_source": "NIST Cryptographic Algorithm Transitions, updated 30 December 2026",
+    "risk_policy_version": 2,
     "merge": {
       "tool_components": {
         "theia": 13
@@ -140,20 +147,8 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 7,
-        "detectors": [
-          "bearer-pqc-rules"
-        ]
-      },
-      {
-        "ref": "crypto/algorithm/dsa",
-        "name": "DSA",
-        "type": "algorithm",
-        "kind": "signature",
-        "risk": [
-          "quantum-vulnerable"
-        ],
-        "occurrences": 2,
         "detectors": [
           "bearer-pqc-rules"
         ]
@@ -166,6 +161,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-after-2027",
         "occurrences": 3,
         "detectors": [
           "bearer-pqc-rules"
@@ -179,32 +175,35 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 4,
         "detectors": [
           "bearer-pqc-rules"
         ]
       },
       {
-        "ref": "crypto/algorithm/ecdsa-sha-256",
-        "name": "ECDSA-SHA-256",
+        "ref": "crypto/algorithm/ecdsa-p256-sha-256",
+        "name": "ECDSA-P256-SHA-256",
         "type": "algorithm",
         "kind": "signature",
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-after-2027",
         "occurrences": 8,
         "detectors": [
           "bearer-pqc-rules"
         ]
       },
       {
-        "ref": "crypto/algorithm/ecdsa-sha-512",
-        "name": "ECDSA-SHA-512",
+        "ref": "crypto/algorithm/ecdsa-p521-sha-512",
+        "name": "ECDSA-P521-SHA-512",
         "type": "algorithm",
         "kind": "signature",
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-after-2032",
         "occurrences": 2,
         "detectors": [
           "bearer-pqc-rules"
@@ -218,7 +217,22 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-after-2027",
         "occurrences": 1,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/eddsa",
+        "name": "EdDSA",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "transition": "undetermined",
+        "occurrences": 2,
         "detectors": [
           "bearer-pqc-rules"
         ]
@@ -231,6 +245,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-after-2032",
         "occurrences": 3,
         "detectors": [
           "bearer-pqc-rules"
@@ -244,6 +259,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-after-2032",
         "occurrences": 2,
         "detectors": [
           "bearer-pqc-rules"
@@ -257,6 +273,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-after-2032",
         "occurrences": 4,
         "detectors": [
           "bearer-pqc-rules"
@@ -270,6 +287,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-after-2032",
         "occurrences": 6,
         "detectors": [
           "bearer-pqc-rules"
@@ -283,6 +301,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-after-2032",
         "occurrences": 9,
         "detectors": [
           "bearer-pqc-rules"
@@ -296,6 +315,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-after-2032",
         "occurrences": 2,
         "detectors": [
           "bearer-pqc-rules"
@@ -309,6 +329,7 @@
         "risk": [
           "needs-review"
         ],
+        "transition": null,
         "occurrences": 13,
         "detectors": [
           "cbomkit-theia"
@@ -318,6 +339,7 @@
   },
   "highlights": [
     "2 places establish or encrypt keys with quantum-vulnerable algorithms: rsa encryption (2). Traffic or data protected this way can be recorded today and decrypted once a quantum computer exists.",
+    "3 assets use elliptic curves smaller than 384 bits, which NIST disallows for new use after 31 December 2027: ECDSA-P256-SHA-256, EC-secp256r1, Ed25519.",
     "13 private key files are committed to the repository. Check whether any is used outside tests.",
     "47 places sign or verify with quantum-vulnerable algorithms: jwt algorithm (47). Every verifier has to change before the signer does."
   ]

@@ -4,7 +4,7 @@
   "serialNumber": "urn:uuid:302d372d-ca10-5af4-b63a-f3517ce5b8dc",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-31T14:13:23Z",
+    "timestamp": "2026-12-31T18:43:39Z",
     "tools": {
       "components": [
         {
@@ -54,7 +54,7 @@
     "properties": [
       {
         "name": "pqcscan:risk-policy-version",
-        "value": "1"
+        "value": "2"
       }
     ]
   },
@@ -122,56 +122,10 @@
         {
           "name": "pqcscan:replacement",
           "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
-        }
-      ]
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "crypto/algorithm/dsa",
-      "name": "DSA",
-      "cryptoProperties": {
-        "assetType": "algorithm",
-        "algorithmProperties": {
-          "primitive": "signature",
-          "nistQuantumSecurityLevel": 0
-        }
-      },
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "cookbook/jws.mjs",
-            "line": 56
-          },
-          {
-            "location": "cookbook/jws.mjs",
-            "line": 68
-          }
-        ]
-      },
-      "properties": [
-        {
-          "name": "pqcscan:detector",
-          "value": "bearer-pqc-rules"
         },
         {
-          "name": "pqcscan:pqc-rule",
-          "value": "javascript_pqc_jwt_algorithm"
-        },
-        {
-          "name": "pqcscan:risk",
-          "value": "quantum-vulnerable"
-        },
-        {
-          "name": "pqcscan:risk-reason",
-          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
-        },
-        {
-          "name": "pqcscan:risk-reason",
-          "value": "Reported by pqc-rules: JWT algorithm."
-        },
-        {
-          "name": "pqcscan:replacement",
-          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+          "name": "pqcscan:transition",
+          "value": "undetermined"
         }
       ]
     },
@@ -217,7 +171,11 @@
         },
         {
           "name": "pqcscan:risk-reason",
-          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+          "value": "Breakable by a large quantum computer (Shor's algorithm)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Elliptic curve smaller than 384 bits. NIST has deprecated it and disallows it for new signatures and key establishment after 31 December 2027."
         },
         {
           "name": "pqcscan:risk-reason",
@@ -226,6 +184,10 @@
         {
           "name": "pqcscan:replacement",
           "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:transition",
+          "value": "disallowed-after-2027"
         }
       ]
     },
@@ -275,7 +237,11 @@
         },
         {
           "name": "pqcscan:risk-reason",
-          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+          "value": "Breakable by a large quantum computer (Shor's algorithm)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Elliptic-curve algorithm whose curve the scan could not see. NIST disallows curves smaller than 384 bits (P-256, Ed25519) for new use after 31 December 2027, and larger curves after 31 December 2032."
         },
         {
           "name": "pqcscan:risk-reason",
@@ -283,14 +249,18 @@
         },
         {
           "name": "pqcscan:replacement",
-          "value": "ML-KEM (FIPS 203), as a hybrid with a classical exchange during the transition"
+          "value": "ML-KEM (FIPS 203), alone or as a hybrid with a classical exchange. NIST keeps allowing the hybrid after the classical part is disallowed"
+        },
+        {
+          "name": "pqcscan:transition",
+          "value": "undetermined"
         }
       ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "crypto/algorithm/ecdsa-sha-256",
-      "name": "ECDSA-SHA-256",
+      "bom-ref": "crypto/algorithm/ecdsa-p256-sha-256",
+      "name": "ECDSA-P256-SHA-256",
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -349,7 +319,11 @@
         },
         {
           "name": "pqcscan:risk-reason",
-          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+          "value": "Breakable by a large quantum computer (Shor's algorithm)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Elliptic curve smaller than 384 bits. NIST has deprecated it and disallows it for new signatures and key establishment after 31 December 2027."
         },
         {
           "name": "pqcscan:risk-reason",
@@ -358,13 +332,17 @@
         {
           "name": "pqcscan:replacement",
           "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        },
+        {
+          "name": "pqcscan:transition",
+          "value": "disallowed-after-2027"
         }
       ]
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "crypto/algorithm/ecdsa-sha-512",
-      "name": "ECDSA-SHA-512",
+      "bom-ref": "crypto/algorithm/ecdsa-p521-sha-512",
+      "name": "ECDSA-P521-SHA-512",
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
@@ -399,7 +377,11 @@
         },
         {
           "name": "pqcscan:risk-reason",
-          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+          "value": "Breakable by a large quantum computer (Shor's algorithm)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Elliptic curve of 384 bits or more. NIST keeps it acceptable through 2028, deprecates it after 31 December 2028 and disallows it for new use after 31 December 2032."
         },
         {
           "name": "pqcscan:risk-reason",
@@ -408,6 +390,10 @@
         {
           "name": "pqcscan:replacement",
           "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        },
+        {
+          "name": "pqcscan:transition",
+          "value": "disallowed-after-2032"
         }
       ]
     },
@@ -445,7 +431,11 @@
         },
         {
           "name": "pqcscan:risk-reason",
-          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+          "value": "Breakable by a large quantum computer (Shor's algorithm)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Elliptic curve smaller than 384 bits. NIST has deprecated it and disallows it for new signatures and key establishment after 31 December 2027."
         },
         {
           "name": "pqcscan:risk-reason",
@@ -454,6 +444,68 @@
         {
           "name": "pqcscan:replacement",
           "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        },
+        {
+          "name": "pqcscan:transition",
+          "value": "disallowed-after-2027"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/eddsa",
+      "name": "EdDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cookbook/jws.mjs",
+            "line": 56
+          },
+          {
+            "location": "cookbook/jws.mjs",
+            "line": 68
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "bearer-pqc-rules"
+        },
+        {
+          "name": "pqcscan:pqc-rule",
+          "value": "javascript_pqc_jwt_algorithm"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Elliptic-curve algorithm whose curve the scan could not see. NIST disallows curves smaller than 384 bits (P-256, Ed25519) for new use after 31 December 2027, and larger curves after 31 December 2032."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Reported by pqc-rules: JWT algorithm."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        },
+        {
+          "name": "pqcscan:transition",
+          "value": "undetermined"
         }
       ]
     },
@@ -499,7 +551,11 @@
         },
         {
           "name": "pqcscan:risk-reason",
-          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+          "value": "Breakable by a large quantum computer (Shor's algorithm)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "RSA. With a modulus of 2048 bits or more, NIST keeps it acceptable through 2028, deprecates it after 31 December 2028 and disallows it for new use after 31 December 2032. Smaller moduli are disallowed now."
         },
         {
           "name": "pqcscan:risk-reason",
@@ -508,6 +564,10 @@
         {
           "name": "pqcscan:replacement",
           "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        },
+        {
+          "name": "pqcscan:transition",
+          "value": "disallowed-after-2032"
         }
       ]
     },
@@ -549,7 +609,11 @@
         },
         {
           "name": "pqcscan:risk-reason",
-          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+          "value": "Breakable by a large quantum computer (Shor's algorithm)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "RSA. With a modulus of 2048 bits or more, NIST keeps it acceptable through 2028, deprecates it after 31 December 2028 and disallows it for new use after 31 December 2032. Smaller moduli are disallowed now."
         },
         {
           "name": "pqcscan:risk-reason",
@@ -558,6 +622,10 @@
         {
           "name": "pqcscan:replacement",
           "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:transition",
+          "value": "disallowed-after-2032"
         }
       ]
     },
@@ -607,7 +675,11 @@
         },
         {
           "name": "pqcscan:risk-reason",
-          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+          "value": "Breakable by a large quantum computer (Shor's algorithm)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "RSA. With a modulus of 2048 bits or more, NIST keeps it acceptable through 2028, deprecates it after 31 December 2028 and disallows it for new use after 31 December 2032. Smaller moduli are disallowed now."
         },
         {
           "name": "pqcscan:risk-reason",
@@ -616,6 +688,10 @@
         {
           "name": "pqcscan:replacement",
           "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:transition",
+          "value": "disallowed-after-2032"
         }
       ]
     },
@@ -673,7 +749,11 @@
         },
         {
           "name": "pqcscan:risk-reason",
-          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+          "value": "Breakable by a large quantum computer (Shor's algorithm)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "RSA. With a modulus of 2048 bits or more, NIST keeps it acceptable through 2028, deprecates it after 31 December 2028 and disallows it for new use after 31 December 2032. Smaller moduli are disallowed now."
         },
         {
           "name": "pqcscan:risk-reason",
@@ -682,6 +762,10 @@
         {
           "name": "pqcscan:replacement",
           "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        },
+        {
+          "name": "pqcscan:transition",
+          "value": "disallowed-after-2032"
         }
       ]
     },
@@ -751,7 +835,11 @@
         },
         {
           "name": "pqcscan:risk-reason",
-          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+          "value": "Breakable by a large quantum computer (Shor's algorithm)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "RSA. With a modulus of 2048 bits or more, NIST keeps it acceptable through 2028, deprecates it after 31 December 2028 and disallows it for new use after 31 December 2032. Smaller moduli are disallowed now."
         },
         {
           "name": "pqcscan:risk-reason",
@@ -760,6 +848,10 @@
         {
           "name": "pqcscan:replacement",
           "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        },
+        {
+          "name": "pqcscan:transition",
+          "value": "disallowed-after-2032"
         }
       ]
     },
@@ -801,7 +893,11 @@
         },
         {
           "name": "pqcscan:risk-reason",
-          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+          "value": "Breakable by a large quantum computer (Shor's algorithm)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "RSA. With a modulus of 2048 bits or more, NIST keeps it acceptable through 2028, deprecates it after 31 December 2028 and disallows it for new use after 31 December 2032. Smaller moduli are disallowed now."
         },
         {
           "name": "pqcscan:risk-reason",
@@ -810,6 +906,10 @@
         {
           "name": "pqcscan:replacement",
           "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        },
+        {
+          "name": "pqcscan:transition",
+          "value": "disallowed-after-2032"
         }
       ]
     },

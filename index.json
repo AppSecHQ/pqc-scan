@@ -5,6 +5,19 @@
   "count": 7,
   "reports": [
     {
+      "repository": "panva/jose",
+      "repository_url": "https://github.com/panva/jose",
+      "sha": "58bb92ae61193d83eb6cb7dc4a538b435d9eb822",
+      "scanned_at": "2026-12-31T18:43:39Z",
+      "pqc_findings": 49,
+      "pqc_findings_high": 2,
+      "crypto_assets": 14,
+      "path": "reports/panva/jose/58bb92ae61193d83eb6cb7dc4a538b435d9eb822",
+      "report_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/panva/jose/58bb92ae61193d83eb6cb7dc4a538b435d9eb822/report.md",
+      "cbom_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/panva/jose/58bb92ae61193d83eb6cb7dc4a538b435d9eb822/cbom.cdx.json",
+      "summary_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/panva/jose/58bb92ae61193d83eb6cb7dc4a538b435d9eb822/summary.json"
+    },
+    {
       "repository": "bcgit/bc-java",
       "repository_url": "https://github.com/bcgit/bc-java",
       "sha": "dbd56aeacc73fd7162c74848b4bf635c12eb8019",
@@ -42,19 +55,6 @@
       "report_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/paramiko/paramiko/e93073265bd7d3347ccf9f04fc1d37708edf5ea2/report.md",
       "cbom_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/paramiko/paramiko/e93073265bd7d3347ccf9f04fc1d37708edf5ea2/cbom.cdx.json",
       "summary_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/paramiko/paramiko/e93073265bd7d3347ccf9f04fc1d37708edf5ea2/summary.json"
-    },
-    {
-      "repository": "panva/jose",
-      "repository_url": "https://github.com/panva/jose",
-      "sha": "58bb92ae61193d83eb6cb7dc4a538b435d9eb822",
-      "scanned_at": "2026-12-31T14:13:23Z",
-      "pqc_findings": 49,
-      "pqc_findings_high": 2,
-      "crypto_assets": 14,
-      "path": "reports/panva/jose/58bb92ae61193d83eb6cb7dc4a538b435d9eb822",
-      "report_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/panva/jose/58bb92ae61193d83eb6cb7dc4a538b435d9eb822/report.md",
-      "cbom_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/panva/jose/58bb92ae61193d83eb6cb7dc4a538b435d9eb822/cbom.cdx.json",
-      "summary_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/panva/jose/58bb92ae61193d83eb6cb7dc4a538b435d9eb822/summary.json"
     },
     {
       "repository": "AppSecHQ/pqc-scan",
