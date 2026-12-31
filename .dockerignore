@@ -3,3 +3,6 @@
 !pqcscan/**
 !scripts/fetch_tools.py
 **/__pycache__
+**/.env
+**/.env.*
+**/*.env

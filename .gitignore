@@ -7,3 +7,9 @@ build/
 dist/
 pqc-report/
 .DS_Store
+
+# Local credentials (for example a Mattermost bot token). Never commit these.
+.env
+.env.*
+*.env
+.secrets/
