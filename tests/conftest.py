@@ -53,10 +53,19 @@ def fake_github():
     return FakeGitHub
 
 
-def write_raw(raw: Path, *, pqc=None, weak=None, cbomkit=None, theia=None, languages=None, meta=None, statuses=None) -> Path:
-    """Create a raw scan directory the way the scan stage would."""
+def write_raw(raw: Path, *, pqc=None, weak=None, cbomkit=None, theia=None, names=(), languages=None, meta=None, statuses=None) -> Path:
+    """Create a raw scan directory the way the scan stage would.
+
+    ``names`` is the name search's hits as ``(path, line, name)``; by default it ran and found nothing. Pass a
+    string or a dict to write that as the file instead, or None for a scan where it was skipped.
+    """
     raw.mkdir(parents=True, exist_ok=True)
-    files = {"bearer-pqc": ("bearer-pqc.json", pqc), "bearer-weak": ("bearer-weak.json", weak), "cbomkit": ("cbomkit.json", cbomkit), "theia": ("theia.json", theia)}
+    if isinstance(names, (list, tuple)):
+        names = {"schema_version": 1, "files_scanned": 1, "truncated": None, "hits": [{"path": p, "line": n, "name": name} for p, n, name in names]}
+    files = {
+        "bearer-pqc": ("bearer-pqc.json", pqc), "bearer-weak": ("bearer-weak.json", weak), "cbomkit": ("cbomkit.json", cbomkit),
+        "theia": ("theia.json", theia), "pq-names": ("pq-names.json", names),
+    }  # fmt: skip
     scanners = []
     for name, (filename, content) in files.items():
         status = (statuses or {}).get(name, "ok" if content is not None else "skipped")

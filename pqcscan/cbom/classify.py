@@ -22,7 +22,9 @@ P_WEAK_RULE = "pqcscan:weak-rule"
 P_SOURCE_KIND = "pqcscan:source-kind"
 
 _BITS_IN_NAME = re.compile(r"(?<![A-Z0-9])(?:RSA|DSA|DH)[-_ ]?(\d{3,5})(?![0-9])")
-_INHERITED = ("weak", "quantum-vulnerable", "pre-standard-pqc", "post-quantum")
+_INHERITED = ("weak", "quantum-vulnerable", "pre-standard-pqc", "pqc-not-nist", "post-quantum")
+# Classes that already say what kind of post-quantum algorithm an asset is.
+_PQ_VERDICTS = ("weak", "pre-standard-pqc", "pqc-not-nist", "post-quantum")
 QUANTUM_VULNERABLE = "quantum-vulnerable"
 DISALLOWED_NOW = "disallowed-now"
 UNDETERMINED = "undetermined"
@@ -196,6 +198,10 @@ def _apply_rule_links(component: dict, risk: Risk, policy: Policy) -> None:
             continue
         title = families.get(rule.family, {}).get("title", rule.family)
         flag = "pre-standard-pqc" if rule.family == "prestandard_algorithm" else "quantum-vulnerable"
+        if flag == "pre-standard-pqc" and any(f in _PQ_VERDICTS for f in risk.flags):
+            # The rule family covers every post-quantum name that is not a final standard. The name itself says
+            # more: FrodoKEM is not a draft of anything, and SIKE is broken rather than merely early.
+            continue
         # A replacement chosen from the algorithm's own name is more specific than the rule family's.
         replacement = None if risk.replacements else _family_replacement(policy, rule.family)
         risk.add(flag, f"Reported by pqc-rules: {title}.", replacement)

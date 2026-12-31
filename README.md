@@ -61,10 +61,20 @@ Every inventory entry gets one or more classes from a versioned policy,
 |---|---|
 | Classically weak or deprecated | MD5, SHA-1, DES, 3DES, RC4, ECB mode, RSA below 2048 bits, TLS 1.0 and 1.1 |
 | Quantum-vulnerable | RSA, DH, ECDH, ECDSA, EdDSA, X25519 |
-| Pre-standard post-quantum | Kyber, Dilithium, SPHINCS+ (superseded by FIPS 203, 204, 205) |
+| Pre-standard post-quantum | Kyber, Dilithium, SPHINCS+ (superseded by FIPS 203, 204, 205); Falcon and HQC (selected by NIST, standard not final) |
+| Post-quantum, not a NIST standard | FrodoKEM, Classic McEliece, NTRU, sntrup761 |
 | Needs review | AES-128, HMAC-SHA-1, anything the policy does not recognise |
 | No known issue | AES-256, SHA-2, SHA-3, HMAC, ChaCha20-Poly1305 |
-| Post-quantum | ML-KEM, ML-DSA, SLH-DSA, hybrids such as X25519MLKEM768 |
+| Post-quantum | ML-KEM, ML-DSA, SLH-DSA, hybrids such as X25519MLKEM768 and X-Wing |
+
+Post-quantum algorithms are found by name. pqc-scan reads source and configuration files in any language for
+names such as `ML-KEM-768`, `mldsa65` or `X25519MLKEM768`, leaving out comments, tests and vendored code. That
+shows where a name is written, not how the algorithm is used.
+
+Classical key exchange that is one half of a hybrid with a post-quantum KEM is reported at low severity, not
+high, because NIST keeps allowing it. pqc-scan decides this from names: the line names a hybrid KEM, or the file
+is in a directory or file called `hybrid`, `xwing` or `composite` and code in that directory names one. The
+report marks each such location so you can check it.
 
 A quantum-vulnerable entry also gets the date after which NIST stops allowing it for new signatures and new key
 establishment:

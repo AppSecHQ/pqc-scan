@@ -1,10 +1,20 @@
 {
   "languages": [
     {
+      "name": "Go",
+      "bytes": 1031,
+      "files": 2,
+      "percent": 24.6,
+      "scanners": [
+        "bearer-pqc-rules",
+        "cbomkit"
+      ]
+    },
+    {
       "name": "Java",
       "bytes": 967,
       "files": 1,
-      "percent": 27.9,
+      "percent": 23.0,
       "scanners": [
         "bearer-pqc-rules",
         "cbomkit"
@@ -14,7 +24,7 @@
       "name": "Python",
       "bytes": 614,
       "files": 1,
-      "percent": 17.7,
+      "percent": 14.6,
       "scanners": [
         "bearer-pqc-rules",
         "cbomkit"
@@ -24,49 +34,39 @@
       "name": "JavaScript",
       "bytes": 567,
       "files": 1,
-      "percent": 16.3,
-      "scanners": [
-        "bearer-pqc-rules"
-      ]
-    },
-    {
-      "name": "Go",
-      "bytes": 465,
-      "files": 1,
-      "percent": 13.4,
-      "scanners": [
-        "bearer-pqc-rules",
-        "cbomkit"
-      ]
-    },
-    {
-      "name": "PHP",
-      "bytes": 325,
-      "files": 1,
-      "percent": 9.4,
+      "percent": 13.5,
       "scanners": [
         "bearer-pqc-rules"
       ]
     },
     {
       "name": "Rust",
-      "bytes": 317,
+      "bytes": 476,
       "files": 1,
-      "percent": 9.1,
+      "percent": 11.3,
       "scanners": []
+    },
+    {
+      "name": "PHP",
+      "bytes": 325,
+      "files": 1,
+      "percent": 7.7,
+      "scanners": [
+        "bearer-pqc-rules"
+      ]
     },
     {
       "name": "Ruby",
       "bytes": 217,
       "files": 1,
-      "percent": 6.2,
+      "percent": 5.2,
       "scanners": [
         "bearer-pqc-rules"
       ]
     }
   ],
-  "total_bytes": 3472,
-  "pqc_rules_percent": 90.9,
-  "cbomkit_percent": 58.9,
+  "total_bytes": 4197,
+  "pqc_rules_percent": 88.7,
+  "cbomkit_percent": 62.2,
   "truncated": false
 }

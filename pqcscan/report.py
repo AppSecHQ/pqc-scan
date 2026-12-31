@@ -10,15 +10,15 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import languages, render, sarif
+from . import languages, pqnames, render, sarif
 from . import summary as summary_mod
 from .cbom import derive, merge
 from .config import LIMITS, Limits, tools_lock
-from .findings import normalize_pqc, normalize_weak
+from .findings import mark_hybrid, normalize_pqc, normalize_weak
 from .sanitize import clean_text
 from .target import REF_RE, SHA_RE, SLUG_RE
 
-SCANNERS = ("bearer-pqc", "bearer-weak", "cbomkit", "theia")
+SCANNERS = ("bearer-pqc", "bearer-weak", "cbomkit", "theia", pqnames.SCANNER)
 _STATUSES = {"ok", "failed", "timeout", "skipped"}
 _KNOWN_LANGUAGES = set(languages.EXTENSIONS.values())
 
@@ -120,11 +120,18 @@ def build_report(
 
     findings, dropped = normalize_pqc(output("bearer-pqc.json", "bearer-pqc"), prefixes, limits)
     weak_hits, _ = normalize_weak(output("bearer-weak.json", "bearer-weak"), prefixes, limits)
+    raw_names = output("pq-names.json", pqnames.SCANNER)
+    name_hits, _ = pqnames.normalize(raw_names, limits.max_findings)
+    # Classical key exchange inside a hybrid is not the risk the rule describes: mark it before anything counts it.
+    mark_hybrid(findings, {h.path.rpartition("/")[0] for h in name_hits if h.name in pqnames.HYBRID_KEMS})
     derived = [d for f in findings for d in derive.from_finding(f)] + [d for h in weak_hits for d in derive.from_weak_hit(h)]
+    derived += [derive.from_name_hit(h) for h in name_hits]
 
     sources = {"cbomkit": output("cbomkit.json", "cbomkit"), "theia": output("theia.json", "theia")}
-    for name in ("cbomkit", "theia"):
-        if status[name] == "ok" and sources[name] is None:
+    unreadable = [n for n in ("cbomkit", "theia") if sources[n] is None]
+    unreadable += [] if isinstance(raw_names, dict) else [pqnames.SCANNER]
+    for name in unreadable:
+        if status[name] == "ok":
             # The scanner said it succeeded but its output is unreadable: report that, do not call it clean.
             next(s for s in scanners if s["name"] == name).update(status="failed", detail="unreadable output")
     cbom, cbom_stats = merge.build(target, sources, derived, tools, limits, now)

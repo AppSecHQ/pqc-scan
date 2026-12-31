@@ -8,8 +8,8 @@
     "path": "/src",
     "name": "src"
   },
-  "started_at": "2026-12-06T18:59:56Z",
-  "finished_at": "2026-12-06T19:00:00Z",
+  "started_at": "2026-12-31T18:56:13Z",
+  "finished_at": "2026-12-31T18:56:17Z",
   "tools": {
     "bearer": "2.1.3",
     "pqc-rules": "a714adde37af44d12173908eb8e320730a2a674b",
@@ -21,21 +21,21 @@
     {
       "name": "bearer-pqc",
       "status": "ok",
-      "duration_s": 1.6,
+      "duration_s": 1.5,
       "detail": "",
       "output": "bearer-pqc.json"
     },
     {
       "name": "bearer-weak",
       "status": "ok",
-      "duration_s": 1.4,
+      "duration_s": 1.3,
       "detail": "",
       "output": "bearer-weak.json"
     },
     {
       "name": "cbomkit",
       "status": "ok",
-      "duration_s": 1.1,
+      "duration_s": 1.0,
       "detail": "",
       "output": "cbomkit.json"
     },
@@ -45,6 +45,13 @@
       "duration_s": 0.0,
       "detail": "",
       "output": "theia.json"
+    },
+    {
+      "name": "pq-names",
+      "status": "ok",
+      "duration_s": 0.0,
+      "detail": "",
+      "output": "pq-names.json"
     }
   ]
 }

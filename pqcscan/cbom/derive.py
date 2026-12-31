@@ -14,9 +14,13 @@ import re
 from dataclasses import dataclass
 
 from ..findings import Finding, WeakHit
+from ..pqnames import NAMES, NameHit
+from ..tokens import tok as _tok
+from ..tokens import variants as _variants
 
 DETECTOR_PQC = "bearer-pqc-rules"
 DETECTOR_WEAK = "bearer-rules"
+DETECTOR_NAMES = "pqc-scan name search"
 
 
 @dataclass(frozen=True)
@@ -27,33 +31,17 @@ class Derived:
     path: str
     line: int
     detector: str
-    rule_id: str
+    rule_id: str | None  # None for an asset found by name rather than by a Bearer rule
     family: str | None = None
     protocol_type: str | None = None
     protocol_version: str | None = None
     mode: str | None = None
 
 
-def _variants(code: str) -> list[str]:
-    """Upper-cased readings of a line of code, with identifiers split into words.
-
-    ``createECDH`` reads as ``CREATE ECDH`` and ``RSAKey`` as ``RSA KEY``. Splitting an acronym from the word
-    after it is a guess that is wrong for names like ``DESede`` and ``TLSv1``, so the line is also read without
-    that split, and tokens are looked for in both readings.
-    """
-    words = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", code)
-    acronyms = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1 \2", words)
-    return [acronyms.upper(), words.upper()]
-
-
-def _tok(pattern: str) -> re.Pattern:
-    return re.compile(rf"(?<![A-Z0-9])(?:{pattern})(?![A-Z0-9])")
-
-
 # DSA on its own: not the tail of EdDSA, ML-DSA or SLH-DSA. Reading one of those as DSA would report an
 # algorithm NIST disallows today where the code uses a current or post-quantum one.
 _DSA = re.compile(
-    r"(?<![A-Z0-9])(?<!ED[-_ ])(?<!ML[-_ ])(?<!SLH[-_ ])(?<!HASH[-_ ])(?:DSA|DSS)(?![A-Z0-9])"
+    r"(?<![A-Z0-9])(?<!ED[-_ ])(?<!ML[-_ ])(?<!SLH[-_ ])(?<!HASH[-_ ])(?<!FN[-_ ])(?:DSA|DSS)(?![A-Z0-9])"
 )
 _JWT_CURVES = {"256": "P256", "384": "P384", "512": "P521"}
 
@@ -90,7 +78,7 @@ _ALGO_TOKENS = [
 ]
 _PRESTANDARD_TOKENS = [
     (_tok(r"(?:CRYSTALS[-_ ]?)?KYBER[-_ ]?\d*"), "Kyber", "kem"),
-    (_tok(r"(?:CRYSTALS[-_ ]?)?DILITHIUM[-_ ]?\d*"), "Dilithium", "signature"),
+    (_tok(r"(?:ED[-_ ]?)?(?:CRYSTALS[-_ ]?)?DILITHIUM[-_ ]?\d*"), "Dilithium", "signature"),
     (_tok(r"SPHINCS\+?[A-Z0-9-]*"), "SPHINCS+", "signature"),
     (_tok(r"FALCON[-_ ]?\d*"), "Falcon", "signature"),
     (_tok(r"FRODO(?:KEM)?[A-Z0-9-]*"), "FrodoKEM", "kem"),
@@ -216,6 +204,11 @@ def from_finding(finding: Finding) -> list[Derived]:
     if not found and family in _FAMILY_FALLBACK:
         out.append(Derived(_FAMILY_FALLBACK[family], "algorithm", default_primitive, **base))
     return out
+
+
+def from_name_hit(hit: NameHit) -> Derived:
+    """A post-quantum algorithm whose name the name search found in a file."""
+    return Derived(hit.name, "algorithm", NAMES[hit.name], hit.path, hit.line, DETECTOR_NAMES, None)
 
 
 def from_weak_hit(hit: WeakHit) -> list[Derived]:

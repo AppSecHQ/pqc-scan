@@ -66,6 +66,10 @@ immediately.
 - The scanners run in a container with `--network none`, a read-only root filesystem, all capabilities dropped,
   `no-new-privileges`, an unprivileged user, and memory, CPU, process and time limits. The target is mounted
   read-only.
+- pqc-scan's own name search (`pqcscan/pqnames.py`) reads the target's files in the same container. It runs
+  fixed patterns over capped lines and files, follows no symlinks, and writes only names from a fixed list,
+  relative paths and line numbers. The report stage checks that output like any other scanner's and accepts
+  no name outside the list.
 - The image contains no `git`. Bearer asks git whether the directory is a repository; a stub answers no. A
   directory can be laid out so that real git executes commands from its configuration, so real git never runs
   inside a target.

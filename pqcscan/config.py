@@ -44,6 +44,7 @@ class Limits:
     bearer_timeout_s: int = 900
     cbomkit_timeout_s: int = 600
     theia_timeout_s: int = 300
+    pqnames_timeout_s: int = 120
     cbomkit_heap_mb: int = 3072
     # Report stage: caps applied to scanner output, which is untrusted.
     max_raw_file_bytes: int = 100 * 1024 * 1024

@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:c7bbad57-079f-4288-9634-d210d62b6d1f",
+  "serialNumber": "urn:uuid:49025359-459b-4dea-b4a3-740d3dbf4ae4",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-06T19:00:00Z",
+    "timestamp": "2026-12-31T18:56:17Z",
     "tools": {
       "services": [
         {
@@ -34,7 +34,7 @@
   },
   "components": [
     {
-      "bom-ref": "a4e7ba8e-f89c-4294-aa42-96f81050a98b",
+      "bom-ref": "89d4ed68-9d0c-4986-829d-a96dc14bd728",
       "type": "cryptographic-asset",
       "name": "RSA",
       "evidence": {
@@ -56,7 +56,7 @@
       }
     },
     {
-      "bom-ref": "646ac550-335d-4de4-b1c6-64311e2200e2",
+      "bom-ref": "0d445dc5-0591-4af9-8a96-77133f82831c",
       "type": "cryptographic-asset",
       "name": "SHA256",
       "evidence": {
@@ -78,7 +78,7 @@
       }
     },
     {
-      "bom-ref": "8bb0c0d1-4490-4587-8c06-661082402ea2",
+      "bom-ref": "d1f9c70c-5179-4835-b146-3dcb97500946",
       "type": "cryptographic-asset",
       "name": "SHA256-RSA",
       "evidence": {
@@ -102,7 +102,7 @@
       }
     },
     {
-      "bom-ref": "3746817b-2176-4c8a-a91f-d34cab04c384",
+      "bom-ref": "a87ccc4e-ca1f-4468-8eb7-319678acf7dc",
       "type": "cryptographic-asset",
       "name": "RSA",
       "evidence": {
@@ -126,7 +126,7 @@
       }
     },
     {
-      "bom-ref": "98f553e4-f5d5-4c45-a1f7-eb069881ade8",
+      "bom-ref": "38a87330-0c4d-4c45-9c90-1edb7f24eb49",
       "type": "cryptographic-asset",
       "name": "RSA-2048",
       "evidence": {
@@ -140,7 +140,7 @@
         "assetType": "related-crypto-material",
         "relatedCryptoMaterialProperties": {
           "type": "public-key",
-          "algorithmRef": "3746817b-2176-4c8a-a91f-d34cab04c384",
+          "algorithmRef": "a87ccc4e-ca1f-4468-8eb7-319678acf7dc",
           "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA+td4xiUPmAMwK7xu8QggWCe2VUWiHIBu7D9SbnXA6GiWx/VA3atHQ/HC3E24knKn8Amy8cs4hPQU0uZnLL2ZSbccdCxMXtakXKFG49Sv7Wfej/MB7b9alSJVeBE4ULsDUvWP2nwTWw0IyZQ3t/gimO9gGNQzuVgpB5NTpMKQ2QTDoWSUFwNmmDE/WUAR3KKSXpu9iEM53QeFklGSVycEqxPcU7+tLKBy/CYgmuusLlKPr8yTZ6ckjiYR/juwY6YR9eendSED5XC9gZz9YtXSyyT1S6VlI3ZOq1qOlxIDhVx2e+VuAHuKOwAR781XC87j/kZEcRZfk+SaofpVkLwuoQIDAQAB",
           "size": 2048,
           "format": "PEM"
@@ -149,7 +149,7 @@
       }
     },
     {
-      "bom-ref": "beb01544-ec06-4f47-bd5f-c4a0847f7820",
+      "bom-ref": "a7ec0471-263e-4574-8d8e-fc301d4891fa",
       "type": "cryptographic-asset",
       "name": "pqc-scan-test-fixture.invalid",
       "evidence": {
@@ -166,15 +166,15 @@
           "issuerName": "pqc-scan-test-fixture.invalid",
           "notValidBefore": "2026-12-06T18:59:56Z",
           "notValidAfter": "2036-12-03T18:59:56Z",
-          "signatureAlgorithmRef": "8bb0c0d1-4490-4587-8c06-661082402ea2",
-          "subjectPublicKeyRef": "98f553e4-f5d5-4c45-a1f7-eb069881ade8",
+          "signatureAlgorithmRef": "d1f9c70c-5179-4835-b146-3dcb97500946",
+          "subjectPublicKeyRef": "38a87330-0c4d-4c45-9c90-1edb7f24eb49",
           "certificateFormat": "X.509",
           "certificateExtension": "pem"
         }
       }
     },
     {
-      "bom-ref": "144342c3-ed8a-4906-a361-126a90ad4f7e",
+      "bom-ref": "a329cd07-f19f-4c16-bbbf-979c5d87c622",
       "type": "cryptographic-asset",
       "name": "RSA-2048",
       "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
@@ -199,10 +199,10 @@
   ],
   "dependencies": [
     {
-      "ref": "8bb0c0d1-4490-4587-8c06-661082402ea2",
+      "ref": "d1f9c70c-5179-4835-b146-3dcb97500946",
       "dependsOn": [
-        "a4e7ba8e-f89c-4294-aa42-96f81050a98b",
-        "646ac550-335d-4de4-b1c6-64311e2200e2"
+        "89d4ed68-9d0c-4986-829d-a96dc14bd728",
+        "0d445dc5-0591-4af9-8a96-77133f82831c"
       ]
     }
   ]

@@ -81,6 +81,25 @@ tools now report something different for `tests/fixtures/sample-app`, the integr
 difference is intended, then update the expectations and re-record `tests/fixtures/sample-raw` from a
 `--keep-raw` run.
 
+## Post-quantum names and hybrids
+
+`pqcscan/pqnames.py` holds the list of post-quantum algorithm names the name search looks for, and which of
+them are hybrid KEMs.
+
+- To add a name, add a pattern to `_TOKENS` and the name to `NAMES` (and to `HYBRID_KEMS` if it combines a
+  classical exchange with a post-quantum KEM), then add a line to `test_names_in_a_line` in
+  `tests/test_pqnames.py`. Give short or common words a distinguishing part (`falcon512`, not `falcon`):
+  the search reads every language, so `bike` and `falcon` on their own match ordinary code.
+- Every name needs a class in `crypto-risk.yml`. `test_every_reportable_name_has_a_post_quantum_class_and_no_other`
+  fails if one is missing or comes out as quantum-vulnerable.
+- A key-exchange finding is lowered to low severity when it is part of a hybrid; the rule is `mark_hybrid` in
+  `pqcscan/findings.py`. It needs a directory or file named `hybrid`, `xwing` or `composite` and a hybrid KEM
+  named in that directory, or a hybrid KEM named on the matched line. The directory name alone is not enough,
+  because "hybrid" also means hybrid encryption (HPKE, ECIES).
+- Falcon (FN-DSA) and HQC are classed as awaiting a NIST standard. When NIST adds them to its table,
+  `test_nist_has_not_approved_the_algorithms_the_policy_calls_pending` fails after you refresh the CSV; move
+  them to the post-quantum rule then.
+
 ## Changing the risk policy
 
 `pqcscan/data/crypto-risk.yml` decides the risk class of every asset. Rules are tried in order. Add a case to

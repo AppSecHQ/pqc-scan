@@ -61,8 +61,8 @@ key_generation:
   action: Record what the key is for; use ML-KEM or ML-DSA in new code.
   hndl: false
 prestandard_algorithm:
-  title: Pre-standard post-quantum algorithm
+  title: Post-quantum algorithm that is not a final NIST standard
   order: 11
-  meaning: An early version of a post-quantum algorithm (Kyber, Dilithium and others) is used.
-  action: Move to the final version (ML-KEM, ML-DSA, SLH-DSA).
+  meaning: A post-quantum algorithm other than the final NIST standards is used. Some are early versions of a standard (Kyber, Dilithium), some are not NIST's (FrodoKEM), and SIKE is broken.
+  action: Move early versions to the final one (ML-KEM, ML-DSA, SLH-DSA). The inventory says which kind each is.
   hndl: false

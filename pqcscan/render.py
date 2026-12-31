@@ -10,7 +10,7 @@ import html
 
 from .cbom import classify
 from .config import LIMITS, Limits
-from .findings import Finding, load_rules
+from .findings import HYBRID, Finding, load_rules
 from .sanitize import html_code, location_md, md_code, md_text
 from .summary import TYPE_LABELS
 
@@ -23,6 +23,7 @@ _SCANNER_LABELS = {
     "bearer-weak": "Bearer CLI weak-cryptography rules (inventory input)",
     "cbomkit": "CBOMkit sonar-cryptography (source inventory: Java, Python, Go)",
     "theia": "CBOMkit-theia (certificates, key files, configuration)",
+    "pq-names": "pqc-scan name search (post-quantum algorithm names, all languages)",
 }
 _STATUS_LABELS = {"ok": "completed", "skipped": "not needed", "failed": "FAILED", "timeout": "TIMED OUT", "missing": "DID NOT RUN"}
 
@@ -63,7 +64,8 @@ def _summary_section(summary: dict) -> list[str]:
     if pqc["by_family"]:
         lines += ["| Finding | Severity | Count | In plain words |", "|---|---|---:|---|"]
         for row in pqc["by_family"]:
-            lines.append(f"| {md_text(row['title'])} | {row['severity']} | {row['count']} | {md_text(row['meaning'], 300)} |")
+            count = f"{row['count']}" + (f" ({row['hybrid']} in hybrids, low)" if row.get("hybrid") else "")
+            lines.append(f"| {md_text(row['title'])} | {row['severity']} | {count} | {md_text(row['meaning'], 300)} |")
         lines.append("")
     types = ", ".join(f"{n} {TYPE_LABELS[t].lower()}" for t, n in inventory["by_type"].items())
     lines.append(f"**Cryptographic inventory: {_plural(inventory['total'], 'asset')}**" + (f" ({types})" if types else ""))
@@ -123,6 +125,7 @@ def _coverage_section(summary: dict, short: bool = False) -> list[str]:
             "- Bearer skips files it recognises as tests. Certificates and key files are reported wherever they are, including test fixtures.",
             "- \"Rule-derived only\" means the inventory for that language comes from Bearer rule matches, which name the "
             "algorithm family but not parameters such as key size or mode.",
+            "- The names of post-quantum algorithms are looked for in every language listed, and in configuration files.",
             "",
         ]  # fmt: skip
     return lines
@@ -209,9 +212,18 @@ def _findings_section(summary: dict, findings: list[Finding], limits: Limits) ->
             "<details><summary>Locations</summary>",
             "",
         ]
+        if row.get("hybrid"):
+            lines[-2:-2] = [
+                f"{row['hybrid']} of these {'is' if row['hybrid'] == 1 else 'are'} in hybrid key-exchange code, where "
+                "the classical exchange is combined with a post-quantum KEM. NIST keeps allowing a classical "
+                f"exchange as one input to a hybrid, so {'it is' if row['hybrid'] == 1 else 'they are'} listed at "
+                "**low** severity and marked below.",
+                "",
+            ]
         budget = max(0, limits.max_findings_in_report - shown)
         for finding in group[:budget]:
-            lines.append(f"- {location_md(slug, sha, finding.path, finding.line)} · {md_code(finding.rule_id)}")
+            note = " · hybrid, low severity" if finding.context == HYBRID else ""
+            lines.append(f"- {location_md(slug, sha, finding.path, finding.line)} · {md_code(finding.rule_id)}{note}")
         shown += min(len(group), budget)
         if len(group) > budget:
             lines.append(f"- and {len(group) - budget} more in `pqc.sarif`")
@@ -245,8 +257,15 @@ _METHOD = [
     "`spec`, `__tests__`, `fixtures`, `examples`, `mocks` and `node_modules`. Cryptography there can still appear "
     "in the inventory, because the other scanners read those files.",
     "- **The inventory** merges [CBOMkit](https://github.com/cbomkit) sonar-cryptography (Java, Python, Go source), "
-    "CBOMkit-theia (certificates, key files, OpenSSL and `java.security` configuration) and entries derived from "
-    "Bearer rule matches. The \"Found by\" column says which.",
+    "CBOMkit-theia (certificates, key files, OpenSSL and `java.security` configuration), entries derived from "
+    "Bearer rule matches, and pqc-scan's own search for the names of post-quantum algorithms. The \"Found by\" "
+    "column says which.",
+    "- **Post-quantum algorithms are found by name.** The name search reads source and configuration files in "
+    "any language for names such as `ML-KEM-768` or `X25519MLKEM768`, leaving out comments, tests and vendored "
+    "code. It shows that the name is written there, not how the algorithm is used.",
+    "- **Hybrid key exchange.** A key-exchange finding is lowered to low severity when its line names a hybrid "
+    "KEM, or when its file is in a directory or file named `hybrid`, `xwing` or `composite` and code in that "
+    "directory names a hybrid KEM. This is a judgement from names, so check the marked locations.",
     "- **Risk classes and dates** follow NIST's Cryptographic Algorithm Transitions tables of 30 December 2026 "
     "(which replace the dates in SP 800-131A and NIST IR 8547), the US government joint statement on post-quantum "
     "cryptography of the same day, and FIPS 203/204/205. They are applied by the versioned policy in "

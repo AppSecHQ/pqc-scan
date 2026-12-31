@@ -11,8 +11,9 @@
 #
 # Sources: NIST Cryptographic Algorithm Transitions (dataset 0.1.0, updated 30 December 2026), which supersede the
 # dates in SP 800-131A and NIST IR 8547; the US government joint statement on post-quantum cryptography of
-# 30 December 2026; FIPS 203/204/205; SP 800-208; CNSA 2.0. A copy of NIST's table is in nist-crypto-status.csv.
-version: 2
+# 30 December 2026; FIPS 203/204/205; SP 800-208; CNSA 2.0; BSI TR-02102-1 (FrodoKEM, Classic McEliece). A copy of
+# NIST's table is in nist-crypto-status.csv.
+version: 3
 
 classes:
   weak:
@@ -23,7 +24,10 @@ classes:
     summary: Public-key cryptography that a large quantum computer breaks. NIST stops allowing it between now and the end of 2032, depending on the algorithm.
   pre-standard-pqc:
     label: Pre-standard post-quantum
-    summary: An early version of a post-quantum algorithm, superseded by the final FIPS standards.
+    summary: A post-quantum algorithm in a version that predates its NIST standard. Either the final standard has replaced it, or the standard is not final yet.
+  pqc-not-nist:
+    label: Post-quantum, not a NIST standard
+    summary: A post-quantum algorithm that NIST has not standardized. It is not known to be weak; whether it is acceptable depends on the standards you have to follow.
   needs-review:
     label: Needs review
     summary: Acceptable or not depending on parameters or context the scan could not determine.
@@ -71,6 +75,8 @@ replacements:
   cipher: AES-256 in an authenticated mode (GCM) or ChaCha20-Poly1305
   protocol: TLS 1.3 with a hybrid group such as X25519MLKEM768
   pqc-final: The final parameter sets, ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)
+  pqc-pending: ML-KEM (FIPS 203) or ML-DSA (FIPS 204) today, or the final standard once NIST publishes it
+  pqc-nist: ML-KEM (FIPS 203) where a NIST-approved algorithm is required
 
 rules:
   - class: post-quantum
@@ -87,6 +93,7 @@ rules:
       - 'SECP256R1-?MLKEM-?768'
       - 'SECP384R1-?MLKEM-?1024'
       - 'MLKEM768-?X25519'
+      - 'X-?WING'
     quantum_levels:
       "ML-?KEM-?512": 1
       "ML-?KEM-?768": 3
@@ -103,21 +110,37 @@ rules:
 
   - class: pre-standard-pqc
     stop: true
-    reason: Pre-standard post-quantum algorithm; the final standards differ and are not interoperable with it.
+    reason: Pre-standard version of a NIST post-quantum algorithm. The final standards (FIPS 203, 204 and 205) differ and do not interoperate with it.
     replacement: pqc-final
     tokens:
       - '(CRYSTALS-?)?KYBER[A-Z0-9-]*'
       - '(CRYSTALS-?)?DILITHIUM[A-Z0-9-]*'
       - 'SPHINCS\+?[A-Z0-9-]*'
+      - 'X25519[- ]?KYBER[A-Z0-9-]*'
+      - 'SEC ?P256 ?R1[- ]?KYBER[A-Z0-9-]*'
+
+  # Selected by NIST, standard not final: neither is in NIST's table of approved algorithms (nist-crypto-status.csv).
+  # When NIST adds them, a test fails and these move to the post-quantum rule.
+  - class: pre-standard-pqc
+    stop: true
+    reason: NIST has selected this algorithm (Falcon as FN-DSA, HQC) but has not approved a final standard for it. Implementations written before the standard may not interoperate with it.
+    replacement: pqc-pending
+    tokens:
       - 'FALCON[A-Z0-9-]*'
-      - 'FRODO(KEM)?[A-Z0-9-]*'
-      - 'NTRU[A-Z0-9-]*'
+      - 'FN-?DSA(-?\d+)?'
+      - 'HQC[A-Z0-9-]*'
+
+  - class: pqc-not-nist
+    stop: true
+    reason: Post-quantum algorithm that NIST has not standardized. Some are recommended elsewhere (FrodoKEM and Classic McEliece by Germany's BSI) or widely deployed (sntrup761 in OpenSSH).
+    replacement: pqc-nist
+    tokens:
+      - 'FRODO[- ]?(KEM)?[A-Z0-9-]*'
+      - '(CLASSIC[- ]?)?MC[- ]?ELIECE[A-Z0-9-]*'
+      - 'NTRU[A-Z0-9 -]*'
       - 'SNTRUP[A-Z0-9-]*'
       - 'BIKE[A-Z0-9-]*'
-      - 'HQC[A-Z0-9-]*'
-      - '(CLASSIC-?)?MCELIECE[A-Z0-9-]*'
       - 'CSIDH[A-Z0-9-]*'
-      - 'X25519-?KYBER[A-Z0-9-]*'
 
   - class: weak
     reason: MD2, MD4 and MD5 are broken; collisions are practical.

@@ -24,6 +24,8 @@ EXPECTED_FINDINGS = {
     ("go_pqc_key_generation", "go/main.go", 15),
     ("go_pqc_key_generation", "go/main.go", 16),
     ("go_pqc_tls_max_version", "go/main.go", 19),
+    ("go_pqc_key_generation", "go/hybrid/kex.go", 12),
+    ("go_pqc_key_agreement", "go/hybrid/kex.go", 16),
     ("java_pqc_key_generation", "java/src/main/java/demo/App.java", 13),
     ("java_pqc_signature", "java/src/main/java/demo/App.java", 17),
     ("javascript_pqc_key_agreement", "js/app.js", 5),
@@ -67,7 +69,7 @@ def load(report, name):
 
 def test_every_scanner_ran_offline_in_the_locked_down_container(report):
     statuses = {s["name"]: s["status"] for s in load(report, "summary.json")["scanners"]}
-    assert statuses == {"bearer-pqc": "ok", "bearer-weak": "ok", "cbomkit": "ok", "theia": "ok"}
+    assert statuses == {"bearer-pqc": "ok", "bearer-weak": "ok", "cbomkit": "ok", "theia": "ok", "pq-names": "ok"}
 
 
 def test_pqc_findings_match_the_sample_app(report):
@@ -88,6 +90,20 @@ def test_cbom_is_valid_and_merges_all_three_sources(report):
     assert detectors[("pqc-scan-test-fixture.invalid", "certificate")] == {"cbomkit-theia"}
     assert detectors[("RSA-2048", "related-crypto-material")] == {"cbomkit-theia"}  # the key file
     assert detectors[("TLSv1.2", "protocol")] == {"bearer-pqc-rules"}
+
+
+def test_post_quantum_names_are_found_and_the_hybrid_is_not_reported_as_high(report):
+    """The name search runs in the container too: it reads Rust, which no other scanner does."""
+    cbom = load(report, "cbom.cdx.json")
+    found = {c["name"]: c for c in cbom["components"] if any(p["value"] == "pqc-scan name search" for p in c["properties"])}
+    assert set(found) == {"ML-KEM", "X25519MLKEM768", "ML-DSA-65"}
+    assert [o["location"] for o in found["ML-DSA-65"]["evidence"]["occurrences"]] == ["rust/main.rs", "rust/main.rs"]
+    assert all({p["value"] for p in c["properties"] if p["name"] == "pqcscan:risk"} == {"post-quantum"} for c in found.values())
+
+    findings = {(f["path"], f["line"]): f for f in load(report, "pqc-findings.json")["findings"]}
+    exchange = findings[("go/hybrid/kex.go", 16)]
+    assert (exchange["severity"], exchange["context"], exchange["rule_severity"]) == ("low", "hybrid", "high")
+    assert "context" not in findings[("go/main.go", 15)]
 
 
 def test_key_material_is_never_extracted(report):

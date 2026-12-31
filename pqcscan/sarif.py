@@ -59,6 +59,10 @@ def build(findings: list[Finding], target: dict, tools: dict) -> dict:
                 }
             }],
         }  # fmt: skip
+        if finding.context:
+            # The classical half of a hybrid key exchange: reported below the rule's own severity.
+            result["properties"] = {"pqcscan:context": finding.context, "pqcscan:ruleSeverity": finding.rule_severity or finding.severity}
+            result["message"]["text"] += " This location is in hybrid key-exchange code, which NIST keeps allowing."
         if finding.fingerprint:
             result["partialFingerprints"] = {"bearerFingerprint/v1": finding.fingerprint}
         results.append(result)

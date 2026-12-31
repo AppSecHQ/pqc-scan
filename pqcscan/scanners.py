@@ -6,6 +6,7 @@ container image with no network; see Dockerfile and docs/SECURITY-MODEL.md.
 
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import tempfile
@@ -13,6 +14,7 @@ import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+from . import pqnames
 from .config import CBOMKIT_LANGUAGES, LIMITS, Limits, ToolPaths
 
 # Plugins of cbomkit-theia we run. "secrets" also reports API keys and tokens; those are dropped in the report
@@ -134,6 +136,19 @@ def run_theia(target: Path, out: Path, tools: ToolPaths, limits: Limits) -> Scan
     return ScannerStatus(name, status, round(duration, 1), detail, output.name if status == "ok" else None)
 
 
+def run_pqnames(target: Path, out: Path, limits: Limits) -> ScannerStatus:
+    """pqc-scan's own search for the names of post-quantum algorithms. Runs in this process; see pqnames.py."""
+    started = time.monotonic()
+    output = out / "pq-names.json"
+    try:
+        result = pqnames.scan_tree(target, limits.pqnames_timeout_s)
+        output.write_text(json.dumps(result))
+    except (OSError, ValueError, RecursionError) as exc:
+        return ScannerStatus(pqnames.SCANNER, "failed", round(time.monotonic() - started, 1), exc.__class__.__name__)
+    detail = f"stopped at the {result['truncated']}; partial" if result["truncated"] else ""
+    return ScannerStatus(pqnames.SCANNER, "ok", round(time.monotonic() - started, 1), detail, output.name)
+
+
 def run_all(target: Path, out: Path, languages: dict, tools: ToolPaths | None = None, limits: Limits = LIMITS) -> list[ScannerStatus]:
     tools = tools or ToolPaths()
     return [
@@ -141,6 +156,7 @@ def run_all(target: Path, out: Path, languages: dict, tools: ToolPaths | None = 
         run_bearer("bearer-weak", target, out, tools.weak_rules, tools, limits),
         run_cbomkit(target, out, languages, tools, limits),
         run_theia(target, out, tools, limits),
+        run_pqnames(target, out, limits),
     ]
 
 

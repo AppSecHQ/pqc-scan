@@ -178,14 +178,14 @@ class _Merger:
                     self.refmap[(source, item["old_ref"])] = entry["ref"]
         self.stats["tool_components"][source] = len(prepared)
 
-    # -- assets derived from Bearer findings -----------------------------------------------------------------
+    # -- assets derived from Bearer findings and from the name search ----------------------------------------
 
     def add_derived(self, derived: list[Derived]) -> None:
         covered = {
             occ for entry in self.entries.values()
             if entry["crypto"]["assetType"] in ("algorithm", "protocol") for occ in entry["occurrences"]
         }  # fmt: skip
-        for item in sorted(derived, key=lambda d: (d.name, d.path, d.line, d.rule_id)):
+        for item in sorted(derived, key=lambda d: (d.name, d.path, d.line, d.rule_id or "")):
             if (item.path, item.line) in covered:
                 # A source-level CBOM tool already described this line, in more detail than a rule match can.
                 self.stats["derived_skipped"] += 1
@@ -203,7 +203,8 @@ class _Merger:
             entry = self._entry(self.policy.canonical(item.name), crypto, "code")
             entry["occurrences"].add((item.path, item.line))
             entry["detectors"].add(item.detector)
-            (entry["pqc_rules"] if item.family else entry["weak_rules"]).add(item.rule_id)
+            if item.rule_id:
+                (entry["pqc_rules"] if item.family else entry["weak_rules"]).add(item.rule_id)
             self.stats["derived_added"] += 1
 
     # -- output ----------------------------------------------------------------------------------------------

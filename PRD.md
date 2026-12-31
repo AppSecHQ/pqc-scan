@@ -189,6 +189,14 @@ config) + Bearer-derived entries, merged into one CBOM. Bearer-derived entries c
 from the cryptography subset of Bearer's default rules (MD5, SHA-1, DES, RC4 and similar), which run offline from
 a pinned copy.
 
+**Added 2026-12-31: name search.** None of the generators above reports a post-quantum algorithm that is
+already in use, so the first scan of a post-quantum library (cloudflare/circl) showed no ML-KEM, ML-DSA or
+SLH-DSA. pqc-scan now runs its own search (`pqcscan/pqnames.py`) for the names of post-quantum algorithms and
+hybrid KEMs in source and configuration files of any language. It runs in the scan container with the other
+scanners and writes only names from a fixed list, paths and line numbers. The same search tells the report stage
+which directories contain a hybrid KEM. Classical key exchange in a directory named for a hybrid scheme that
+also names a hybrid KEM is reported at low severity (`mark_hybrid` in `pqcscan/findings.py`).
+
 Known gap: in JavaScript, TypeScript, PHP and Ruby, a hash or symmetric cipher that is neither quantum-vulnerable
 nor on Bearer's weak list (SHA-256, AES-GCM) is not inventoried. The coverage statement marks these languages
 "rule-derived only".
@@ -212,7 +220,8 @@ classes at once (RSA-1024 is both weak and quantum-vulnerable):
 |---|---|---|
 | Quantum-vulnerable | RSA, DH, ECDH, ECDSA, EdDSA, DSA, ElGamal | NIST Cryptographic Algorithm Transitions (30 December 2026), which replaced the IR 8547 dates. Each asset also gets a transition tier: disallowed now, after 2027 (curves under 384 bits), after 2032 (RSA 2048+, P-384+), or not determined (policy v2, 2026-12-31) |
 | Classically weak or deprecated | MD5, SHA-1, DES, 3DES, RC4, RSA below 2048 bits, ECB mode, SSLv3, TLS 1.0/1.1 | NIST SP 800-131A and current practice |
-| Pre-standard PQC | Kyber, Dilithium, SPHINCS+ round submissions | Superseded by FIPS 203/204/205 final parameter sets |
+| Pre-standard PQC | Kyber, Dilithium, SPHINCS+ round submissions; Falcon, HQC | Superseded by FIPS 203/204/205 final parameter sets, or selected by NIST with no final standard yet (policy v3, 2026-12-31) |
+| Post-quantum, not a NIST standard | FrodoKEM, Classic McEliece, NTRU, sntrup761, BIKE | Not in NIST's table of approved algorithms; FrodoKEM and Classic McEliece are recommended by BSI TR-02102-1 (policy v3, 2026-12-31) |
 | Needs review | AES-128, unknown key size, algorithm chosen at runtime | Context-dependent; stated as such, not as a defect |
 | No known issue | AES-256, SHA-256/384/512, SHA-3, HMAC, ChaCha20-Poly1305 | NIST considers these adequate against quantum attack |
 | Post-quantum | ML-KEM, ML-DSA, SLH-DSA, hybrid groups such as X25519MLKEM768 | FIPS 203/204/205 |
@@ -236,6 +245,7 @@ pqcscan/                # Python package, the engine and CLI
   target.py             # URL and form parsing, hardened clone
   pipeline.py           # triage, authorization, result posting
   scanners.py, scan.py  # scan stage: one adapter per tool, raw output
+  pqnames.py, tokens.py # name search for post-quantum algorithms (scan stage), and its output check (report stage)
   findings.py           # validation of Bearer output against shipped rule metadata
   cbom/                 # derive.py, merge.py, classify.py, validate.py
   report.py, summary.py, render.py, sarif.py, sanitize.py   # report stage

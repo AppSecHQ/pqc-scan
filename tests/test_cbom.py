@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 import pytest
 
 from pqcscan.cbom import classify, merge
-from pqcscan.cbom.derive import DETECTOR_PQC, DETECTOR_WEAK, Derived
+from pqcscan.cbom.derive import DETECTOR_NAMES, DETECTOR_PQC, DETECTOR_WEAK, Derived
 from pqcscan.cbom.validate import bom_errors, component_valid
 
 from .conftest import SHA, crypto_component
@@ -41,6 +41,19 @@ def risk(component):
         ("ML-DSA-65", ["post-quantum"]),
         ("Kyber768", ["pre-standard-pqc"]),
         ("Dilithium3", ["pre-standard-pqc"]),
+        ("X25519Kyber768Draft00", ["pre-standard-pqc"]),
+        ("Falcon-512", ["pre-standard-pqc"]),  # selected by NIST, standard not final
+        ("FN-DSA-512", ["pre-standard-pqc"]),  # and not DSA, which NIST disallows today
+        ("HQC-128", ["pre-standard-pqc"]),
+        ("FrodoKEM-640-SHAKE", ["pqc-not-nist"]),  # not a draft of any NIST standard
+        ("frodo640shake", ["pqc-not-nist"]),
+        ("Classic McEliece", ["pqc-not-nist"]),
+        ("sntrup761x25519", ["pqc-not-nist"]),
+        ("NTRU-HPS-2048-509", ["pqc-not-nist"]),
+        ("BIKE-L1", ["pqc-not-nist"]),
+        ("X-Wing", ["post-quantum"]),
+        ("XWing", ["post-quantum"]),
+        ("SecP256r1MLKEM768", ["post-quantum"]),
         ("SIKEp434", ["weak"]),
         ("MD5", ["weak"]),
         ("SHA-1", ["weak"]),
@@ -283,6 +296,35 @@ def test_assets_carry_the_nist_date_and_certificates_take_the_most_urgent_one():
     dsa = by_name(bom, "DSA")
     assert transition(dsa) == ["disallowed-now"] and risk(dsa) == ["weak", "quantum-vulnerable"]
     assert any("mitigate immediately" in reason for reason in classify.props(dsa, classify.P_REASON))
+    assert bom_errors(bom) == []
+
+
+def test_a_rule_match_does_not_override_what_the_name_says_about_a_post_quantum_algorithm():
+    """pqc-rules has one family for every post-quantum name that is not a final standard. The name says which kind."""
+    rule = ("go_pqc_prestandard_algorithm", "prestandard_algorithm")
+    derived = [
+        Derived("Kyber", "algorithm", "kem", "a.go", 1, DETECTOR_PQC, *rule),
+        Derived("FrodoKEM", "algorithm", "kem", "a.go", 2, DETECTOR_PQC, *rule),
+        Derived("SIKE", "algorithm", "kem", "a.go", 3, DETECTOR_PQC, *rule),
+        Derived("Pre-standard PQC algorithm (unspecified)", "algorithm", "other", "a.go", 4, DETECTOR_PQC, *rule),
+        Derived("FrodoKEM", "algorithm", "kem", "b.rs", 9, DETECTOR_NAMES, None),  # the name search found it too
+        Derived("ML-KEM-768", "algorithm", "kem", "b.rs", 10, DETECTOR_NAMES, None),
+    ]
+    bom, _ = build(derived=derived)
+    assert risk(by_name(bom, "Kyber")) == ["pre-standard-pqc"]
+    assert risk(by_name(bom, "FrodoKEM")) == ["pqc-not-nist"]
+    assert risk(by_name(bom, "SIKE")) == ["weak"]
+    assert risk(by_name(bom, "Pre-standard PQC algorithm (unspecified)")) == ["pre-standard-pqc"]  # only the rule knows
+
+    frodo = by_name(bom, "FrodoKEM")
+    assert classify.props(frodo, classify.P_DETECTOR) == ["bearer-pqc-rules", "pqc-scan name search"]
+    assert len(frodo["evidence"]["occurrences"]) == 2
+    assert any("BSI" in reason for reason in classify.props(frodo, classify.P_REASON))
+    assert any("NIST-approved" in text for text in classify.props(frodo, classify.P_REPLACEMENT))
+
+    mlkem = by_name(bom, "ML-KEM-768")
+    assert risk(mlkem) == ["post-quantum"] and classify.props(mlkem, classify.P_PQC_RULE) == []
+    assert mlkem["cryptoProperties"]["algorithmProperties"] == {"primitive": "kem", "nistQuantumSecurityLevel": 3}
     assert bom_errors(bom) == []
 
 

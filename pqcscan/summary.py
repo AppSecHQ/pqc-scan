@@ -7,7 +7,7 @@ from collections import Counter
 
 from . import __version__
 from .cbom import classify
-from .findings import Finding, load_families, load_rules
+from .findings import HYBRID, Finding, load_families, load_rules
 from .sanitize import clean_text
 
 SUMMARY_SCHEMA_VERSION = 1
@@ -105,7 +105,9 @@ def highlights(findings: list[Finding], views: list[dict], coverage: dict, scann
     by_family = Counter(f.family for f in findings)
     out: list[str] = []
 
-    hndl = [(fam, n) for fam, n in by_family.items() if families.get(fam, {}).get("hndl") and fam in ("key_agreement", "rsa_encryption")]
+    # Key exchange inside a hybrid is not exposed to "record now, decrypt later", so it is counted apart.
+    exposed = Counter(f.family for f in findings if f.context != HYBRID)
+    hndl = [(fam, n) for fam, n in exposed.items() if families.get(fam, {}).get("hndl") and fam in ("key_agreement", "rsa_encryption")]
     if hndl:
         total = sum(n for _, n in hndl)
         parts = ", ".join(f"{families[fam]['title'].lower()} ({n})" for fam, n in sorted(hndl, key=lambda x: families[x[0]]["order"]))
@@ -113,6 +115,12 @@ def highlights(findings: list[Finding], views: list[dict], coverage: dict, scann
             f"{_count(total, 'place establishes or encrypts', 'places establish or encrypt')} keys with "
             f"quantum-vulnerable algorithms: {parts}. Traffic or data "
             "protected this way can be recorded today and decrypted once a quantum computer exists."
+        )
+    hybrid = sum(1 for f in findings if f.context == HYBRID)
+    if hybrid:
+        out.append(
+            f"{_count(hybrid, 'location is', 'locations are')} the classical half of a hybrid key exchange with a "
+            "post-quantum KEM. NIST keeps allowing that, so they are listed at low severity."
         )
     pins = [(fam, by_family[fam]) for fam in ("tls_max_version", "tls_classical_groups", "ssh_classical_kex") if by_family.get(fam)]
     if pins:
@@ -136,10 +144,13 @@ def highlights(findings: list[Finding], views: list[dict], coverage: dict, scann
         parts = ", ".join(f"{families[fam]['title'].lower()} ({n})" for fam, n in sigs)
         out.append(f"{_count(sum(n for _, n in sigs), 'place signs or verifies', 'places sign or verify')} with quantum-vulnerable algorithms: {parts}. Every verifier has to change before the signer does.")
     if by_family.get("prestandard_algorithm"):
-        out.append(f"{_count(by_family['prestandard_algorithm'], 'place uses', 'places use')} a pre-standard post-quantum algorithm; move to the final FIPS 203/204/205 versions.")
+        out.append(
+            f"{_count(by_family['prestandard_algorithm'], 'place uses', 'places use')} a post-quantum algorithm that is "
+            "not a final NIST standard. The inventory says which are early versions of one and which are not NIST's."
+        )
     pq = [v for v in views if "post-quantum" in v["risk"]]
     if pq:
-        out.append(f"Post-quantum algorithms are already in use: {_names(pq)}.")
+        out.append(f"Standardized post-quantum algorithms are named in the code: {_names(pq)}.")
     failed = [s["name"] for s in scanners if s["status"] not in ("ok", "skipped")]
     if failed:
         out.append(f"Incomplete scan: {', '.join(failed)} did not finish, so results are partial.")
@@ -150,7 +161,7 @@ def highlights(findings: list[Finding], views: list[dict], coverage: dict, scann
         )
     if not findings and not views and not failed:
         out.append("No cryptography was detected in the code the scanners could read.")
-    return out[:6]
+    return out[:8]
 
 
 def build(
@@ -168,6 +179,7 @@ def build(
         sample = next(r for r in rules.values() if r.family == family)
         family_rows.append({
             "family": family, "title": meta.get("title", family), "severity": sample.severity, "count": count,
+            "hybrid": sum(1 for f in findings if f.family == family and f.context == HYBRID),
             "meaning": meta.get("meaning", ""), "action": meta.get("action", ""), "replacement": sample.replacement,
         })  # fmt: skip
     family_rows.sort(key=lambda r: families.get(r["family"], {}).get("order", 99))
@@ -188,6 +200,8 @@ def build(
             "by_severity": {s: by_severity[s] for s in ("critical", "high", "medium", "low", "warning") if by_severity[s]},
             "by_family": family_rows,
             "by_language": dict(Counter(f.language for f in findings)),
+            # Classical key exchange that is one half of a hybrid with a post-quantum KEM, reported at low severity.
+            "hybrid_context": sum(1 for f in findings if f.context == HYBRID),
             "dropped_invalid": dropped,
         },
         "inventory": {

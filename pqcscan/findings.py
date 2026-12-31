@@ -9,8 +9,10 @@ from functools import lru_cache
 
 import yaml
 
+from . import pqnames
 from .config import LIMITS, SEVERITIES, Limits, data_path
 from .sanitize import safe_rel_path, strip_prefix, to_int
+from .tokens import tok, variants
 
 RULE_ID_RE = re.compile(r"^[a-z][a-z0-9_]{2,99}$")
 FINGERPRINT_RE = re.compile(r"^[0-9a-f]{8,64}(_\d{1,6})?$")
@@ -71,6 +73,10 @@ class Finding:
     column: int | None = None
     end_column: int | None = None
     fingerprint: str | None = None
+    # Set when the location is the classical half of a hybrid key exchange; see mark_hybrid. ``rule_severity``
+    # then keeps the severity the rule itself gives.
+    context: str | None = None
+    rule_severity: str | None = None
     # The matched source line. Used only to recognise algorithm names; never written to any output.
     code: str = field(default="", repr=False, compare=False)
 
@@ -136,10 +142,48 @@ def normalize_pqc(raw: object, prefixes: list[str] | None = None, limits: Limits
         findings.append(finding)
         if len(findings) >= limits.max_findings:
             break
+    _sort(findings)
+    return findings, dropped
+
+
+def _sort(findings: list[Finding]) -> None:
     order = {s: i for i, s in enumerate(SEVERITIES)}
     families = load_families()
     findings.sort(key=lambda f: (order[f.severity], families.get(f.family, {}).get("order", 99), f.path, f.line))
-    return findings, dropped
+
+
+HYBRID = "hybrid"
+HYBRID_SEVERITY = "low"
+_HYBRID_FAMILIES = ("key_agreement", "key_generation")
+# A directory or file named for a hybrid scheme. "hybrid" alone also means hybrid encryption (HPKE, ECIES), so
+# the name counts only when the same directory names a hybrid KEM in its code.
+_HYBRID_PATH = tok(r"HYBRID|X[-_ ]?WING|COMPOSITE")
+
+
+def mark_hybrid(findings: list[Finding], hybrid_dirs: set[str]) -> int:
+    """Lower the severity of classical key exchange that is one half of a hybrid with a post-quantum KEM.
+
+    NIST keeps allowing a classical exchange as one input to a hybrid after it disallows the exchange on its
+    own, and what a hybrid protects is not exposed to "record now, decrypt later". Two things count as evidence:
+    the matched line itself names a hybrid KEM (``X25519MLKEM768``), or the file sits in a directory or file
+    named for a hybrid scheme and code in that directory names a hybrid KEM (``hybrid_dirs``, from the name
+    search). Returns the number of findings marked.
+    """
+    marked = 0
+    for finding in findings:
+        if finding.family not in _HYBRID_FAMILIES:
+            continue
+        directory = finding.path.rsplit("/", 1)[0] if "/" in finding.path else ""
+        in_line = any(name in pqnames.HYBRID_KEMS for name in pqnames.names_in(finding.code))
+        in_package = directory in hybrid_dirs and any(_HYBRID_PATH.search(text) for text in variants(finding.path))
+        if in_line or in_package:
+            finding.context = HYBRID
+            if finding.severity != HYBRID_SEVERITY:
+                finding.rule_severity, finding.severity = finding.severity, HYBRID_SEVERITY
+            marked += 1
+    if marked:
+        _sort(findings)
+    return marked
 
 
 @dataclass

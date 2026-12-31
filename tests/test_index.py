@@ -70,7 +70,7 @@ def test_index_of_a_real_report(tmp_path):
     assert skipped == []
     assert "**1 repository scanned.**" in readme
     assert (
-        f"| [`o/r`](https://github.com/o/r) | [`{SHA[:12]}`](https://github.com/o/r/tree/{SHA}) | 2026-12-06 | 16 (2 high) | {assets} "
+        f"| [`o/r`](https://github.com/o/r) | [`{SHA[:12]}`](https://github.com/o/r/tree/{SHA}) | 2026-12-06 | 18 (2 high) | {assets} "
         f"| [report.md]({report}/report.md) | [cbom.cdx.json]({report}/cbom.cdx.json) |"
     ) in readme
     assert f"[pqc-scan](https://github.com/{REPO}#readme)" in readme
@@ -79,7 +79,7 @@ def test_index_of_a_real_report(tmp_path):
         "schema_version": 1, "publisher": REPO, "branch": "reports", "count": 1,
         "reports": [{
             "repository": "o/r", "repository_url": "https://github.com/o/r", "sha": SHA, "scanned_at": "2026-12-06T12:00:00Z",
-            "pqc_findings": 16, "pqc_findings_high": 2, "crypto_assets": assets, "path": f"reports/o/r/{SHA}",
+            "pqc_findings": 18, "pqc_findings_high": 2, "crypto_assets": assets, "path": f"reports/o/r/{SHA}",
             "report_url": f"{report}/report.md", "cbom_url": f"{report}/cbom.cdx.json", "summary_url": f"{report}/summary.json",
         }],
     }  # fmt: skip

@@ -30,8 +30,9 @@ def test_sample_app_report(tmp_path):
     summary = build_report(SAMPLE_RAW, out, slug="o/r", sha=SHA, links=links, now=NOW)
 
     assert {p.name for p in out.iterdir()} == FILES
-    assert summary["pqc"]["total"] == 16
-    assert summary["pqc"]["by_severity"] == {"high": 2, "medium": 14}
+    assert summary["pqc"]["total"] == 18
+    # go/hybrid pairs X25519 with ML-KEM-768: its key exchange and key generation are reported at low severity.
+    assert summary["pqc"]["by_severity"] == {"high": 2, "medium": 14, "low": 2} and summary["pqc"]["hybrid_context"] == 2
     assert [r["family"] for r in summary["pqc"]["by_family"]] == ["key_agreement", "tls_max_version", "signature", "jwt_algorithm", "key_generation"]
     assert set(summary["pqc"]["by_language"]) == {"Go", "Java", "JavaScript", "PHP", "Python", "Ruby"}
 
@@ -45,11 +46,22 @@ def test_sample_app_report(tmp_path):
     inventory = summary["inventory"]
     assert list(inventory["by_transition"]) == ["disallowed-after-2027", "disallowed-after-2032", "undetermined"]
     assert sum(inventory["by_transition"].values()) == inventory["by_risk"]["quantum-vulnerable"]
-    assert inventory["risk_policy_version"] == 2
+    assert inventory["risk_policy_version"] == 3
     by_asset = {a["name"]: a["transition"] for a in inventory["assets"] if a["type"] == "algorithm"}
     assert by_asset["EC-secp256r1"] == "disallowed-after-2027" and by_asset["RSA-2048"] == "disallowed-after-2032"
     assert by_asset["ECDH"] == "undetermined" and by_asset["AES-256"] is None
     assert any("31 December 2027" in h and "EC-secp256r1" in h for h in summary["highlights"])
+
+    # Post-quantum algorithms are in the inventory, found by name: ML-DSA in Rust, which no other scanner reads.
+    assert by_asset["ML-DSA-65"] is None and by_asset["X25519MLKEM768"] is None
+    found = {a["name"]: a for a in inventory["assets"] if "pqc-scan name search" in a["detectors"]}
+    assert set(found) == {"ML-KEM", "X25519MLKEM768", "ML-DSA-65"} and all(a["risk"] == ["post-quantum"] for a in found.values())
+    assert any("Standardized post-quantum algorithms are named in the code" in h and "ML-DSA-65" in h for h in summary["highlights"])
+    # The X25519 half of the hybrid in go/hybrid is not counted as exposed key exchange.
+    assert any(h.startswith("2 places establish or encrypt keys") for h in summary["highlights"])
+    assert any(h.startswith("2 locations are the classical half of a hybrid key exchange") for h in summary["highlights"])
+    key_exchange = next(r for r in summary["pqc"]["by_family"] if r["family"] == "key_agreement")
+    assert (key_exchange["count"], key_exchange["hybrid"]) == (3, 1)
 
     # Coverage: the Rust file is counted and reported as not covered.
     coverage = summary["coverage"]
@@ -61,10 +73,13 @@ def test_sample_app_report(tmp_path):
         assert heading in report
     assert report.index("## Coverage") < report.index("## Cryptographic inventory")
     assert "Test and example code is left out of the findings" in report
-    assert "| Disallowed after 2027 | 2 |" in report and "Quantum-vulnerable (disallowed after 2027)" in report
+    assert "| Disallowed after 2027 | 3 |" in report and "Quantum-vulnerable (disallowed after 2027)" in report
     assert "after 2030" not in report and "after 2035" not in report  # the dates NIST replaced on 30 December 2026
+    assert "`go_pqc_key_agreement` · hybrid, low severity" in report and "| 3 (1 in hybrids, low) |" in report
+    assert "1 of these is in hybrid key-exchange code" in report and "so it is listed at **low** severity" in report
+    assert "pqc-scan name search (post-quantum algorithm names, all languages) | completed" in report
     comment = (out / "comment.md").read_text()
-    assert "| Disallowed after 2027 | 2 |" in comment
+    assert "| Disallowed after 2027 | 3 |" in comment
     # A closed request still leads to every other completed scan.
     assert "- [All completed scans](https://github.com/AppSecHQ/pqc-scan/tree/reports#readme)" in comment
     assert "All completed scans" not in report
@@ -76,7 +91,11 @@ def test_sample_app_report(tmp_path):
 
     sarif = load(out, "pqc.sarif")
     run = sarif["runs"][0]
-    assert sarif["version"] == "2.1.0" and len(run["results"]) == 16
+    assert sarif["version"] == "2.1.0" and len(run["results"]) == 18
+    hybrid = [r for r in run["results"] if r.get("properties", {}).get("pqcscan:context") == "hybrid"]
+    assert sorted((r["ruleId"], r["level"], r["properties"]["pqcscan:ruleSeverity"]) for r in hybrid) == [
+        ("go_pqc_key_agreement", "note", "high"), ("go_pqc_key_generation", "note", "medium"),
+    ]  # fmt: skip
     assert run["versionControlProvenance"] == [{"repositoryUri": "https://github.com/o/r", "revisionId": SHA}]
     assert {r["ruleId"] for r in run["results"]} == {d["id"] for d in run["tool"]["driver"]["rules"]}
     assert all(not r["locations"][0]["physicalLocation"]["artifactLocation"]["uri"].startswith("/") for r in run["results"])
@@ -114,7 +133,14 @@ def _hostile_raw(tmp_path):
         "tools": {"bearer": "9.9.9 @attacker", "<img>": "x"},
         "scanners": [{"name": "bearer-pqc", "status": "ok", "duration_s": 1}, {"name": "cbomkit", "status": "ok", "duration_s": "NaN", "detail": "@attacker <b>x</b>"}, {"name": "<evil>", "status": "ok"}, "junk"],
     }
-    raw = write_raw(tmp_path / "raw", pqc=pqc, cbomkit=cbomkit, languages=languages)
+    names = {
+        "hits": [{"path": "ok.py", "line": 2, "name": "ML-KEM-768"}, {"path": hostile_path, "line": 4, "name": "ML-KEM-768"}]
+        + [{"path": "ok.py", "line": 3, "name": text} for text in HOSTILE]  # only names from the fixed list are accepted
+        + [{"path": "../../etc/passwd", "line": 1, "name": "ML-DSA"}, {"path": "/etc/passwd", "line": 1, "name": "ML-DSA"}]
+        + [{"path": "ok.py", "line": "1", "name": "ML-DSA"}, {"path": "ok.py", "line": 0, "name": "ML-DSA"}, {"path": 5, "name": "ML-DSA"}, "junk", None, 7]
+    }  # fmt: skip
+    meta["scanners"].append({"name": "pq-names", "status": "ok", "duration_s": 0.1, "detail": "@attacker"})
+    raw = write_raw(tmp_path / "raw", pqc=pqc, cbomkit=cbomkit, names=names, languages=languages)
     (raw / "scan-meta.json").write_text(json.dumps(meta))
     return raw
 
@@ -126,10 +152,15 @@ def test_hostile_scanner_output_cannot_inject_into_the_report(tmp_path):
     # The approved target wins over whatever the artifact claims.
     assert summary["target"]["slug"] == "o/r" and summary["target"]["sha"] == SHA
     assert summary["tools"]["bearer"] == "2.1.3" and "<img>" not in summary["tools"]
-    assert [s["name"] for s in summary["scanners"]] == ["bearer-pqc", "bearer-weak", "cbomkit", "theia"]
-    assert [s["status"] for s in summary["scanners"]] == ["ok", "missing", "ok", "missing"]
+    assert [s["name"] for s in summary["scanners"]] == ["bearer-pqc", "bearer-weak", "cbomkit", "theia", "pq-names"]
+    assert [s["status"] for s in summary["scanners"]] == ["ok", "missing", "ok", "missing", "ok"]
     assert [row["name"] for row in summary["coverage"]["languages"]] == ["Python"]
-    assert bom_errors(load(out, "cbom.cdx.json")) == []
+    cbom = load(out, "cbom.cdx.json")
+    assert bom_errors(cbom) == []
+    # From the name search only the well-formed hits survive: one name, two locations, nothing else.
+    by_name = [c for c in cbom["components"] if any(p["value"] == "pqc-scan name search" for p in c["properties"])]
+    assert [c["name"] for c in by_name] == ["ML-KEM-768"] and len(by_name[0]["evidence"]["occurrences"]) == 2
+    assert not any(c["name"] in ("ML-DSA",) for c in cbom["components"])
 
     for name in ("report.md", "comment.md"):
         text = (out / name).read_text()
@@ -155,7 +186,7 @@ def test_failed_and_missing_scanners_are_reported_not_hidden(tmp_path):
     out = tmp_path / "report"
     summary = build_report(raw, out, now=NOW)
     status = {s["name"]: s["status"] for s in summary["scanners"]}
-    assert status == {"bearer-pqc": "ok", "bearer-weak": "skipped", "cbomkit": "failed", "theia": "timeout"}
+    assert status == {"bearer-pqc": "ok", "bearer-weak": "skipped", "cbomkit": "failed", "theia": "timeout", "pq-names": "ok"}
     assert any("Incomplete scan" in h and "cbomkit" in h and "theia" in h for h in summary["highlights"])
     report = (out / "report.md").read_text()
     assert "FAILED (unreadable output)" in report and "TIMED OUT" in report
