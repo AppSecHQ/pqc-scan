@@ -32,5 +32,14 @@
     "version": "1.1.2"
   },
   "base_image": "eclipse-temurin@sha256:d8c4be3c3bfbb003cf84ce7ad32dd73533cee8f21bd8a0a1f9a38eaddcdfd443",
-  "cyclonedx_spec": "1.6"
+  "cyclonedx_spec": "1.6",
+  "nist_transitions": {
+    "source": "https://csrc.nist.gov/csrc/media/Projects/crypto-transitions/data/crypto-status.csv",
+    "page": "https://csrc.nist.gov/projects/crypto-transitions",
+    "dataset_version": "0.1.0",
+    "updated": "2026-12-30",
+    "retrieved": "2026-12-31",
+    "file": "nist-crypto-status.csv",
+    "sha256": "01880a6b94a11955788d942008b0f152f69a79276e163a4a0eace7ea6c47ff5f"
+  }
 }

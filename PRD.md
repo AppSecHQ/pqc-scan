@@ -24,7 +24,9 @@ The same engine is a CLI that anyone can run locally against their own code.
 
 ## 2. Background
 
-- NIST IR 8547 deprecates RSA, DH, ECDH, ECDSA and EdDSA after 2030 and disallows them after 2035. Data encrypted
+- NIST IR 8547 (the guidance when this was written) deprecated RSA, DH, ECDH, ECDSA and EdDSA after 2030 and
+  disallowed them after 2035. On 30 December 2026 NIST replaced those dates: curves under 384 bits are disallowed
+  after 2027 and the rest after 2032 (see 7.3 and risk policy v2). Data encrypted
   today can be recorded now and decrypted later.
 - Every migration guide starts with the same step: find out where the cryptography is. Most teams have no
   inventory.
@@ -208,7 +210,7 @@ classes at once (RSA-1024 is both weak and quantum-vulnerable):
 
 | Class | Examples | Basis |
 |---|---|---|
-| Quantum-vulnerable | RSA, DH, ECDH, ECDSA, EdDSA, DSA, ElGamal | NIST IR 8547: deprecated after 2030, disallowed after 2035 |
+| Quantum-vulnerable | RSA, DH, ECDH, ECDSA, EdDSA, DSA, ElGamal | NIST Cryptographic Algorithm Transitions (30 December 2026), which replaced the IR 8547 dates. Each asset also gets a transition tier: disallowed now, after 2027 (curves under 384 bits), after 2032 (RSA 2048+, P-384+), or not determined (policy v2, 2026-12-31) |
 | Classically weak or deprecated | MD5, SHA-1, DES, 3DES, RC4, RSA below 2048 bits, ECB mode, SSLv3, TLS 1.0/1.1 | NIST SP 800-131A and current practice |
 | Pre-standard PQC | Kyber, Dilithium, SPHINCS+ round submissions | Superseded by FIPS 203/204/205 final parameter sets |
 | Needs review | AES-128, unknown key size, algorithm chosen at runtime | Context-dependent; stated as such, not as a defect |

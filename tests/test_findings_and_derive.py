@@ -70,7 +70,12 @@ def _finding(rule_id: str, code: str) -> Finding:
         ("go_pqc_key_generation", "return ecdsa.GenerateKey(elliptic.P256(), rand.Reader)", {("ECDSA", "signature"), ("EC-secp256r1", "pke")}),
         ("javascript_pqc_key_agreement", "const ecdh = crypto.createECDH('prime256v1');", {("ECDH", "key-agree"), ("EC-secp256r1", "pke")}),
         ("javascript_pqc_jwt_algorithm", "jwt.sign(c, k, { algorithm: 'RS256' })", {("RSA-PKCS1-1.5-SHA-256", "signature")}),
-        ("java_pqc_jwt_algorithm", 'return new ECDSAAlgorithm("ES384", "SHA384withECDSA", 48, p);', {("ECDSA-SHA-384", "signature")}),
+        ("java_pqc_jwt_algorithm", 'return new ECDSAAlgorithm("ES384", "SHA384withECDSA", 48, p);', {("ECDSA-P384-SHA-384", "signature")}),
+        # EdDSA, ML-DSA and SLH-DSA end in "DSA" but are not DSA, which NIST disallows today.
+        ("javascript_pqc_jwt_algorithm", "alg: 'EdDSA',", {("EdDSA", "signature")}),
+        ("javascript_pqc_jwt_algorithm", "const algs = ['EdDSA', 'ML-DSA-65', 'SLH-DSA-SHA2-128s']", {("EdDSA", "signature")}),
+        ("java_pqc_signature", 'Signature.getInstance("SHA256withDSA")', {("DSA", "signature")}),
+        ("go_pqc_signature", "dsa.Sign(rand.Reader, priv, hash)", {("DSA", "signature")}),
         ("java_pqc_jwt_algorithm", 'new RSAAlgorithm("PS256", "RSASSA-PSS", x)', {("RSASSA-PSS-SHA-256", "signature")}),
         ("python_pqc_key_generation", "k = Ed25519PrivateKey.generate()", {("Ed25519", "signature")}),
         ("python_pqc_key_agreement", "shared = key.exchange(ec.ECDH(), peer)", {("ECDH", "key-agree")}),

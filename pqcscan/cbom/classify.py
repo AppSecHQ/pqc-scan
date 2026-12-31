@@ -15,6 +15,7 @@ from ..findings import load_families, load_rules
 P_RISK = "pqcscan:risk"
 P_REASON = "pqcscan:risk-reason"
 P_REPLACEMENT = "pqcscan:replacement"
+P_TRANSITION = "pqcscan:transition"
 P_DETECTOR = "pqcscan:detector"
 P_PQC_RULE = "pqcscan:pqc-rule"
 P_WEAK_RULE = "pqcscan:weak-rule"
@@ -22,6 +23,9 @@ P_SOURCE_KIND = "pqcscan:source-kind"
 
 _BITS_IN_NAME = re.compile(r"(?<![A-Z0-9])(?:RSA|DSA|DH)[-_ ]?(\d{3,5})(?![0-9])")
 _INHERITED = ("weak", "quantum-vulnerable", "pre-standard-pqc", "post-quantum")
+QUANTUM_VULNERABLE = "quantum-vulnerable"
+DISALLOWED_NOW = "disallowed-now"
+UNDETERMINED = "undetermined"
 
 
 @dataclass
@@ -30,6 +34,7 @@ class Risk:
     reasons: list[str] = field(default_factory=list)
     replacements: list[str] = field(default_factory=list)
     quantum_level: int | None = None
+    transition: str | None = None  # a tier from the policy's "transitions", set only for quantum-vulnerable assets
 
     def add(self, flag: str, reason: str | None = None, replacement: str | None = None) -> None:
         if flag not in self.flags:
@@ -48,6 +53,14 @@ class Policy:
         self.aliases = {k.upper(): v for k, v in data.get("aliases", {}).items()}
         self.replacements: dict[str, str] = data.get("replacements", {})
         self.rules = [self._compile(rule) for rule in data["rules"]]
+        transitions = data["transitions"]
+        self.transition_source: str = transitions["source"]
+        self.transition_url: str = transitions["url"]
+        self.tiers: dict[str, dict] = transitions["tiers"]
+        self.tier_order = list(self.tiers)  # most urgent first
+        self.transition_rules = [self._compile(rule) for rule in transitions["rules"]]
+        if any(rule["tier"] not in self.tiers for rule in self.transition_rules):
+            raise ValueError("crypto-risk.yml: a transition rule names an unknown tier")
 
     @staticmethod
     def _compile(rule: dict) -> dict:
@@ -74,7 +87,44 @@ class Policy:
     def sort_flags(self, flags: list[str]) -> list[str]:
         return sorted(flags, key=self.order.index)
 
-    def classify_name(self, name: str, primitive: str | None = None, bits: int | None = None) -> Risk:
+    def tier_label(self, tier: str) -> str:
+        return self.tiers[tier]["label"]
+
+    def more_urgent(self, a: str | None, b: str | None) -> str | None:
+        """The more urgent of two tiers. "undetermined" is last, so a known date always wins over an unknown one."""
+        known = [tier for tier in (a, b) if tier in self.tiers]
+        return min(known, key=self.tier_order.index) if known else None
+
+    def transition(self, name: str, curve: str | None = None, bits: int | None = None) -> tuple[str, str | None]:
+        """The transition tier of a quantum-vulnerable asset, and why. The first matching rule decides."""
+        text = self.normalize(self.canonical(name))
+        if bits is None:
+            match = _BITS_IN_NAME.search(text)
+            bits = int(match.group(1)) if match else None
+        if curve:
+            text += " " + self.normalize(str(curve))
+        for rule in self.transition_rules:
+            if not rule["pattern"].search(text):
+                continue
+            if rule["unless_re"] is not None and rule["unless_re"].search(text):
+                continue
+            if "max_bits" in rule and (bits is None or bits > rule["max_bits"]):
+                continue
+            return rule["tier"], rule.get("reason")
+        return UNDETERMINED, None
+
+    def set_transition(self, risk: Risk, name: str, curve: str | None = None, bits: int | None = None) -> None:
+        """Give a quantum-vulnerable asset its tier. What NIST disallows today is also classed as weak."""
+        if QUANTUM_VULNERABLE not in risk.flags:
+            risk.transition = None
+            return
+        risk.transition, reason = self.transition(name, curve, bits)
+        if reason and reason not in risk.reasons:
+            risk.reasons.append(reason)
+        if risk.transition == DISALLOWED_NOW:
+            risk.add("weak")
+
+    def classify_name(self, name: str, primitive: str | None = None, bits: int | None = None, curve: str | None = None) -> Risk:
         risk = Risk()
         text = self.normalize(self.canonical(name))
         if bits is None:
@@ -97,8 +147,9 @@ class Policy:
                     risk.quantum_level = level
             if rule.get("stop"):
                 break
-        if "quantum-vulnerable" in risk.flags:
+        if QUANTUM_VULNERABLE in risk.flags:
             risk.quantum_level = 0
+        self.set_transition(risk, name, curve, bits)
         return risk
 
     def _replacement(self, rule: dict, primitive: str | None) -> str | None:
@@ -182,6 +233,12 @@ def _inherit(risk: Risk, other: Risk, prefix: str | None = None) -> None:
             risk.replacements.append(replacement)
 
 
+def _inherit_transition(risk: Risk, other: Risk, policy: Policy) -> None:
+    """A certificate or key is due when the most urgent of its algorithms is due."""
+    if QUANTUM_VULNERABLE in risk.flags:
+        risk.transition = policy.more_urgent(risk.transition, other.transition) or risk.transition or other.transition
+
+
 def classify_component(component: dict, by_ref: dict[str, dict], policy: Policy, now: datetime | None = None) -> Risk:
     crypto = component.get("cryptoProperties", {})
     asset_type = crypto.get("assetType")
@@ -189,11 +246,15 @@ def classify_component(component: dict, by_ref: dict[str, dict], policy: Policy,
     now = now or datetime.now(timezone.utc)
 
     if asset_type in ("algorithm", "protocol"):
-        primitive = crypto.get("algorithmProperties", {}).get("primitive")
-        risk = policy.classify_name(name, primitive, _bits(component))
+        algo = crypto.get("algorithmProperties", {})
+        primitive, curve, bits = algo.get("primitive"), algo.get("curve"), _bits(component)
+        curve = curve if isinstance(curve, str) else None
+        risk = policy.classify_name(name, primitive, bits, curve)
         _apply_rule_links(component, risk, policy)
-        if "quantum-vulnerable" in risk.flags:
+        if QUANTUM_VULNERABLE in risk.flags:
             risk.quantum_level = 0
+            if risk.transition is None:  # the flag came from a Bearer rule, not from the name
+                policy.set_transition(risk, name, curve, bits)
         if risk.flags != ["no-known-issue"] and "no-known-issue" in risk.flags:
             risk.flags.remove("no-known-issue")
         if not risk.flags:
@@ -206,7 +267,9 @@ def classify_component(component: dict, by_ref: dict[str, dict], policy: Policy,
         for key, label in (("signatureAlgorithmRef", "Signature algorithm"), ("subjectPublicKeyRef", "Public key")):
             ref = by_ref.get(cert.get(key))
             if ref is not None:
-                _inherit(risk, classify_component(ref, by_ref, policy, now), f"{label} {ref.get('name', '')}".strip())
+                other = classify_component(ref, by_ref, policy, now)
+                _inherit(risk, other, f"{label} {ref.get('name', '')}".strip())
+                _inherit_transition(risk, other, policy)
         expiry = _parse_time(cert.get("notValidAfter"))
         if expiry is not None and expiry < now:
             risk.add("needs-review", f"Expired on {expiry.date().isoformat()}.")
@@ -217,10 +280,13 @@ def classify_component(component: dict, by_ref: dict[str, dict], policy: Policy,
         material = crypto.get("relatedCryptoMaterialProperties", {})
         ref = by_ref.get(material.get("algorithmRef"))
         if ref is not None:
-            _inherit(risk, classify_component(ref, by_ref, policy, now), f"Algorithm {ref.get('name', '')}".strip())
+            other = classify_component(ref, by_ref, policy, now)
+            _inherit(risk, other, f"Algorithm {ref.get('name', '')}".strip())
         else:
             # Key files are named after their algorithm ("RSA-1024", "ECDSA").
-            _inherit(risk, policy.classify_name(name, None, _bits(component)))
+            other = policy.classify_name(name, None, _bits(component))
+            _inherit(risk, other)
+        _inherit_transition(risk, other, policy)
         if material.get("type") == "private-key" and "file" in props(component, P_SOURCE_KIND):
             risk.add("needs-review", "Private key file committed to the repository.")
         return risk
@@ -250,6 +316,8 @@ def apply(components: list[dict], policy: Policy | None = None, now: datetime | 
             add_prop(component, P_REASON, reason)
         for replacement in risk.replacements:
             add_prop(component, P_REPLACEMENT, replacement)
+        if risk.transition is not None:
+            add_prop(component, P_TRANSITION, risk.transition)
         algo = component.get("cryptoProperties", {}).get("algorithmProperties")
         if isinstance(algo, dict) and risk.quantum_level is not None and "nistQuantumSecurityLevel" not in algo:
             algo["nistQuantumSecurityLevel"] = risk.quantum_level

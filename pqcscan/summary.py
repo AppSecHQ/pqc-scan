@@ -66,6 +66,7 @@ def asset_views(cbom: dict) -> list[dict]:
                 details.append(("algorithm", algo_ref["name"]))
         occurrences = [(o["location"], o.get("line")) for o in component.get("evidence", {}).get("occurrences", [])]
         total = classify.props(component, "pqcscan:occurrences-total")
+        transition = classify.props(component, classify.P_TRANSITION)
         views.append({
             "ref": component["bom-ref"],
             "name": component["name"],
@@ -73,6 +74,7 @@ def asset_views(cbom: dict) -> list[dict]:
             "kind": kind,
             "details": details,
             "risk": classify.props(component, classify.P_RISK),
+            "transition": transition[0] if transition else None,
             "reasons": classify.props(component, classify.P_REASON),
             "replacements": classify.props(component, classify.P_REPLACEMENT),
             "detectors": classify.props(component, classify.P_DETECTOR),
@@ -119,6 +121,12 @@ def highlights(findings: list[Finding], views: list[dict], coverage: dict, scann
     weak = [v for v in views if "weak" in v["risk"]]
     if weak:
         out.append(f"{_count(len(weak), 'asset is', 'assets are')} classically weak or deprecated today: {_names(weak)}.")
+    soon = [v for v in views if v["transition"] == "disallowed-after-2027"]
+    if soon:
+        out.append(
+            f"{_count(len(soon), 'asset uses an elliptic curve', 'assets use elliptic curves')} smaller than 384 bits, "
+            f"which NIST disallows for new use after 31 December 2027: {_names(soon)}."
+        )
     key_files = [v for v in views if v["asset_type"] == "related-crypto-material" and v["kind"] == "private key file"]
     if key_files:
         count = sum(v["occurrence_count"] for v in key_files)
@@ -165,6 +173,7 @@ def build(
     family_rows.sort(key=lambda r: families.get(r["family"], {}).get("order", 99))
 
     by_risk = Counter(flag for v in views for flag in v["risk"])
+    by_transition = Counter(v["transition"] for v in views if v["transition"] in policy.tiers)
     return {
         "schema_version": SUMMARY_SCHEMA_VERSION,
         "pqcscan_version": __version__,
@@ -185,11 +194,15 @@ def build(
             "total": len(views),
             "by_type": {t: n for t, n in ((t, sum(1 for v in views if v["asset_type"] == t)) for t in TYPE_LABELS) if n},
             "by_risk": {flag: by_risk[flag] for flag in policy.order if by_risk[flag]},
+            # Quantum-vulnerable assets by the date NIST stops allowing them, most urgent first.
+            "by_transition": {tier: by_transition[tier] for tier in policy.tier_order if by_transition[tier]},
+            "transition_source": policy.transition_source,
             "risk_policy_version": policy.version,
             "merge": cbom_stats,
             "assets": [
                 {
                     "ref": v["ref"], "name": v["name"], "type": v["asset_type"], "kind": v["kind"], "risk": v["risk"],
+                    "transition": v["transition"],
                     "occurrences": v["occurrence_count"], "detectors": v["detectors"],
                 }
                 for v in views

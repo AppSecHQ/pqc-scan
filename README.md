@@ -46,8 +46,9 @@ your repository should come down, [ask for its removal](https://github.com/AppSe
 | `scan-meta.json` | The scanned commit, tool versions, and how each scanner fared |
 
 Findings are migration items, not vulnerabilities that can be exploited today. Each one marks code that depends
-on an algorithm with an end date: NIST deprecates RSA, DH, ECDH, ECDSA and EdDSA after 2030 and disallows them
-after 2035 ([NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final)).
+on an algorithm with an end date. Since 30 December 2026 those dates come from
+[NIST's Cryptographic Algorithm Transitions](https://csrc.nist.gov/projects/crypto-transitions), which replaced
+the 2030 and 2035 dates of NIST IR 8547.
 
 ### Risk classes
 
@@ -62,6 +63,20 @@ Every inventory entry gets one or more classes from a versioned policy,
 | Needs review | AES-128, HMAC-SHA-1, anything the policy does not recognise |
 | No known issue | AES-256, SHA-2, SHA-3, HMAC, ChaCha20-Poly1305 |
 | Post-quantum | ML-KEM, ML-DSA, SLH-DSA, hybrids such as X25519MLKEM768 |
+
+A quantum-vulnerable entry also gets the date after which NIST stops allowing it for new signatures and new key
+establishment:
+
+| When NIST stops allowing it | Examples |
+|---|---|
+| Disallowed now | DSA, RSA and Diffie-Hellman below 2048 bits, curves under 224 bits, pairing-based cryptography |
+| Disallowed after 2027 | Curves smaller than 384 bits: P-256, Ed25519, X25519, secp256k1 |
+| Disallowed after 2032 | RSA of 2048 bits or more, P-384, P-521, Ed448, safe-prime Diffie-Hellman of 2048 bits or more |
+| Date not determined | The scan saw ECDSA, ECDH or DH but not the curve or group that decides the date |
+
+What NIST disallows today is also listed as classically weak. X25519, secp256k1 and the brainpool curves are not
+in NIST's tables; the policy dates them by key size, which is NIST's rule for unlisted curves. A copy of NIST's
+table ships with the policy (`pqcscan/data/nist-crypto-status.csv`), and the tests check the policy against it.
 
 ### Coverage
 

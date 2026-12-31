@@ -6,8 +6,13 @@
 # written. "unless" suppresses a rule when it matches the name. "no-known-issue" is only given to an asset that
 # received no other class.
 #
-# Sources: NIST IR 8547 (transition to PQC), FIPS 203/204/205, NIST SP 800-131A Rev. 2, SP 800-208, CNSA 2.0.
-version: 1
+# An asset classed quantum-vulnerable also gets a transition tier: the date after which NIST stops allowing it.
+# See "transitions" below.
+#
+# Sources: NIST Cryptographic Algorithm Transitions (dataset 0.1.0, updated 30 December 2026), which supersede the
+# dates in SP 800-131A and NIST IR 8547; the US government joint statement on post-quantum cryptography of
+# 30 December 2026; FIPS 203/204/205; SP 800-208; CNSA 2.0. A copy of NIST's table is in nist-crypto-status.csv.
+version: 2
 
 classes:
   weak:
@@ -15,7 +20,7 @@ classes:
     summary: Broken or deprecated today, regardless of quantum computers.
   quantum-vulnerable:
     label: Quantum-vulnerable
-    summary: Broken by a large quantum computer. NIST IR 8547 deprecates these after 2030 and disallows them after 2035.
+    summary: Public-key cryptography that a large quantum computer breaks. NIST stops allowing it between now and the end of 2032, depending on the algorithm.
   pre-standard-pqc:
     label: Pre-standard post-quantum
     summary: An early version of a post-quantum algorithm, superseded by the final FIPS standards.
@@ -60,7 +65,7 @@ aliases:
 
 replacements:
   signature: ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)
-  key-establishment: ML-KEM (FIPS 203), as a hybrid with a classical exchange during the transition
+  key-establishment: ML-KEM (FIPS 203), alone or as a hybrid with a classical exchange. NIST keeps allowing the hybrid after the classical part is disallowed
   public-key: ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures
   hash: SHA-256 or stronger (SHA-2 or SHA-3)
   cipher: AES-256 in an authenticated mode (GCM) or ChaCha20-Poly1305
@@ -120,13 +125,13 @@ rules:
     tokens: [MD2, MD4, MD5]
 
   - class: weak
-    reason: SHA-1 is deprecated; collisions have been demonstrated and NIST disallows it for signatures.
+    reason: SHA-1 collisions have been demonstrated. NIST disallows it for signatures now and for every other new use after 31 December 2030.
     replacement: hash
     unless: HMAC
     tokens: ["SHA-?1"]
 
   - class: weak
-    reason: DES and Triple DES are disallowed for new use (SP 800-131A); the 64-bit block is too small.
+    reason: DES and Triple DES are disallowed for encryption (NIST); the 64-bit block is too small.
     replacement: cipher
     tokens: [DES, 3DES, TDEA, TDES, 'DES-?EDE3?', 'TRIPLE-?DES']
 
@@ -136,7 +141,7 @@ rules:
     tokens: [RC2, RC4, ARC4, ARCFOUR, BLOWFISH]
 
   - class: weak
-    reason: ECB mode reveals patterns in the plaintext.
+    reason: ECB mode reveals patterns in the plaintext. NIST disallows it for encryption.
     replacement: cipher
     tokens: [ECB]
 
@@ -146,13 +151,13 @@ rules:
     regex: '(?<![A-Z0-9])(SSL ?V?[23](\.0)?|TLS ?V?1(\.[01])?)(?![A-Z0-9.])'
 
   - class: weak
-    reason: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A).
+    reason: Key shorter than 2048 bits; below the minimum NIST allows.
     replacement: public-key
     max_bits: 2047
     tokens: ['RSA[A-Z0-9-]*', 'DSA[A-Z0-9-]*', 'DH[A-Z0-9-]*']
 
   - class: quantum-vulnerable
-    reason: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035.
+    reason: Breakable by a large quantum computer (Shor's algorithm).
     nist_quantum_level: 0
     unless: MLKEM|ML-KEM|KYBER
     tokens:
@@ -173,7 +178,7 @@ rules:
       - 'DHE'
       - 'FFDH'
       - 'DIFFIE-?HELLMAN'
-      - 'ELGAMAL'
+      - 'EL ?GAMAL'
       - 'ED25519'
       - 'ED448'
       - 'EDDSA'
@@ -184,13 +189,19 @@ rules:
       - 'SECP\d+[RK]1'
       - 'PRIME\d+V1'
       - 'P-?(256|384|521)'
-      - 'BRAINPOOL[A-Z0-9]*'
+      - 'BRAINPOOL[A-Z0-9 ]*'
       - 'RS(256|384|512)'
       - 'PS(256|384|512)'
       - 'ES(256|384|512|256K)'
       - 'DHKEM[A-Z0-9-]*'
       - 'ID-ECDH'
       - 'DHKEYAGREEMENT'
+      - '[PKB]-?(163|192|224|233|283|409|571)'
+      - 'SECT\d+[KR]\d'
+      - '(FFDHE|MODP)-?\d+'
+      - 'BLS12-?\d+'
+      - 'BN-?(254|256)'
+      - 'ALT-?BN-?128'
 
   - class: needs-review
     reason: AES-128 meets NIST security category 1, but CNSA 2.0 and long-lived data call for AES-256.
@@ -198,17 +209,17 @@ rules:
     tokens: ["AES-?128[A-Z0-9-]*"]
 
   - class: needs-review
-    reason: HMAC-SHA-1 is not broken, but SHA-1 is being retired everywhere; plan to move to HMAC-SHA-256.
+    reason: HMAC-SHA-1 is not broken, but NIST has deprecated it and disallows it after 31 December 2030; move to HMAC-SHA-256.
     replacement: hash
     regex: 'HMAC-?SHA-?1(?![0-9])'
 
   - class: needs-review
-    reason: SHA-224 offers less than the 128-bit collision resistance expected of new designs.
+    reason: SHA-224 is deprecated; NIST disallows it for new use after 31 December 2030.
     replacement: hash
     tokens: ["SHA-?224"]
 
   - class: no-known-issue
-    reason: Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes).
+    reason: Considered adequate against classical and quantum attack. NIST's transition tables keep it acceptable with no end date.
     tokens:
       - 'AES(-?(192|256))?[A-Z0-9-]*'
       - 'SHA-?(256|384|512)(/\d+)?'
@@ -243,3 +254,118 @@ rules:
   - class: no-known-issue
     reason: TLS 1.3 is current. It is quantum-safe only when a hybrid or ML-KEM group is negotiated.
     regex: '(?<![A-Z0-9])TLS ?V?1\.3(?![0-9])'
+
+# Transition tiers for quantum-vulnerable assets: when NIST stops allowing new signatures and new key
+# establishment with them. Verifying existing signatures and recomputing existing keys stays permitted afterwards
+# as "legacy use". Tiers are listed most urgent first. The rules are tested in order against the asset's name
+# followed by its curve, and the first match decides; an asset no rule matches is "undetermined".
+#
+# Specific parameters come before generic names, and generic elliptic-curve names before RSA, so that a name
+# such as ECDHE-RSA is not given RSA's later date while its curve is unknown.
+transitions:
+  source: NIST Cryptographic Algorithm Transitions, updated 30 December 2026
+  url: https://csrc.nist.gov/projects/crypto-transitions
+  statement_url: https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography
+  tiers:
+    disallowed-now:
+      label: Disallowed now
+      summary: NIST already disallows these for new signatures and key establishment. They include what the US government asks to be mitigated immediately (DSA, deprecated Diffie-Hellman groups, pairing-based cryptography).
+    disallowed-after-2027:
+      label: Disallowed after 2027
+      summary: Elliptic curves smaller than 384 bits, such as P-256 and Ed25519. Deprecated now, disallowed after 31 December 2027.
+    disallowed-after-2032:
+      label: Disallowed after 2032
+      summary: RSA of 2048 bits or more, P-384 and larger curves, safe-prime Diffie-Hellman of 2048 bits or more. Deprecated after 31 December 2028, disallowed after 31 December 2032.
+    undetermined:
+      label: Date not determined
+      summary: The scan saw the algorithm but not the curve, group or key size that decides its date, or NIST's tables do not list it.
+  rules:
+    - tier: disallowed-now
+      reason: DSA is disallowed for new signatures (NIST), and the US government statement of 30 December 2026 lists it among the algorithms to mitigate immediately.
+      unless: 'ED ?DSA|ML-?DSA|SLH-?DSA'
+      tokens: ['DSA', 'DSS']
+
+    - tier: disallowed-now
+      reason: Key shorter than 2048 bits. NIST disallows RSA and finite-field Diffie-Hellman below 2048 bits for new use.
+      max_bits: 2047
+      tokens: ['RSA[A-Z0-9-]*', 'DH[A-Z0-9-]*']
+
+    - tier: disallowed-now
+      reason: Finite-field Diffie-Hellman group below 2048 bits, or one of the deprecated groups (IKE groups 22 to 24). NIST disallows them, and the US government statement of 30 December 2026 asks for them to be mitigated immediately.
+      tokens: ['(FFDHE|MODP)-?(768|1024|1536)', '(IKE|DH)-?GROUP-?(1|2|5|22|23|24)', 'RFC-?5114']
+
+    - tier: disallowed-now
+      reason: Elliptic curve smaller than 224 bits. NIST disallows it for new signatures and key establishment.
+      tokens: ['P-?192', 'SECP(160|192)[RK]\d', 'PRIME192V\d', '[KB]-?163', 'SECT163[KR]\d']
+
+    - tier: disallowed-now
+      reason: Pairing-based elliptic-curve cryptography. The US government statement of 30 December 2026 lists it among the algorithms to mitigate immediately. NIST's tables do not list it.
+      tokens: ['BLS12-?\d+', 'BN-?(254|256)', 'ALT-?BN-?128']
+
+    - tier: disallowed-after-2027
+      reason: Elliptic curve smaller than 384 bits. NIST has deprecated it and disallows it for new signatures and key establishment after 31 December 2027.
+      tokens:
+        - 'P-?(224|256)'
+        - 'SECP(224|256)R1'
+        - 'PRIME256V1'
+        - 'ED25519'
+        - 'EDWARDS25519'
+        - 'ES256'
+        - '[KB]-?(233|283)'
+        - 'SECT(233|283)[KR]\d'
+
+    - tier: disallowed-after-2027
+      reason: Elliptic curve smaller than 384 bits that NIST's tables do not list. NIST gives an unlisted curve the status of its security strength, which here means deprecated now and disallowed after 31 December 2027. The US government statement of 30 December 2026 covers prime-field curves other than P-384 and P-521.
+      tokens:
+        - 'X25519'
+        - 'CURVE25519'
+        - 'SECP(224|256)K1'
+        - 'ES256K'
+        - 'BRAINPOOL ?P(160|192|224|256|320)[RT]1'
+
+    - tier: disallowed-after-2032
+      reason: Elliptic curve of 384 bits or more. NIST keeps it acceptable through 2028, deprecates it after 31 December 2028 and disallows it for new use after 31 December 2032.
+      tokens: ['P-?(384|521)', 'SECP(384|521)R1', 'ED448', 'EDWARDS448', 'ES(384|512)']
+
+    - tier: disallowed-after-2032
+      reason: Elliptic curve of 384 bits or more that NIST's tables do not list. NIST gives an unlisted curve the status of its security strength, which here means disallowed for new use after 31 December 2032.
+      tokens: ['X448', 'CURVE448', 'BRAINPOOL ?P(384|512)[RT]1']
+
+    - tier: disallowed-after-2032
+      reason: Binary elliptic curve of 409 bits or more. NIST has deprecated it and disallows it for new use after 31 December 2032.
+      tokens: ['[KB]-?(409|571)', 'SECT(409|571)[KR]\d']
+
+    - tier: disallowed-after-2032
+      reason: Finite-field Diffie-Hellman with a safe-prime group of 2048 bits or more. NIST keeps it acceptable through 2028, deprecates it after 31 December 2028 and disallows it for new use after 31 December 2032.
+      tokens: ['(FFDHE|MODP)-?(2048|3072|4096|6144|8192)']
+
+    - tier: undetermined
+      reason: Elliptic-curve algorithm whose curve the scan could not see. NIST disallows curves smaller than 384 bits (P-256, Ed25519) for new use after 31 December 2027, and larger curves after 31 December 2032.
+      tokens:
+        - 'ECDSA'
+        - 'ECDH'
+        - 'ECDHE'
+        - 'ECIES'
+        - 'ECMQV'
+        - 'EC'
+        - 'ECC'
+        - 'EDDSA'
+        - 'ED ?DSA'
+        - 'DHKEM[A-Z0-9-]*'
+        - 'ID-ECDH'
+        - 'SECP\d+[RK]\d'
+        - 'SECT\d+[KR]\d'
+        - 'PRIME\d+V\d'
+        - 'BRAINPOOL[A-Z0-9 ]*'
+
+    - tier: disallowed-after-2032
+      reason: RSA. With a modulus of 2048 bits or more, NIST keeps it acceptable through 2028, deprecates it after 31 December 2028 and disallows it for new use after 31 December 2032. Smaller moduli are disallowed now.
+      tokens: ['RSA', 'RSASSA', 'RSAES', 'RS(256|384|512)', 'PS(256|384|512)']
+
+    - tier: undetermined
+      reason: Finite-field Diffie-Hellman whose group the scan could not see. With a safe-prime group of 2048 bits or more NIST disallows it for new use after 31 December 2032; groups with FIPS 186-type parameters, the deprecated IKE groups 22 to 24 and groups below 2048 bits are disallowed now.
+      tokens: ['DH', 'DHE', 'FFDH', 'FFDHE', 'MODP', 'DIFFIE-?HELLMAN', 'MQV', 'DHKEYAGREEMENT']
+
+    - tier: undetermined
+      reason: ElGamal is not in NIST's tables, so it has no transition date; it is quantum-vulnerable in the same way as Diffie-Hellman.
+      tokens: ['EL ?GAMAL']

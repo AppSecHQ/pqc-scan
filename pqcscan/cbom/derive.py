@@ -50,18 +50,27 @@ def _tok(pattern: str) -> re.Pattern:
     return re.compile(rf"(?<![A-Z0-9])(?:{pattern})(?![A-Z0-9])")
 
 
+# DSA on its own: not the tail of EdDSA, ML-DSA or SLH-DSA. Reading one of those as DSA would report an
+# algorithm NIST disallows today where the code uses a current or post-quantum one.
+_DSA = re.compile(
+    r"(?<![A-Z0-9])(?<!ED[-_ ])(?<!ML[-_ ])(?<!SLH[-_ ])(?<!HASH[-_ ])(?:DSA|DSS)(?![A-Z0-9])"
+)
+_JWT_CURVES = {"256": "P256", "384": "P384", "512": "P521"}
+
 # (pattern, name or callable(match) -> name, primitive or None for "depends on the rule family")
 _JWT_TOKENS = [
     (_tok(r"RS(256|384|512)"), lambda m: f"RSA-PKCS1-1.5-SHA-{m.group(1)}", "signature"),
     (_tok(r"PS(256|384|512)"), lambda m: f"RSASSA-PSS-SHA-{m.group(1)}", "signature"),
     (_tok(r"ES256K"), "ECDSA-secp256k1-SHA-256", "signature"),
-    (_tok(r"ES(256|384|512)"), lambda m: f"ECDSA-SHA-{m.group(1)}", "signature"),
+    # A JWT "ES" algorithm fixes the curve as well as the hash (RFC 7518), and the curve decides the NIST date.
+    (_tok(r"ES(256|384|512)"), lambda m: f"ECDSA-{_JWT_CURVES[m.group(1)]}-SHA-{m.group(1)}", "signature"),
     (_tok(r"RSA[-_ ]?OAEP(?:[-_ ]?(?:256|384|512))?"), "RSA-OAEP", "pke"),
     (_tok(r"RSA1[-_]5"), "RSA-PKCS1-1.5", "pke"),
     (_tok(r"ECDH[-_ ]?ES(?:\+A\d+KW)?"), "ECDH-ES", "key-agree"),
 ]
 _ALGO_TOKENS = [
-    (_tok(r"EDDSA"), "EdDSA", "signature"),
+    # Identifiers are split into words before matching, so "EdDSA" arrives as "ED DSA".
+    (_tok(r"ED[-_ ]?DSA"), "EdDSA", "signature"),
     (_tok(r"ED25519"), "Ed25519", "signature"),
     (_tok(r"ED448"), "Ed448", "signature"),
     (_tok(r"X25519|CURVE25519"), "X25519", "key-agree"),
@@ -70,7 +79,7 @@ _ALGO_TOKENS = [
     (_tok(r"ECDHE?"), "ECDH", "key-agree"),
     (_tok(r"ECIES"), "ECIES", "pke"),
     (_tok(r"RSA|RSASSA|RSAES"), "RSA", None),
-    (_tok(r"DSA|DSS"), "DSA", "signature"),
+    (_DSA, "DSA", "signature"),
     (_tok(r"DIFFIE[-_ ]?HELLMAN|DH|DHE"), "DH", "key-agree"),
     (_tok(r"EL[-_ ]?GAMAL"), "ElGamal", "pke"),
     (_tok(r"P[-_]?256|PRIME256V1|SECP256R1|NISTP256"), "EC-secp256r1", "pke"),

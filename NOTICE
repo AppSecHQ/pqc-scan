@@ -21,6 +21,11 @@ This repository includes the following third-party data:
   pqcscan/data/families.yml
     Descriptions of the pqc-rules finding families, adapted from the pqc-rules README. Elastic License 2.0.
 
+  pqcscan/data/nist-crypto-status.csv
+    The status table from NIST's Cryptographic Algorithm Transitions project,
+    https://csrc.nist.gov/projects/crypto-transitions, unmodified, at the dataset version named in
+    pqcscan/data/tools.lock.json. A work of the US government.
+
   pqcscan/data/schema/bom-1.6.schema.json, spdx.schema.json, jsf-0.82.schema.json
     JSON schemas from the CycloneDX specification, https://github.com/CycloneDX/specification, version 1.6.2.
     Apache License 2.0. Copyright OWASP Foundation.

@@ -73,6 +73,18 @@ def _summary_section(summary: dict) -> list[str]:
         for flag, count in inventory["by_risk"].items():
             lines.append(f"| {policy.label(flag)} | {count} | {md_text(policy.classes[flag]['summary'], 300)} |")
         lines += ["", "An asset can fall into more than one class, for example a 1024-bit RSA key.", ""]
+    if inventory.get("by_transition"):
+        lines += ["| When NIST stops allowing it | Quantum-vulnerable assets | What this covers |", "|---|---:|---|"]
+        for tier, count in inventory["by_transition"].items():
+            if tier in policy.tiers:
+                lines.append(f"| {policy.tier_label(tier)} | {count} | {md_text(policy.tiers[tier]['summary'], 400)} |")
+        lines += [
+            "",
+            f"Dates are from [{md_text(policy.transition_source, 120)}]({policy.transition_url}). They replace the "
+            "2030 and 2035 dates of NIST IR 8547, and apply to new signatures and new key establishment; verifying "
+            "existing signatures stays permitted.",
+            "",
+        ]
     if summary["highlights"]:
         lines += ["### What matters most", ""]
         lines += [f"{i}. {md_text(text, 600)}" for i, text in enumerate(summary["highlights"], 1)]
@@ -117,7 +129,12 @@ def _coverage_section(summary: dict, short: bool = False) -> list[str]:
 
 
 def _risk_cell(view: dict, policy: classify.Policy) -> str:
-    return "<br>".join(policy.label(flag) for flag in view["risk"]) or "n/a"
+    """Risk classes, with the NIST date beside "Quantum-vulnerable" when the asset has one."""
+    cells = []
+    for flag in view["risk"]:
+        tier = view.get("transition") if flag == classify.QUANTUM_VULNERABLE else None
+        cells.append(policy.label(flag) + (f" ({policy.tier_label(tier).lower()})" if tier in policy.tiers else ""))
+    return "<br>".join(cells) or "n/a"
 
 
 def _inventory_section(summary: dict, views: list[dict], limits: Limits) -> list[str]:
@@ -171,7 +188,11 @@ def _findings_section(summary: dict, findings: list[Finding], limits: Limits) ->
     lines = ["## PQC findings", ""]
     if not findings:
         return lines + ["No quantum-vulnerable cryptography was reported in the code the rules could read. See Coverage above.", ""]
-    lines += ["Machine-readable copies are in `pqc.sarif` and `pqc-findings.json`.", ""]
+    lines += [
+        "Machine-readable copies are in `pqc.sarif` and `pqc-findings.json`. The rules cite NIST IR 8547, whose dates "
+        "NIST replaced on 30 December 2026; the dates that now apply to each algorithm are in the inventory above.",
+        "",
+    ]
     shown = 0
     for row in summary["pqc"]["by_family"]:
         group = [f for f in findings if f.family == row["family"]]
@@ -182,7 +203,7 @@ def _findings_section(summary: dict, findings: list[Finding], limits: Limits) ->
             f"{md_text(row['meaning'], 300)} **What to do:** {md_text(row['action'], 300)}",
             "",
             f"- Replacement: {md_text(sample.replacement, 200)}",
-            f"- NIST IR 8547: {md_text(sample.nist_ir_8547, 100)} · CNSA 2.0: {md_text(sample.cnsa_2_0, 120)}",
+            f"- Rule references: NIST IR 8547, {md_text(sample.nist_ir_8547, 100)} · CNSA 2.0: {md_text(sample.cnsa_2_0, 120)}",
             "- Also supports: " + "; ".join(md_text(value, 120) for _, value in sample.standards),
             "",
             "<details><summary>Locations</summary>",
@@ -226,8 +247,11 @@ _METHOD = [
     "- **The inventory** merges [CBOMkit](https://github.com/cbomkit) sonar-cryptography (Java, Python, Go source), "
     "CBOMkit-theia (certificates, key files, OpenSSL and `java.security` configuration) and entries derived from "
     "Bearer rule matches. The \"Found by\" column says which.",
-    "- **Risk classes** follow NIST IR 8547, FIPS 203/204/205 and SP 800-131A, applied by the versioned policy in "
-    "`pqcscan/data/crypto-risk.yml`.",
+    "- **Risk classes and dates** follow NIST's Cryptographic Algorithm Transitions tables of 30 December 2026 "
+    "(which replace the dates in SP 800-131A and NIST IR 8547), the US government joint statement on post-quantum "
+    "cryptography of the same day, and FIPS 203/204/205. They are applied by the versioned policy in "
+    "`pqcscan/data/crypto-risk.yml`. A date is given only where the scan could see the curve, group or key size "
+    "that decides it.",
     "",
     "Not visible to this scan: keys and settings inside HSMs, cloud KMS and certificate authorities; TLS "
     "terminated outside the code (load balancers, ingress, CDNs, service meshes); most configuration files; "

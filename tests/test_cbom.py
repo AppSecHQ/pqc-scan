@@ -64,6 +64,119 @@ def test_classify_name(name, flags):
     assert policy.sort_flags(policy.classify_name(name).flags) == flags
 
 
+@pytest.mark.parametrize(
+    "name, curve, bits, tier",
+    [
+        # Disallowed now: what the 30 December 2026 statement asks to be mitigated immediately, and short keys.
+        ("DSA", None, None, "disallowed-now"),
+        ("SHA256withDSA", None, None, "disallowed-now"),
+        ("RSA-1024", None, None, "disallowed-now"),
+        ("RSA", None, 1024, "disallowed-now"),
+        ("DH-1024", None, None, "disallowed-now"),
+        ("modp1536", None, None, "disallowed-now"),
+        ("ECDSA", "secp192r1", None, "disallowed-now"),
+        ("BLS12-381", None, None, "disallowed-now"),
+        # Curves under 384 bits: deprecated now, disallowed after 2027.
+        ("Ed25519", None, None, "disallowed-after-2027"),
+        ("ECDSA", "secp256r1", None, "disallowed-after-2027"),
+        ("ECDH", "prime256v1", None, "disallowed-after-2027"),
+        ("EC-secp256r1", None, None, "disallowed-after-2027"),
+        ("ECDSA-P256-SHA-256", None, None, "disallowed-after-2027"),
+        ("ES256", None, None, "disallowed-after-2027"),
+        ("ECDSA", "sect283k1", None, "disallowed-after-2027"),
+        ("X25519", None, None, "disallowed-after-2027"),  # not in NIST's tables; by security strength
+        ("ECDH", "Curve25519", None, "disallowed-after-2027"),
+        ("EC-secp256k1", None, None, "disallowed-after-2027"),
+        ("ES256K", None, None, "disallowed-after-2027"),
+        ("brainpoolP256r1", None, None, "disallowed-after-2027"),
+        # Everything else with known parameters: deprecated after 2028, disallowed after 2032.
+        ("RSA-2048", None, None, "disallowed-after-2032"),
+        ("RSA", None, None, "disallowed-after-2032"),
+        ("SHA256withRSA", None, None, "disallowed-after-2032"),
+        ("RS256", None, None, "disallowed-after-2032"),
+        ("ECDSA", "secp384r1", None, "disallowed-after-2032"),
+        ("EC-secp521r1", None, None, "disallowed-after-2032"),
+        ("ES384", None, None, "disallowed-after-2032"),
+        ("Ed448", None, None, "disallowed-after-2032"),
+        ("X448", None, None, "disallowed-after-2032"),
+        ("ECDH", "sect409k1", None, "disallowed-after-2032"),
+        ("brainpoolP384r1", None, None, "disallowed-after-2032"),
+        ("ffdhe3072", None, None, "disallowed-after-2032"),
+        # No date without the curve or group. A known date for one part must not hide an unknown one.
+        ("ECDSA", None, None, "undetermined"),
+        ("ECDH", None, None, "undetermined"),
+        ("EdDSA", None, None, "undetermined"),  # Ed25519 or Ed448; must not be read as DSA
+        ("SHA256withECDSA", None, None, "undetermined"),
+        ("TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256", None, None, "undetermined"),
+        ("DH", None, None, "undetermined"),
+        ("ElGamal", None, None, "undetermined"),
+        # Not quantum-vulnerable, so no tier at all.
+        ("ML-DSA-65", None, None, None),
+        ("SLH-DSA-SHA2-128s", None, None, None),
+        ("X25519MLKEM768", None, None, None),
+        ("Kyber768", None, None, None),
+        ("AES-256-GCM", None, None, None),
+        ("SHA-1", None, None, None),
+    ],
+)
+def test_transition_tier(name, curve, bits, tier):
+    policy = classify.load_policy()
+    risk = policy.classify_name(name, None, bits, curve)
+    assert risk.transition == tier
+    assert ("quantum-vulnerable" in risk.flags) == (tier is not None)
+    # What NIST disallows today is also listed as weak, so it leads the report.
+    assert ("weak" in risk.flags) or tier != "disallowed-now"
+    if tier and tier != "undetermined":
+        assert any("NIST" in reason or "statement" in reason for reason in risk.reasons)
+
+
+def _nist_tier(row: dict) -> str:
+    """The tier NIST's own table implies for a row about applying new protection."""
+    if row["Through 2027"] == "Disallowed":
+        return "disallowed-now"
+    if row["2028–2032"] == "Disallowed":
+        return "disallowed-after-2027"
+    assert row["2033 and later"] == "Disallowed", row
+    return "disallowed-after-2032"
+
+
+@pytest.mark.parametrize(
+    "name, curve, bits, algorithm, parameters, use",
+    [
+        ("DSA", None, None, "DSA", "", "Signing"),
+        ("RSA-PKCS1-1.5-SHA-256", None, 2048, "RSASSA-PKCS1-v1_5", "Modulus: ≥ 2048 bits", "Signing"),
+        ("RSASSA-PSS", None, 1024, "RSASSA-PSS", "Modulus: < 2048 bits", "Signing"),
+        ("RSA-OAEP", None, 3072, "KTS-OAEP", "Modulus: ≥ 2048 bits", "New key establishment"),
+        ("ECDSA", "secp192r1", None, "ECDSA", "Curve: P-192, K-163, B-163", "Signing"),
+        ("ECDSA", "P-224", None, "ECDSA", "Curve: P-224, P-256", "Signing"),
+        ("ECDSA", "secp256r1", None, "ECDSA", "Curve: P-224, P-256", "Signing"),
+        ("ECDSA", "sect233k1", None, "ECDSA", "Curve: K-233, K-283, B-233, B-283", "Signing"),
+        ("ECDSA", "secp384r1", None, "ECDSA", "Curve: P-384, P-521", "Signing"),
+        ("ECDSA", "P-521", None, "ECDSA", "Curve: P-384, P-521", "Signing"),
+        ("ECDSA", "K-409", None, "ECDSA", "Curve: K-409, K-571, B-409, B-571", "Signing"),
+        ("Ed25519", None, None, "EdDSA", "Curve: Ed25519", "Signing"),
+        ("Ed448", None, None, "EdDSA", "Curve: Ed448", "Signing"),
+        ("ECDH", "K-163", None, "ECDH", "Curve: P-192, K-163, B-163", "New key establishment"),
+        ("ECDH", "P-256", None, "ECDH", "Curve: P-224, P-256, K-233, K-283, B-233, B-283", "New key establishment"),
+        ("ECDH", "secp384r1", None, "ECDH", "Curve: P-384, P-521", "New key establishment"),
+        ("ECDH", "sect571r1", None, "ECDH", "Curve: K-409, K-571, B-409, B-571", "New key establishment"),
+        ("ECMQV", "P-256", None, "ECMQV", "Curve: P-224, P-256, K-233, K-283, B-233, B-283", "New key establishment"),
+        ("ffdhe2048", None, None, "Finite-field DH", "Prime p: ≥ 2048 bits; Domain parameters: Safe-prime group", "New key establishment"),
+        ("DH-1024", None, None, "Finite-field DH", "Prime p: < 2048 bits", "New key establishment"),
+    ],
+)
+def test_transition_tiers_agree_with_nists_published_table(name, curve, bits, algorithm, parameters, use):
+    """The policy's dates are checked against the copy of NIST's table that ships with it."""
+    import csv
+
+    from pqcscan.config import data_path
+
+    with data_path("nist-crypto-status.csv").open(encoding="utf-8-sig", newline="") as handle:
+        rows = [r for r in csv.DictReader(handle) if (r["Algorithm"], r["Parameters"], r["Use"]) == (algorithm, parameters, use)]
+    assert len(rows) == 1, f"no single NIST row for {algorithm} / {parameters} / {use}"
+    assert classify.load_policy().classify_name(name, None, bits, curve).transition == _nist_tier(rows[0])
+
+
 def test_quantum_security_levels():
     policy = classify.load_policy()
     assert policy.classify_name("RSA-4096").quantum_level == 0
@@ -131,6 +244,45 @@ def test_references_are_rewritten_and_certificates_inherit_risk():
     assert risk(cert) == ["weak", "quantum-vulnerable", "needs-review"]
     assert any("Expired on 2020-01-01" in r for r in classify.props(cert, classify.P_REASON))
     assert "signatureAlgorithmRef" not in by_name(bom, "orphan.test")["cryptoProperties"]["certificateProperties"]
+    assert bom_errors(bom) == []
+
+
+def transition(component):
+    return classify.props(component, classify.P_TRANSITION)
+
+
+def test_assets_carry_the_nist_date_and_certificates_take_the_most_urgent_one():
+    theia = [
+        crypto_component("SHA256-RSA", "algorithm", {"primitive": "signature"}, [("c.pem", None)], ref="sig"),
+        crypto_component("ECDSA", "algorithm", {"primitive": "signature", "curve": "secp256r1"}, [("c.pem", None)], ref="spk"),
+        crypto_component(
+            "example.test", "certificate",
+            {"subjectName": "example.test", "issuerName": "example.test", "notValidAfter": "2036-01-01T00:00:00Z",
+             "signatureAlgorithmRef": "sig", "subjectPublicKeyRef": "spk"},
+            [("c.pem", None)], ref="cert",
+        ),
+        crypto_component("AES-256", "algorithm", {"primitive": "block-cipher"}, [("a.py", 1)]),
+    ]  # fmt: skip
+    derived = [
+        # Flagged only because a Bearer rule matched; the name still decides the date.
+        Derived("Ed25519", "algorithm", "signature", "a.go", 3, DETECTOR_PQC, "go_pqc_signature", "signature"),
+        Derived("DSA", "algorithm", "signature", "b.java", 4, DETECTOR_PQC, "java_pqc_signature", "signature"),
+        Derived("Classical signature (unspecified)", "algorithm", "signature", "x.php", 1, DETECTOR_PQC, "php_pqc_signature", "signature"),
+        Derived("TLSv1.2", "protocol", None, "main.go", 3, DETECTOR_PQC, "go_pqc_tls_max_version", "tls_max_version", "tls", "1.2"),
+    ]
+    bom, _ = build(theia=theia, derived=derived)
+
+    assert transition(by_name(bom, "RSA-PKCS1-1.5-SHA-256")) == ["disallowed-after-2032"]
+    assert transition(by_name(bom, "ECDSA")) == ["disallowed-after-2027"]  # from its curve
+    assert transition(by_name(bom, "example.test")) == ["disallowed-after-2027"]  # the earlier of its two algorithms
+    assert transition(by_name(bom, "Ed25519")) == ["disallowed-after-2027"]
+    assert transition(by_name(bom, "Classical signature (unspecified)")) == ["undetermined"]
+    assert transition(by_name(bom, "TLSv1.2")) == ["undetermined"]
+    assert transition(by_name(bom, "AES-256")) == []
+
+    dsa = by_name(bom, "DSA")
+    assert transition(dsa) == ["disallowed-now"] and risk(dsa) == ["weak", "quantum-vulnerable"]
+    assert any("mitigate immediately" in reason for reason in classify.props(dsa, classify.P_REASON))
     assert bom_errors(bom) == []
 
 

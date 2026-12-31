@@ -37,6 +37,16 @@ def test_sample_app_report(tmp_path):
     assert {"RSA-2048", "MD5", "SHA-1", "ECDH", "TLSv1.2", "RSA-PKCS1-1.5-SHA-256", "pqc-scan-test-fixture.invalid"} <= names
     assert summary["inventory"]["by_risk"]["weak"] >= 2 and summary["inventory"]["by_risk"]["quantum-vulnerable"] >= 8
 
+    # Quantum-vulnerable assets are split by the date NIST stops allowing them, most urgent first.
+    inventory = summary["inventory"]
+    assert list(inventory["by_transition"]) == ["disallowed-after-2027", "disallowed-after-2032", "undetermined"]
+    assert sum(inventory["by_transition"].values()) == inventory["by_risk"]["quantum-vulnerable"]
+    assert inventory["risk_policy_version"] == 2
+    by_asset = {a["name"]: a["transition"] for a in inventory["assets"] if a["type"] == "algorithm"}
+    assert by_asset["EC-secp256r1"] == "disallowed-after-2027" and by_asset["RSA-2048"] == "disallowed-after-2032"
+    assert by_asset["ECDH"] == "undetermined" and by_asset["AES-256"] is None
+    assert any("31 December 2027" in h and "EC-secp256r1" in h for h in summary["highlights"])
+
     # Coverage: the Rust file is counted and reported as not covered.
     coverage = summary["coverage"]
     rust = next(r for r in coverage["languages"] if r["name"] == "Rust")
@@ -47,6 +57,9 @@ def test_sample_app_report(tmp_path):
         assert heading in report
     assert report.index("## Coverage") < report.index("## Cryptographic inventory")
     assert "Test and example code is left out of the findings" in report
+    assert "| Disallowed after 2027 | 2 |" in report and "Quantum-vulnerable (disallowed after 2027)" in report
+    assert "after 2030" not in report and "after 2035" not in report  # the dates NIST replaced on 30 December 2026
+    assert "| Disallowed after 2027 | 2 |" in (out / "comment.md").read_text()
     assert f"https://github.com/o/r/blob/{SHA}/go/main.go#L15" in report
     assert "| Rust |" in report and "**not covered**" in report
 
@@ -119,7 +132,9 @@ def test_hostile_scanner_output_cannot_inject_into_the_report(tmp_path):
         assert not re.search(r"(?<!\()https://evil\.example", outside_code)  # no bare URL to autolink
         assert "\u202e" not in text
         links = re.findall(r"\]\((https?://[^)]+)\)", outside_code)
-        assert links and all(u.startswith(("https://github.com/o/r/", "https://github.com/o/r)", "https://github.com/Bearer/", "https://github.com/cbomkit")) or u == "https://github.com/o/r" for u in links)
+        # Besides the approved target and the tools, the only link is the NIST page named in the risk policy.
+        fixed = ("https://github.com/o/r", "https://csrc.nist.gov/projects/crypto-transitions")
+        assert links and all(u.startswith(("https://github.com/o/r/", "https://github.com/o/r)", "https://github.com/Bearer/", "https://github.com/cbomkit")) or u in fixed for u in links)
         # Every table row keeps its column count: no cell content broke out through a pipe.
         for block in re.findall(r"(?:^\|.*\n)+", text, flags=re.MULTILINE):
             rows = [re.sub(r"`[^`]*`", "", row) for row in block.strip().split("\n")]

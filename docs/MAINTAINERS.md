@@ -84,3 +84,24 @@ difference is intended, then update the expectations and re-record `tests/fixtur
 `pqcscan/data/crypto-risk.yml` decides the risk class of every asset. Rules are tried in order. Add a case to
 `test_classify_name` in `tests/test_cbom.py` for anything you change, and raise `version` so reports record
 which policy classified them.
+
+The same file gives each quantum-vulnerable asset a transition tier: the date after which NIST stops allowing
+it. Those rules are under `transitions`; the first one that matches the asset's name and curve decides. Add a
+case to `test_transition_tier` for any change.
+
+### When NIST changes its dates
+
+The dates come from [NIST's Cryptographic Algorithm Transitions](https://csrc.nist.gov/projects/crypto-transitions).
+NIST publishes the table as a file, and a copy is kept in `pqcscan/data/nist-crypto-status.csv` so the tests can
+check the policy against it.
+
+1. Download `crypto-status.csv` from the "Download the data" section of that page and replace the copy.
+2. In `pqcscan/data/tools.lock.json`, update `nist_transitions`: `sha256`, `dataset_version`, `updated` and
+   `retrieved`.
+3. Run `python -m pytest tests/test_cbom.py`. `test_transition_tiers_agree_with_nists_published_table` fails
+   for every algorithm whose date moved, or whose row NIST renamed.
+4. Change the tiers and rules under `transitions` in `crypto-risk.yml` to match, update the wording in the
+   README, and raise `version`.
+
+Reports already published keep the dates of the policy that classified them; `risk_policy_version` in their
+`summary.json` says which. Rescan a repository to bring its report up to date.

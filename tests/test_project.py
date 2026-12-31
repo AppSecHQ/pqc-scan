@@ -21,6 +21,13 @@ def test_vendored_rule_mapping_matches_the_pinned_ruleset():
     assert digest == tools_lock()["pqc_rules"]["mapping_sha256"]
 
 
+def test_vendored_nist_table_matches_the_lock():
+    """The risk policy's dates are checked against this file, so it must be the one the lock names."""
+    entry = tools_lock()["nist_transitions"]
+    assert hashlib.sha256(data_path(entry["file"]).read_bytes()).hexdigest() == entry["sha256"]
+    assert entry["source"].startswith("https://csrc.nist.gov/") and re.fullmatch(r"\d{4}-\d{2}-\d{2}", entry["updated"])
+
+
 def test_everything_in_the_lock_is_pinned_immutably():
     lock = tools_lock()
     assert re.fullmatch(r"[0-9a-f]{40}", lock["pqc_rules"]["commit"])
