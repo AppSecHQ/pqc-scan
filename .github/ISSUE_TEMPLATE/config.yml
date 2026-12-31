@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Browse completed scans
+    url: https://github.com/AppSecHQ/pqc-scan/tree/reports#readme
+    about: See the repositories that have already been scanned, with their reports, before you request one.
   - name: Report a security problem in pqc-scan itself
     url: https://github.com/AppSecHQ/pqc-scan/security/advisories/new
     about: Please report vulnerabilities in the pipeline privately, not in a public issue.

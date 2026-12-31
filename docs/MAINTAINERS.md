@@ -40,12 +40,23 @@ would be empty, or the owner has asked not to be scanned.
 
 ## Removing a report
 
+Run this from a checkout of `main`. The `reports` branch is checked out beside it, because the list of completed
+scans on that branch (`README.md` and `index.json`) has to be rebuilt by the code on `main` once the directory is
+gone; otherwise the removed report stays listed until the next scan is published.
+
 ```bash
-git fetch origin reports && git switch reports
-git rm -r reports/<owner>/<repo>
-git commit -m "Remove report for <owner>/<repo> at the owner's request"
-git push origin reports
+git fetch origin reports
+git worktree add --detach ../pqc-scan-reports origin/reports
+git -C ../pqc-scan-reports rm -r reports/<owner>/<repo>
+python3 -m pqcscan.cli index ../pqc-scan-reports --repo AppSecHQ/pqc-scan
+git -C ../pqc-scan-reports add README.md index.json
+git -C ../pqc-scan-reports commit -m "Remove report for <owner>/<repo> at the owner's request"
+git -C ../pqc-scan-reports push origin HEAD:reports
+git worktree remove ../pqc-scan-reports
 ```
+
+The `index` command needs nothing installed beyond Python. It prints how many repositories it listed, and names
+on stderr any report directory it left out because its files were missing or malformed.
 
 Then close the removal request and the original scan request. To remove it from history as well, rewrite the
 `reports` branch; it holds only generated files.

@@ -11,6 +11,7 @@ Every function here handles text typed by anonymous users. The rules:
 
 from __future__ import annotations
 
+import base64
 import json
 import os
 import re
@@ -23,6 +24,7 @@ from urllib.parse import quote
 from . import languages
 from .config import LIMITS, Limits
 from .github import GitHub, GitHubError
+from .index import latest_sha
 from .sanitize import md_code, md_text
 from .target import SHA_RE, SLUG_RE, TargetError, parse_request, validate_ref
 
@@ -103,6 +105,26 @@ def _rejected(reason: str) -> Triage:
     return Triage(False, body)
 
 
+def _latest_report(gh: GitHub, repo: str, slug: str, limits: Limits) -> str | None:
+    """The commit of the newest published report for ``slug``, read from ``latest.json`` on the reports branch.
+
+    The file is data derived from earlier scans, so it is checked like any other: small, valid JSON, a valid SHA,
+    and a path inside the repository's own report directory. The note it feeds is a convenience, so anything
+    else, an API error included, means "no earlier report" and triage carries on.
+    """
+    try:
+        found = gh.try_get(f"/repos/{repo}/contents/reports/{slug}/latest.json", ref="reports")
+    except GitHubError:
+        return None
+    if not isinstance(found, dict) or found.get("encoding") != "base64" or not isinstance(found.get("content"), str):
+        return None
+    try:
+        raw = base64.b64decode(found["content"])
+        return latest_sha(json.loads(raw), slug) if len(raw) <= limits.max_latest_file_bytes else None
+    except (ValueError, RecursionError):
+        return None
+
+
 def triage(gh: GitHub, repo: str, issue: dict, limits: Limits = LIMITS) -> Triage:
     """Validate a scan request. Reads the target's metadata through the API; fetches none of its code."""
     try:
@@ -148,6 +170,7 @@ def triage(gh: GitHub, repo: str, issue: dict, limits: Limits = LIMITS) -> Triag
     coverage = languages.breakdown_from_bytes(sizes)
 
     existing = gh.try_get(f"/repos/{repo}/contents/reports/{slug}/{sha}/summary.json", ref="reports")
+    latest = _latest_report(gh, repo, slug, limits)
 
     record = {"v": 1, "repo": slug, "repo_id": meta.get("id") if isinstance(meta.get("id"), int) else 0, "sha": sha, "ref": ref}
     notes = [n for n, on in (("archived", meta.get("archived")), ("fork", meta.get("fork"))) if on]
@@ -188,6 +211,12 @@ def triage(gh: GitHub, repo: str, issue: dict, limits: Limits = LIMITS) -> Triag
         lines += ["> GitHub reports no source code in a programming language for this repository. The report will likely be empty.", ""]
     if existing is not None:
         lines += [f"A report for this exact commit already exists: [view it](https://github.com/{repo}/tree/reports/reports/{slug}/{sha}).", ""]
+    if latest is not None and latest != sha:
+        lines += [
+            f"The latest published report for this repository is for a different commit, {md_code(latest[:12])}: "
+            f"[view it](https://github.com/{repo}/tree/reports/reports/{slug}/{latest}).",
+            "",
+        ]
     lines += [
         "A repository admin can start the scan by commenting `/approve`, or decline with `/reject <reason>`.",
         "",

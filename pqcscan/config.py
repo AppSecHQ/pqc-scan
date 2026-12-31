@@ -53,6 +53,10 @@ class Limits:
     max_occurrences_in_report: int = 50
     max_findings_in_report: int = 500
     max_comment_chars: int = 60000
+    # Reports index: caps on files read back from the reports branch, which are untrusted like scanner output.
+    max_latest_file_bytes: int = 4096
+    max_summary_file_bytes: int = 20 * 1024 * 1024
+    max_index_rows: int = 1000
     open_requests_per_requester: int = 3
 
 

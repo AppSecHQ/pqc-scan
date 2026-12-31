@@ -14,14 +14,22 @@ pqc-scan produces two things for a source repository:
 You can request a scan of any public GitHub repository by opening an issue here, or run the same engine on your
 own code with one Docker command.
 
+## Completed scans
+
+- [Browse the reports](https://github.com/AppSecHQ/pqc-scan/tree/reports#readme): every repository scanned so
+  far, with its latest report and CBOM. The list lives on the `reports` branch.
+- [Completed scan requests](https://github.com/AppSecHQ/pqc-scan/issues?q=is%3Aissue+label%3Ascan-completed):
+  the issues behind them, each with a summary of its report.
+
 ## Request a scan
 
 1. [Open a scan request](https://github.com/AppSecHQ/pqc-scan/issues/new?template=scan-request.yml) and give the
    repository URL.
 2. A bot replies with what would be scanned (the exact commit) and how much of the code the scanners can read.
 3. A maintainer approves the request. Nothing is scanned before that.
-4. The report is posted on your issue and published under
-   [`reports/`](https://github.com/AppSecHQ/pqc-scan/tree/reports/reports) on the `reports` branch.
+4. The report is posted on your issue, published under
+   [`reports/`](https://github.com/AppSecHQ/pqc-scan/tree/reports/reports) on the `reports` branch, and added to
+   the [list of completed scans](https://github.com/AppSecHQ/pqc-scan/tree/reports#readme).
 
 Reports are public. They contain file and line references, never source code or key material. If a report about
 your repository should come down, [ask for its removal](https://github.com/AppSecHQ/pqc-scan/issues/new?template=report-removal.yml).
@@ -127,7 +135,7 @@ scripts/build-image.sh                 # build the image with the pinned scanner
 
 | Path | Contents |
 |---|---|
-| `pqcscan/` | The engine: `scan.py` runs the scanners, `report.py` builds the report, `pipeline.py` handles issues |
+| `pqcscan/` | The engine: `scan.py` runs the scanners, `report.py` builds the report, `pipeline.py` handles issues, `index.py` lists the published reports |
 | `pqcscan/cbom/` | Deriving, merging, classifying and validating the CBOM |
 | `pqcscan/data/` | Tool pins, risk policy, rule metadata, CycloneDX schema |
 | `.github/workflows/` | `triage.yml`, `scan.yml`, `ci.yml` |

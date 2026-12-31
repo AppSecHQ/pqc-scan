@@ -5,6 +5,7 @@
     pqc-scan report --raw <raw> --out <d> report stage only: validate raw output, write the report
     pqc-scan clone --slug o/r --sha <sha> --dest <dir>
     pqc-scan triage | authorize | notify  GitHub pipeline steps (read the event from the Actions environment)
+    pqc-scan index <checkout> --repo o/r  rebuild README.md and index.json in a checkout of the reports branch
 """
 
 from __future__ import annotations
@@ -127,6 +128,21 @@ def cmd_notify(args) -> int:
     return run_notify(args.issue, args.status, args.comment_file, args.reason_file, args.run_url)
 
 
+def cmd_index(args) -> int:
+    from .index import write_index
+    from .target import validate_slug
+
+    root = Path(args.root)
+    if not (root / "reports").is_dir():
+        print("error: no reports/ directory there; give the root of a checkout of the reports branch", file=sys.stderr)
+        return 2
+    entries, skipped = write_index(root, validate_slug(args.repo))
+    for name in skipped:
+        print(f"left out of the index: {name}", file=sys.stderr)
+    print(f"indexed the latest report of {len(entries)} {'repository' if len(entries) == 1 else 'repositories'}")
+    return 0
+
+
 def cmd_tools(args) -> int:
     from .config import tools_lock
 
@@ -179,6 +195,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--reason-file")
     p.add_argument("--run-url", type=_url)
     p.set_defaults(func=cmd_notify)
+
+    p = sub.add_parser("index", help="rebuild README.md and index.json in a checkout of the reports branch")
+    p.add_argument("root", help="root of the checkout: the directory that contains reports/")
+    p.add_argument("--repo", required=True, help="owner/name of the pqc-scan repository the links point to")
+    p.set_defaults(func=cmd_index)
 
     sub.add_parser("tools", help="print the pinned tool versions").set_defaults(func=cmd_tools)
 

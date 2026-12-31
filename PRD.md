@@ -153,6 +153,9 @@ permalinks instead (see 9.3).
 - Full report directory committed to a dedicated `reports` branch at `reports/<owner>/<repo>/<sha>/`, giving
   durable public links without a pull request per scan or noise on `main`.
 - The same files uploaded as a workflow artifact.
+- The `reports` branch carries its own index: a `README.md` table and an `index.json`, rebuilt on every publish,
+  listing the latest scan of each repository. The main README and the new-issue page link to it, and triage
+  points to a repository's latest report when one exists.
 - A browsable index site (GitHub Pages, in the manner of skillscan.io) is a later milestone that reads
   `summary.json` files from the `reports` branch.
 
@@ -359,7 +362,7 @@ scanner marked failed in the coverage statement.
 | M2 | CBOM | **Done.** CBOMkit and theia adapters, Bearer-derived assets, merge, risk policy, schema validation. |
 | M3 | GitHub pipeline | **Built, not yet run on GitHub.** Issue forms, `triage.yml`, `scan.yml`, `reports` branch publishing, sanitization, limits. Verified locally: 249 unit tests including hostile-input cases, 6 integration tests in the locked-down container, a dry run of clone, scan and report against a real repository, and a linux/amd64 image build. The workflows themselves first run when the repository is pushed. |
 | M4 | Launch | **Done 2026-12-07.** Pushed to AppSecHQ/pqc-scan; labels and settings created; CI green; first live request (issue #1, this repository scanned) ran triage, `/approve`, scan and report publication. Not yet set: branch protection on `main` (docs/MAINTAINERS.md). |
-| M5 | Later | Reports index site on Pages, rescans and diffs between commits, badges, CycloneDX 1.7, a published container image, JS/TS symmetric and hash inventory. |
+| M5 | Later | **Done 2026-12-31:** an index of completed scans on the `reports` branch, with links to it from the main README and the new-issue page (section 6.4). Still to come: the reports index site on Pages, rescans and diffs between commits, badges, CycloneDX 1.7, a published container image, JS/TS symmetric and hash inventory. |
 
 ## 14. Decisions
 

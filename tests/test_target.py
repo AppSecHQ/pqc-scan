@@ -2,7 +2,16 @@ import subprocess
 
 import pytest
 
-from pqcscan.target import TargetError, clone, parse_issue_form, parse_repo_url, parse_request, validate_ref
+from pqcscan.target import (
+    TargetError,
+    clone,
+    parse_issue_form,
+    parse_repo_url,
+    parse_request,
+    validate_ref,
+    validate_sha,
+    validate_slug,
+)
 
 FORM = """### Repository URL
 
@@ -97,6 +106,18 @@ def test_validate_ref_accepts(ref):
 def test_validate_ref_rejects(ref):
     with pytest.raises(TargetError):
         validate_ref(ref)
+
+
+def test_slug_and_sha_validation_is_anchored_at_the_very_end():
+    """``$`` matches before a trailing newline; a name or SHA that ends in one must still be refused."""
+    sha = "0123456789abcdef0123456789abcdef01234567"
+    assert validate_slug("a/b.c_d-e") == "a/b.c_d-e" and validate_sha(sha) == sha
+    for slug in ("a/b\n", "a/b\r\n", "a/b ", "a/.", "a/..", "a/b/c", "-a/b", "a b/c"):
+        with pytest.raises(TargetError):
+            validate_slug(slug)
+    for value in (sha + "\n", sha[:39], sha.upper(), sha + "0"):
+        with pytest.raises(TargetError):
+            validate_sha(value)
 
 
 def _git(cwd, *args):

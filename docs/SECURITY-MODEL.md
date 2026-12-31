@@ -83,6 +83,11 @@ immediately.
   blocks. Links are built only from validated `owner/repo`, SHA and a percent-encoded path.
 - The matched source line is used to recognise algorithm names and is never written to any output.
 - The scanned target in the report is the approved `slug` and `sha`, never what the artifact claims.
+- The list of completed scans (`README.md` and `index.json` on the `reports` branch) is rebuilt on every publish
+  from the files already on that branch. They are read as data under the same rules: size caps, a repository
+  name taken only from a validated directory name, a commit only from a validated `latest.json` that points
+  into its own directory, and from `summary.json` only a date and integer counts. No text from a report is
+  copied into the list, and nothing on that branch is imported or executed. The pipeline never writes to `main`.
 
 ### Secrets
 

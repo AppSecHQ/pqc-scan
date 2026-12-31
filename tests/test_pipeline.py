@@ -1,3 +1,4 @@
+import base64
 import json
 
 import pytest
@@ -5,7 +6,7 @@ import pytest
 from pqcscan import pipeline
 from pqcscan.pipeline import authorize, latest_triage, parse_command, parse_max_mb, triage
 
-from .conftest import SHA, FakeGitHub
+from .conftest import HOSTILE, SHA, FakeGitHub
 
 REPO = "AppSecHQ/pqc-scan"
 FORM = "### Repository URL\n\nhttps://github.com/paramiko/paramiko\n\n### Git ref\n\n_No response_\n"
@@ -94,6 +95,66 @@ def test_triage_notes_an_existing_report():
     routes = target_routes()
     routes[("GET", f"/repos/{REPO}/contents/reports/paramiko/paramiko/{SHA}/summary.json")] = {"name": "summary.json"}
     assert "already exists" in triage(FakeGitHub(routes), REPO, issue()).comment
+
+
+OLDER = "f" * 40
+LATEST_ROUTE = ("GET", f"/repos/{REPO}/contents/reports/paramiko/paramiko/latest.json")
+LATEST_NOTE = "The latest published report for this repository is for a different commit"
+
+
+def contents(data, **overrides) -> dict:
+    """A file as the contents API returns it: base64, wrapped at 60 columns."""
+    raw = data if isinstance(data, bytes) else (data if isinstance(data, str) else json.dumps(data)).encode()
+    encoded = base64.b64encode(raw).decode()
+    wrapped = "\n".join(encoded[i : i + 60] for i in range(0, len(encoded), 60)) + "\n"
+    return {"type": "file", "name": "latest.json", "encoding": "base64", "size": len(raw), "content": wrapped, **overrides}
+
+
+def test_triage_links_the_latest_report_when_it_is_for_another_commit():
+    routes = target_routes()
+    routes[LATEST_ROUTE] = contents({"sha": OLDER, "path": f"reports/paramiko/paramiko/{OLDER}"})
+    comment = triage(FakeGitHub(routes), REPO, issue()).comment
+    assert f"{LATEST_NOTE}, `{OLDER[:12]}`: [view it](https://github.com/{REPO}/tree/reports/reports/paramiko/paramiko/{OLDER})." in comment
+    assert "already exists" not in comment
+
+    # A report for this commit and a newer one for another: both are mentioned.
+    routes[("GET", f"/repos/{REPO}/contents/reports/paramiko/paramiko/{SHA}/summary.json")] = {"name": "summary.json"}
+    comment = triage(FakeGitHub(routes), REPO, issue()).comment
+    assert "already exists" in comment and LATEST_NOTE in comment
+
+    # The latest report is the one for this commit: the same-commit note says it all.
+    routes[LATEST_ROUTE] = contents({"sha": SHA, "path": f"reports/paramiko/paramiko/{SHA}"})
+    comment = triage(FakeGitHub(routes), REPO, issue()).comment
+    assert "already exists" in comment and LATEST_NOTE not in comment
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [
+        contents({"sha": "F" * 40, "path": f"reports/paramiko/paramiko/{'F' * 40}"}),
+        contents({"sha": OLDER[:12], "path": f"reports/paramiko/paramiko/{OLDER[:12]}"}),
+        contents({"sha": OLDER + "\n", "path": f"reports/paramiko/paramiko/{OLDER}\n"}),
+        contents({"sha": OLDER, "path": "../../../etc"}),
+        contents({"sha": OLDER, "path": f"reports/evil/repo/{OLDER}"}),
+        contents({"sha": OLDER}),
+        contents({"sha": HOSTILE[2], "path": HOSTILE[3]}),
+        contents([OLDER]), contents("not json"), contents(b"\xff\xfe\x00"), contents(""),
+        contents(json.dumps({"sha": OLDER, "path": f"reports/paramiko/paramiko/{OLDER}"}) + " " * 5000),  # oversized
+        contents({"sha": OLDER, "path": f"reports/paramiko/paramiko/{OLDER}"}, encoding="none"),
+        contents({"sha": OLDER, "path": f"reports/paramiko/paramiko/{OLDER}"}, content=None),
+        {"type": "file", "encoding": "base64", "content": "@@@not base64@@@="},
+        [{"type": "dir", "name": "latest.json"}],
+        HOSTILE[0],
+        (500, {"message": "boom"}),
+    ],
+)  # fmt: skip
+def test_triage_ignores_a_malformed_latest_pointer(answer):
+    routes = target_routes()
+    routes[LATEST_ROUTE] = answer
+    result = triage(FakeGitHub(routes), REPO, issue())
+    assert result.accepted and LATEST_NOTE not in result.comment and OLDER[:12] not in result.comment
+    assert "evil" not in result.comment and "../" not in result.comment
+    assert all(hostile not in result.comment for hostile in HOSTILE)
 
 
 def test_run_triage_posts_and_labels(tmp_path, monkeypatch):
