@@ -1,0 +1,1385 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "pqc-scan",
+          "informationUri": "https://github.com/AppSecHQ/pqc-scan",
+          "version": "0.1.0",
+          "rules": [
+            {
+              "id": "javascript_pqc_jwt_algorithm",
+              "name": "javascript_pqc_jwt_algorithm",
+              "shortDescription": {
+                "text": "Quantum-vulnerable JWT algorithm"
+              },
+              "fullDescription": {
+                "text": "Tokens are signed or encrypted with RS256, ES256, RSA-OAEP or similar."
+              },
+              "help": {
+                "text": "Tokens are signed or encrypted with RS256, ES256, RSA-OAEP or similar.\n\nWhat to do: Make the algorithm configurable and plan the change with your identity provider.\n\nReplacement: FIPS 204 (ML-DSA) via RFC 9964\nNIST IR 8547: IR 8547 Table 2\nCNSA 2.0: ML-DSA-87\n\nThis rule matches `algorithm`, `algorithms` and `alg` options that name an RS, PS, ES or EdDSA signing algorithm or an RSA-OAEP or ECDH-ES encryption algorithm (jsonwebtoken, jose, express-jwt, passport-jwt, NestJS), jose key import with such an algorithm, and JWKS clients, which always verify with a public key.\n\nStandards:\n- OWASP Top 10: OWASP Top 10 A04:2025 Cryptographic Failures (A02:2021)\n- OWASP ASVS: OWASP ASVS 5.0 (11.2.2, 11.6.1)\n- PCI DSS: PCI DSS 4.0.1 (12.3.3)\n- NIST SP 800-53: NIST SP 800-53 Rev. 5 (SC-13)\n- ISO/IEC 27001: ISO/IEC 27001:2022 A.8.24\n- NIST CSF: NIST CSF 2.0 (ID.AM-08)\n- NIS2: NIS2 Implementing Regulation (EU) 2024/2690, Annex 9.2"
+              },
+              "helpUri": "https://github.com/Bearer/pqc-rules/blob/main/docs/RULES.md",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "CWE-327",
+                  "jwt_algorithm"
+                ],
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "javascript_pqc_rsa_encryption",
+              "name": "javascript_pqc_rsa_encryption",
+              "shortDescription": {
+                "text": "Quantum-vulnerable RSA encryption"
+              },
+              "fullDescription": {
+                "text": "Data or a key is encrypted with RSA."
+              },
+              "help": {
+                "text": "Data or a key is encrypted with RSA.\n\nWhat to do: Replace with ML-KEM.\n\nReplacement: FIPS 203 (ML-KEM) per SP 800-227\nNIST IR 8547: IR 8547 Table 4\nCNSA 2.0: ML-KEM-1024\n\nThis rule matches Node.js `publicEncrypt` and `privateDecrypt`, Web Crypto `encrypt`, `decrypt`, `wrapKey` and `unwrapKey` with RSA-OAEP, and JSEncrypt.\n\nStandards:\n- OWASP Top 10: OWASP Top 10 A04:2025 Cryptographic Failures (A02:2021)\n- OWASP ASVS: OWASP ASVS 5.0 (11.2.2, 11.6.2)\n- PCI DSS: PCI DSS 4.0.1 (12.3.3, 4.2.1)\n- NIST SP 800-53: NIST SP 800-53 Rev. 5 (SC-8, SC-12, SC-13)\n- ISO/IEC 27001: ISO/IEC 27001:2022 A.8.24\n- NIST CSF: NIST CSF 2.0 (PR.DS-02)\n- NIS2: NIS2 Implementing Regulation (EU) 2024/2690, Annex 9.2"
+              },
+              "helpUri": "https://github.com/Bearer/pqc-rules/blob/main/docs/RULES.md",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "CWE-327",
+                  "rsa_encryption"
+                ],
+                "security-severity": "7.0"
+              }
+            }
+          ],
+          "properties": {
+            "bearer": "2.1.3",
+            "pqc-rules": "a714adde37af44d12173908eb8e320730a2a674b"
+          }
+        }
+      },
+      "results": [
+        {
+          "ruleId": "javascript_pqc_rsa_encryption",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Quantum-vulnerable RSA encryption. Replace with ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/lib/key_management.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 317,
+                  "endLine": 317,
+                  "startColumn": 15,
+                  "endColumn": 94
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "97dfdc472317d6ebb1a82b96589482b1_0"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_rsa_encryption",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Quantum-vulnerable RSA encryption. Replace with ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/lib/key_management.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 444,
+                  "endLine": 444,
+                  "startColumn": 15,
+                  "endColumn": 85
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "97dfdc472317d6ebb1a82b96589482b1_1"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cookbook/jwe.mjs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "endLine": 25,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "21fb79d67c41766c98f6581ca36a58e8_0"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cookbook/jwe.mjs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "endLine": 22,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "21fb79d67c41766c98f6581ca36a58e8_1"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cookbook/jwe.mjs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 32,
+                  "endLine": 36,
+                  "startColumn": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "21fb79d67c41766c98f6581ca36a58e8_2"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cookbook/jwe.mjs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 125,
+                  "endLine": 140,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "21fb79d67c41766c98f6581ca36a58e8_3"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cookbook/jwe.mjs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 155,
+                  "endLine": 165,
+                  "startColumn": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "21fb79d67c41766c98f6581ca36a58e8_4"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cookbook/jwe.mjs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 197,
+                  "endLine": 212,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "21fb79d67c41766c98f6581ca36a58e8_5"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cookbook/jwe.mjs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 227,
+                  "endLine": 237,
+                  "startColumn": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "21fb79d67c41766c98f6581ca36a58e8_6"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cookbook/jws.mjs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "endLine": 23,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "a6cdf2d67d6d386cae1f5c2db822a6cd_0"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cookbook/jws.mjs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 25,
+                  "endLine": 28,
+                  "startColumn": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "a6cdf2d67d6d386cae1f5c2db822a6cd_1"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cookbook/jws.mjs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 56,
+                  "endLine": 66,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "a6cdf2d67d6d386cae1f5c2db822a6cd_2"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cookbook/jws.mjs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 68,
+                  "endLine": 70,
+                  "startColumn": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "a6cdf2d67d6d386cae1f5c2db822a6cd_3"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cookbook/jws.mjs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 95,
+                  "endLine": 113,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "a6cdf2d67d6d386cae1f5c2db822a6cd_4"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cookbook/jws.mjs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 115,
+                  "endLine": 118,
+                  "startColumn": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "a6cdf2d67d6d386cae1f5c2db822a6cd_5"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cookbook/jws.mjs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 145,
+                  "endLine": 159,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "a6cdf2d67d6d386cae1f5c2db822a6cd_6"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cookbook/jws.mjs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 161,
+                  "endLine": 164,
+                  "startColumn": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "a6cdf2d67d6d386cae1f5c2db822a6cd_7"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/jwks/remote.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 469,
+                  "endLine": 469,
+                  "startColumn": 15,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "89158a9a991e6fa71119bcd4f458fc79_0"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/jwks/remote.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 489,
+                  "endLine": 489,
+                  "startColumn": 24,
+                  "endColumn": 81
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "89158a9a991e6fa71119bcd4f458fc79_1"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tap/general.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 26,
+                  "endLine": 26,
+                  "startColumn": 29,
+                  "endColumn": 52
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "69bfde1fe6327856e75567bc859b4678_0"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tap/general.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 50,
+                  "endLine": 50,
+                  "startColumn": 27,
+                  "endColumn": 43
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "69bfde1fe6327856e75567bc859b4678_1"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tap/jwks.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 83,
+                  "endLine": 95,
+                  "startColumn": 7
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "fcc3e20b07ed993523d9810cf073bb8b_0"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tap/jwks.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 113,
+                  "endLine": 119,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "fcc3e20b07ed993523d9810cf073bb8b_1"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tap/jwks.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 127,
+                  "endLine": 133,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "fcc3e20b07ed993523d9810cf073bb8b_2"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tap/jwks.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 134,
+                  "endLine": 141,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "fcc3e20b07ed993523d9810cf073bb8b_3"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tap/jwks.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 154,
+                  "endLine": 154,
+                  "startColumn": 39,
+                  "endColumn": 63
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "fcc3e20b07ed993523d9810cf073bb8b_4"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tap/jwks.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 156,
+                  "endLine": 156,
+                  "startColumn": 29,
+                  "endColumn": 59
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "fcc3e20b07ed993523d9810cf073bb8b_5"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tap/jwks.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 165,
+                  "endLine": 165,
+                  "startColumn": 39,
+                  "endColumn": 63
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "fcc3e20b07ed993523d9810cf073bb8b_6"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tap/jwks.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 167,
+                  "endLine": 167,
+                  "startColumn": 29,
+                  "endColumn": 59
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "fcc3e20b07ed993523d9810cf073bb8b_7"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tap/jwks.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 176,
+                  "endLine": 176,
+                  "startColumn": 39,
+                  "endColumn": 63
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "fcc3e20b07ed993523d9810cf073bb8b_8"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tap/jwks.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 178,
+                  "endLine": 178,
+                  "startColumn": 29,
+                  "endColumn": 45
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "fcc3e20b07ed993523d9810cf073bb8b_9"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tap/jwks.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 188,
+                  "endLine": 188,
+                  "startColumn": 39,
+                  "endColumn": 63
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "fcc3e20b07ed993523d9810cf073bb8b_10"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tap/jwks.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 191,
+                  "endLine": 191,
+                  "startColumn": 29,
+                  "endColumn": 45
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "fcc3e20b07ed993523d9810cf073bb8b_11"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tap/jwks.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 200,
+                  "endLine": 200,
+                  "startColumn": 14,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "fcc3e20b07ed993523d9810cf073bb8b_12"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tap/jwks.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 205,
+                  "endLine": 205,
+                  "startColumn": 31,
+                  "endColumn": 47
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "fcc3e20b07ed993523d9810cf073bb8b_13"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tap/jwks.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 214,
+                  "endLine": 214,
+                  "startColumn": 29,
+                  "endColumn": 45
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "fcc3e20b07ed993523d9810cf073bb8b_14"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tap/jwks.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 228,
+                  "endLine": 228,
+                  "startColumn": 14,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "fcc3e20b07ed993523d9810cf073bb8b_15"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tap/jwks.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 233,
+                  "endLine": 233,
+                  "startColumn": 18,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "fcc3e20b07ed993523d9810cf073bb8b_16"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test-d/api.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 109,
+                  "endLine": 109,
+                  "startColumn": 37,
+                  "endColumn": 73
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "5ac24ad152e1ecbd01884400805e827e_0"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test-d/api.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 120,
+                  "endLine": 123,
+                  "startColumn": 41
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "5ac24ad152e1ecbd01884400805e827e_1"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test-d/api.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 132,
+                  "endLine": 135,
+                  "startColumn": 41
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "5ac24ad152e1ecbd01884400805e827e_2"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test-d/api.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 136,
+                  "endLine": 140,
+                  "startColumn": 42
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "5ac24ad152e1ecbd01884400805e827e_3"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test-d/api.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 146,
+                  "endLine": 146,
+                  "startColumn": 18,
+                  "endColumn": 46
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "5ac24ad152e1ecbd01884400805e827e_4"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test-d/api.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 147,
+                  "endLine": 147,
+                  "startColumn": 17,
+                  "endColumn": 53
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "5ac24ad152e1ecbd01884400805e827e_5"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test-d/api.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 202,
+                  "endLine": 202,
+                  "startColumn": 46,
+                  "endColumn": 74
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "5ac24ad152e1ecbd01884400805e827e_6"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test-d/api.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 216,
+                  "endLine": 216,
+                  "startColumn": 16,
+                  "endColumn": 44
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "5ac24ad152e1ecbd01884400805e827e_7"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test-d/api.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 290,
+                  "endLine": 290,
+                  "startColumn": 20,
+                  "endColumn": 88
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "5ac24ad152e1ecbd01884400805e827e_8"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test-d/api.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 291,
+                  "endLine": 291,
+                  "startColumn": 24,
+                  "endColumn": 65
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "5ac24ad152e1ecbd01884400805e827e_9"
+          }
+        },
+        {
+          "ruleId": "javascript_pqc_jwt_algorithm",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Quantum-vulnerable JWT algorithm. Make the algorithm configurable and plan the change with your identity provider."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test-d/api.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 292,
+                  "endLine": 292,
+                  "startColumn": 28,
+                  "endColumn": 58
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bearerFingerprint/v1": "5ac24ad152e1ecbd01884400805e827e_10"
+          }
+        }
+      ],
+      "columnKind": "unicodeCodePoints",
+      "versionControlProvenance": [
+        {
+          "repositoryUri": "https://github.com/panva/jose",
+          "revisionId": "58bb92ae61193d83eb6cb7dc4a538b435d9eb822"
+        }
+      ]
+    }
+  ]
+}

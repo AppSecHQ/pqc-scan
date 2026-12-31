@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "pqcscan_version": "0.1.0",
+  "generated_at": "2026-12-31T14:13:23Z",
+  "target": {
+    "slug": "panva/jose",
+    "url": "https://github.com/panva/jose",
+    "sha": "58bb92ae61193d83eb6cb7dc4a538b435d9eb822",
+    "ref": "main",
+    "name": "src"
+  },
+  "links": {
+    "issue": "https://github.com/AppSecHQ/pqc-scan/issues/8",
+    "run": "https://github.com/AppSecHQ/pqc-scan/actions/runs/52979401842",
+    "report": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/panva/jose/58bb92ae61193d83eb6cb7dc4a538b435d9eb822"
+  },
+  "tools": {
+    "bearer": "2.1.3",
+    "pqc-rules": "a714adde37af44d12173908eb8e320730a2a674b",
+    "bearer-rules": "v0.48.4",
+    "cbomkit-action": "edge@7dfc905c6145",
+    "cbomkit-theia": "1.1.2"
+  },
+  "scanners": [
+    {
+      "name": "bearer-pqc",
+      "status": "ok",
+      "duration_s": 5.3,
+      "detail": ""
+    },
+    {
+      "name": "bearer-weak",
+      "status": "ok",
+      "duration_s": 6.2,
+      "detail": ""
+    },
+    {
+      "name": "cbomkit",
+      "status": "skipped",
+      "duration_s": 0.0,
+      "detail": "no Java, Python or Go source"
+    },
+    {
+      "name": "theia",
+      "status": "ok",
+      "duration_s": 1.2,
+      "detail": ""
+    }
+  ],
+  "coverage": {
+    "languages": [
+      {
+        "name": "TypeScript",
+        "bytes": 822053,
+        "files": 128,
+        "percent": 82.6,
+        "scanners": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 166288,
+        "files": 17,
+        "percent": 16.7,
+        "scanners": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "name": "Shell",
+        "bytes": 6744,
+        "files": 10,
+        "percent": 0.7,
+        "scanners": []
+      }
+    ],
+    "total_bytes": 995085,
+    "pqc_rules_percent": 99.3,
+    "cbomkit_percent": 0.0
+  },
+  "pqc": {
+    "total": 49,
+    "by_severity": {
+      "high": 2,
+      "medium": 47
+    },
+    "by_family": [
+      {
+        "family": "rsa_encryption",
+        "title": "RSA encryption",
+        "severity": "high",
+        "count": 2,
+        "meaning": "Data or a key is encrypted with RSA.",
+        "action": "Replace with ML-KEM.",
+        "replacement": "FIPS 203 (ML-KEM) per SP 800-227"
+      },
+      {
+        "family": "jwt_algorithm",
+        "title": "JWT algorithm",
+        "severity": "medium",
+        "count": 47,
+        "meaning": "Tokens are signed or encrypted with RS256, ES256, RSA-OAEP or similar.",
+        "action": "Make the algorithm configurable and plan the change with your identity provider.",
+        "replacement": "FIPS 204 (ML-DSA) via RFC 9964"
+      }
+    ],
+    "by_language": {
+      "JavaScript": 49
+    },
+    "dropped_invalid": 0
+  },
+  "inventory": {
+    "total": 14,
+    "by_type": {
+      "algorithm": 13,
+      "related-crypto-material": 1
+    },
+    "by_risk": {
+      "quantum-vulnerable": 13,
+      "needs-review": 1
+    },
+    "risk_policy_version": 1,
+    "merge": {
+      "tool_components": {
+        "theia": 13
+      },
+      "dropped_invalid": 0,
+      "dropped_filtered": 23,
+      "derived_added": 53,
+      "derived_skipped": 0,
+      "total": 14
+    },
+    "assets": [
+      {
+        "ref": "crypto/algorithm/classical-jwt-algorithm-unspecified",
+        "name": "Classical JWT algorithm (unspecified)",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 7,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/dsa",
+        "name": "DSA",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 2,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/ec-secp256r1",
+        "name": "EC-secp256r1",
+        "type": "algorithm",
+        "kind": "public-key",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 3,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/ecdh-es",
+        "name": "ECDH-ES",
+        "type": "algorithm",
+        "kind": "key agreement",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 4,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/ecdsa-sha-256",
+        "name": "ECDSA-SHA-256",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 8,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/ecdsa-sha-512",
+        "name": "ECDSA-SHA-512",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 2,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/ed25519",
+        "name": "Ed25519",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/rsa",
+        "name": "RSA",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 3,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/rsa-2",
+        "name": "RSA",
+        "type": "algorithm",
+        "kind": "public-key",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 2,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/rsa-oaep",
+        "name": "RSA-OAEP",
+        "type": "algorithm",
+        "kind": "public-key",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 4,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+        "name": "RSA-PKCS1-1.5-SHA-256",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 6,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/rsassa-pss-sha-256",
+        "name": "RSASSA-PSS-SHA-256",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 9,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/rsassa-pss-sha-384",
+        "name": "RSASSA-PSS-SHA-384",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 2,
+        "detectors": [
+          "bearer-pqc-rules"
+        ]
+      },
+      {
+        "ref": "crypto/related-crypto-material/private-key",
+        "name": "private-key",
+        "type": "related-crypto-material",
+        "kind": "private key file",
+        "risk": [
+          "needs-review"
+        ],
+        "occurrences": 13,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      }
+    ]
+  },
+  "highlights": [
+    "2 places establish or encrypt keys with quantum-vulnerable algorithms: rsa encryption (2). Traffic or data protected this way can be recorded today and decrypted once a quantum computer exists.",
+    "13 private key files are committed to the repository. Check whether any is used outside tests.",
+    "47 places sign or verify with quantum-vulnerable algorithms: jwt algorithm (47). Every verifier has to change before the signer does."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "target": {
+    "slug": "panva/jose",
+    "url": "https://github.com/panva/jose",
+    "sha": "58bb92ae61193d83eb6cb7dc4a538b435d9eb822",
+    "ref": "main",
+    "name": "src"
+  },
+  "generated_at": "2026-12-31T14:13:23Z",
+  "tools": {
+    "bearer": "2.1.3",
+    "pqc-rules": "a714adde37af44d12173908eb8e320730a2a674b",
+    "bearer-rules": "v0.48.4",
+    "cbomkit-action": "edge@7dfc905c6145",
+    "cbomkit-theia": "1.1.2"
+  },
+  "scanners": [
+    {
+      "name": "bearer-pqc",
+      "status": "ok",
+      "duration_s": 5.3,
+      "detail": ""
+    },
+    {
+      "name": "bearer-weak",
+      "status": "ok",
+      "duration_s": 6.2,
+      "detail": ""
+    },
+    {
+      "name": "cbomkit",
+      "status": "skipped",
+      "duration_s": 0.0,
+      "detail": "no Java, Python or Go source"
+    },
+    {
+      "name": "theia",
+      "status": "ok",
+      "duration_s": 1.2,
+      "detail": ""
+    }
+  ],
+  "started_at": "2026-12-31T14:12:56Z",
+  "limits": {
+    "max_repo_mb": 500,
+    "max_findings": 20000,
+    "max_components": 5000
+  }
+}

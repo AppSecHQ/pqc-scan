@@ -1,0 +1,902 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:302d372d-ca10-5af4-b63a-f3517ce5b8dc",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-31T14:13:23Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "pqc-scan",
+          "version": "0.1.0"
+        },
+        {
+          "type": "application",
+          "name": "bearer",
+          "version": "2.1.3"
+        },
+        {
+          "type": "application",
+          "name": "bearer-rules",
+          "version": "v0.48.4"
+        },
+        {
+          "type": "application",
+          "name": "cbomkit-action",
+          "version": "edge@7dfc905c6145"
+        },
+        {
+          "type": "application",
+          "name": "cbomkit-theia",
+          "version": "1.1.2"
+        },
+        {
+          "type": "application",
+          "name": "pqc-rules",
+          "version": "a714adde37af44d12173908eb8e320730a2a674b"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "target",
+      "name": "panva/jose",
+      "version": "58bb92ae61193d83eb6cb7dc4a538b435d9eb822",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/panva/jose"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "pqcscan:risk-policy-version",
+        "value": "1"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/classical-jwt-algorithm-unspecified",
+      "name": "Classical JWT algorithm (unspecified)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/jwks/remote.ts",
+            "line": 469
+          },
+          {
+            "location": "src/jwks/remote.ts",
+            "line": 489
+          },
+          {
+            "location": "tap/jwks.ts",
+            "line": 134
+          },
+          {
+            "location": "test-d/api.ts",
+            "line": 146
+          },
+          {
+            "location": "test-d/api.ts",
+            "line": 147
+          },
+          {
+            "location": "test-d/api.ts",
+            "line": 202
+          },
+          {
+            "location": "test-d/api.ts",
+            "line": 216
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "bearer-pqc-rules"
+        },
+        {
+          "name": "pqcscan:pqc-rule",
+          "value": "javascript_pqc_jwt_algorithm"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Reported by pqc-rules: JWT algorithm."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/dsa",
+      "name": "DSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cookbook/jws.mjs",
+            "line": 56
+          },
+          {
+            "location": "cookbook/jws.mjs",
+            "line": 68
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "bearer-pqc-rules"
+        },
+        {
+          "name": "pqcscan:pqc-rule",
+          "value": "javascript_pqc_jwt_algorithm"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Reported by pqc-rules: JWT algorithm."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ec-secp256r1",
+      "name": "EC-secp256r1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-d/api.ts",
+            "line": 132
+          },
+          {
+            "location": "test-d/api.ts",
+            "line": 136
+          },
+          {
+            "location": "test-d/api.ts",
+            "line": 290
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "bearer-pqc-rules"
+        },
+        {
+          "name": "pqcscan:pqc-rule",
+          "value": "javascript_pqc_jwt_algorithm"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Reported by pqc-rules: JWT algorithm."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdh-es",
+      "name": "ECDH-ES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cookbook/jwe.mjs",
+            "line": 125
+          },
+          {
+            "location": "cookbook/jwe.mjs",
+            "line": 155
+          },
+          {
+            "location": "cookbook/jwe.mjs",
+            "line": 197
+          },
+          {
+            "location": "cookbook/jwe.mjs",
+            "line": 227
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "bearer-pqc-rules"
+        },
+        {
+          "name": "pqcscan:pqc-rule",
+          "value": "javascript_pqc_jwt_algorithm"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Reported by pqc-rules: JWT algorithm."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203), as a hybrid with a classical exchange during the transition"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-sha-256",
+      "name": "ECDSA-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tap/general.ts",
+            "line": 50
+          },
+          {
+            "location": "tap/jwks.ts",
+            "line": 233
+          },
+          {
+            "location": "test-d/api.ts",
+            "line": 109
+          },
+          {
+            "location": "test-d/api.ts",
+            "line": 132
+          },
+          {
+            "location": "test-d/api.ts",
+            "line": 136
+          },
+          {
+            "location": "test-d/api.ts",
+            "line": 290
+          },
+          {
+            "location": "test-d/api.ts",
+            "line": 291
+          },
+          {
+            "location": "test-d/api.ts",
+            "line": 292
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "bearer-pqc-rules"
+        },
+        {
+          "name": "pqcscan:pqc-rule",
+          "value": "javascript_pqc_jwt_algorithm"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Reported by pqc-rules: JWT algorithm."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-sha-512",
+      "name": "ECDSA-SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cookbook/jws.mjs",
+            "line": 145
+          },
+          {
+            "location": "cookbook/jws.mjs",
+            "line": 161
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "bearer-pqc-rules"
+        },
+        {
+          "name": "pqcscan:pqc-rule",
+          "value": "javascript_pqc_jwt_algorithm"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Reported by pqc-rules: JWT algorithm."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ed25519",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cookbook/jws.mjs",
+            "line": 56
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "bearer-pqc-rules"
+        },
+        {
+          "name": "pqcscan:pqc-rule",
+          "value": "javascript_pqc_jwt_algorithm"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Reported by pqc-rules: JWT algorithm."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cookbook/jwe.mjs",
+            "line": 8
+          },
+          {
+            "location": "tap/jwks.ts",
+            "line": 113
+          },
+          {
+            "location": "tap/jwks.ts",
+            "line": 127
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "bearer-pqc-rules"
+        },
+        {
+          "name": "pqcscan:pqc-rule",
+          "value": "javascript_pqc_jwt_algorithm"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Reported by pqc-rules: JWT algorithm."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/lib/key_management.ts",
+            "line": 317
+          },
+          {
+            "location": "src/lib/key_management.ts",
+            "line": 444
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "bearer-pqc-rules"
+        },
+        {
+          "name": "pqcscan:pqc-rule",
+          "value": "javascript_pqc_rsa_encryption"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Reported by pqc-rules: RSA encryption."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-oaep",
+      "name": "RSA-OAEP",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cookbook/jwe.mjs",
+            "line": 5
+          },
+          {
+            "location": "cookbook/jwe.mjs",
+            "line": 32
+          },
+          {
+            "location": "tap/general.ts",
+            "line": 26
+          },
+          {
+            "location": "test-d/api.ts",
+            "line": 120
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "bearer-pqc-rules"
+        },
+        {
+          "name": "pqcscan:pqc-rule",
+          "value": "javascript_pqc_jwt_algorithm"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Reported by pqc-rules: JWT algorithm."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+      "name": "RSA-PKCS1-1.5-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cookbook/jws.mjs",
+            "line": 5
+          },
+          {
+            "location": "cookbook/jws.mjs",
+            "line": 25
+          },
+          {
+            "location": "tap/jwks.ts",
+            "line": 83
+          },
+          {
+            "location": "tap/jwks.ts",
+            "line": 200
+          },
+          {
+            "location": "tap/jwks.ts",
+            "line": 205
+          },
+          {
+            "location": "tap/jwks.ts",
+            "line": 214
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "bearer-pqc-rules"
+        },
+        {
+          "name": "pqcscan:pqc-rule",
+          "value": "javascript_pqc_jwt_algorithm"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Reported by pqc-rules: JWT algorithm."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsassa-pss-sha-256",
+      "name": "RSASSA-PSS-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tap/jwks.ts",
+            "line": 154
+          },
+          {
+            "location": "tap/jwks.ts",
+            "line": 156
+          },
+          {
+            "location": "tap/jwks.ts",
+            "line": 165
+          },
+          {
+            "location": "tap/jwks.ts",
+            "line": 167
+          },
+          {
+            "location": "tap/jwks.ts",
+            "line": 176
+          },
+          {
+            "location": "tap/jwks.ts",
+            "line": 178
+          },
+          {
+            "location": "tap/jwks.ts",
+            "line": 188
+          },
+          {
+            "location": "tap/jwks.ts",
+            "line": 191
+          },
+          {
+            "location": "tap/jwks.ts",
+            "line": 228
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "bearer-pqc-rules"
+        },
+        {
+          "name": "pqcscan:pqc-rule",
+          "value": "javascript_pqc_jwt_algorithm"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Reported by pqc-rules: JWT algorithm."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsassa-pss-sha-384",
+      "name": "RSASSA-PSS-SHA-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cookbook/jws.mjs",
+            "line": 95
+          },
+          {
+            "location": "cookbook/jws.mjs",
+            "line": 115
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "bearer-pqc-rules"
+        },
+        {
+          "name": "pqcscan:pqc-rule",
+          "value": "javascript_pqc_jwt_algorithm"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Reported by pqc-rules: JWT algorithm."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/private-key",
+      "name": "private-key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "docs/key/import/functions/importPKCS8.md",
+            "line": 32
+          },
+          {
+            "location": "src/key/import.ts",
+            "line": 248
+          },
+          {
+            "location": "tap/fixtures.ts",
+            "line": 9
+          },
+          {
+            "location": "tap/fixtures.ts",
+            "line": 38
+          },
+          {
+            "location": "tap/fixtures.ts",
+            "line": 67
+          },
+          {
+            "location": "tap/fixtures.ts",
+            "line": 99
+          },
+          {
+            "location": "tap/fixtures.ts",
+            "line": 140
+          },
+          {
+            "location": "tap/fixtures.ts",
+            "line": 204
+          },
+          {
+            "location": "tap/fixtures.ts",
+            "line": 220
+          },
+          {
+            "location": "tap/fixtures.ts",
+            "line": 263
+          },
+          {
+            "location": "tap/fixtures.ts",
+            "line": 320
+          },
+          {
+            "location": "tap/pem.ts",
+            "line": 90
+          },
+          {
+            "location": "tap/pem.ts",
+            "line": 111
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "needs-review"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Private key file committed to the repository."
+        }
+      ]
+    }
+  ]
+}
