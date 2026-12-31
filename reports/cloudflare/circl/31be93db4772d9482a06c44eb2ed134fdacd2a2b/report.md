@@ -4,7 +4,7 @@
 |---|---|
 | Repository | [`cloudflare/circl`](https://github.com/cloudflare/circl) |
 | Commit | [`31be93db4772`](https://github.com/cloudflare/circl/tree/31be93db4772d9482a06c44eb2ed134fdacd2a2b) (`main`) |
-| Scanned | 2026-12-09 01:13:30 UTC |
+| Scanned | 2026-12-31 18:45:00 UTC |
 | Request | https://github.com/AppSecHQ/pqc-scan/issues/5 |
 | Tools | pqc-scan `0.1.0` · bearer `2.1.3` · bearer-rules `v0.48.4` · cbomkit-action `edge@7dfc905` · cbomkit-theia `1.1.2` · pqc-rules `a714adde37af` |
 
@@ -26,18 +26,26 @@
 | Risk class | Assets | Meaning |
 |---|---:|---|
 | Classically weak or deprecated | 2 | Broken or deprecated today, regardless of quantum computers. |
-| Quantum-vulnerable | 8 | Broken by a large quantum computer. NIST IR 8547 deprecates these after 2030 and disallows them after 2035. |
+| Quantum-vulnerable | 8 | Public-key cryptography that a large quantum computer breaks. NIST stops allowing it between now and the end of 2032, depending on the algorithm. |
 | Pre-standard post-quantum | 6 | An early version of a post-quantum algorithm, superseded by the final FIPS standards. |
 | No known issue | 14 | Considered adequate against classical and quantum attack at current parameter sizes. |
 
 An asset can fall into more than one class, for example a 1024-bit RSA key.
 
+| When NIST stops allowing it | Quantum-vulnerable assets | What this covers |
+|---|---:|---|
+| Disallowed after 2027 | 4 | Elliptic curves smaller than 384 bits, such as P-256 and Ed25519. Deprecated now, disallowed after 31 December 2027. |
+| Disallowed after 2032 | 4 | RSA of 2048 bits or more, P-384 and larger curves, safe-prime Diffie-Hellman of 2048 bits or more. Deprecated after 31 December 2028, disallowed after 31 December 2032. |
+
+Dates are from [NIST Cryptographic Algorithm Transitions, updated 30 December 2026](https://csrc.nist.gov/projects/crypto-transitions). They replace the 2030 and 2035 dates of NIST IR 8547, and apply to new signatures and new key establishment; verifying existing signatures stays permitted.
+
 ### What matters most
 
 1. 13 places establish or encrypt keys with quantum-vulnerable algorithms: key exchange (13). Traffic or data protected this way can be recorded today and decrypted once a quantum computer exists.
 2. 2 assets are classically weak or deprecated today: SIDH, SIKE.
-3. 4 places sign or verify with quantum-vulnerable algorithms: signature (4). Every verifier has to change before the signer does.
-4. 55 places use a pre-standard post-quantum algorithm; move to the final FIPS 203/204/205 versions.
+3. 4 assets use elliptic curves smaller than 384 bits, which NIST disallows for new use after 31 December 2027: X25519, Ed25519, ECDH, EC-secp256r1.
+4. 4 places sign or verify with quantum-vulnerable algorithms: signature (4). Every verifier has to change before the signer does.
+5. 55 places use a pre-standard post-quantum algorithm; move to the final FIPS 203/204/205 versions.
 
 ## Coverage
 
@@ -50,10 +58,10 @@ The PQC rules read **98.4%** of this repository's code; the source-level invento
 
 | Scanner | Result | Time |
 |---|---|---:|
-| Bearer CLI + pqc-rules (PQC findings) | completed | 11.4s |
-| Bearer CLI weak-cryptography rules (inventory input) | completed | 11.0s |
-| CBOMkit sonar-cryptography (source inventory: Java, Python, Go) | completed | 16.8s |
-| CBOMkit-theia (certificates, key files, configuration) | completed | 3.8s |
+| Bearer CLI + pqc-rules (PQC findings) | completed | 16.5s |
+| Bearer CLI weak-cryptography rules (inventory input) | completed | 16.1s |
+| CBOMkit sonar-cryptography (source inventory: Java, Python, Go) | completed | 25.0s |
+| CBOMkit-theia (certificates, key files, configuration) | completed | 5.0s |
 
 - Java is analysed from source without building the project, so calls whose types cannot be resolved may be missed.
 - Bearer skips files it recognises as tests. Certificates and key files are reported wherever they are, including test fixtures.
@@ -67,14 +75,14 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 |---|---|---|---|---|---|---:|
 | `SIDH` | key agreement |  | Classically weak or deprecated<br>Pre-standard post-quantum | The final parameter sets, ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) | bearer-pqc-rules | 29 |
 | `SIKE` | key encapsulation |  | Classically weak or deprecated<br>Pre-standard post-quantum | The final parameter sets, ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) | bearer-pqc-rules | 29 |
-| `EC-secp256r1` | public-key |  | Quantum-vulnerable | ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures | bearer-pqc-rules | 1 |
-| `EC-secp384r1` | public-key |  | Quantum-vulnerable | ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures | bearer-pqc-rules | 1 |
-| `EC-secp521r1` | public-key |  | Quantum-vulnerable | ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures | bearer-pqc-rules | 1 |
-| `ECDH` | key agreement | curve: `secp256r1` | Quantum-vulnerable | ML-KEM (FIPS 203), as a hybrid with a classical exchange during the transition | bearer-pqc-rules<br>cbomkit | 5 |
-| `Ed25519` | signature | curve: `Edwards25519` | Quantum-vulnerable | ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) | bearer-pqc-rules<br>cbomkit | 6 |
-| `Ed448` | signature |  | Quantum-vulnerable | ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) | bearer-pqc-rules | 4 |
-| `X25519` | key agreement |  | Quantum-vulnerable | ML-KEM (FIPS 203), as a hybrid with a classical exchange during the transition | bearer-pqc-rules | 9 |
-| `X448` | key agreement |  | Quantum-vulnerable | ML-KEM (FIPS 203), as a hybrid with a classical exchange during the transition | bearer-pqc-rules | 5 |
+| `EC-secp256r1` | public-key |  | Quantum-vulnerable (disallowed after 2027) | ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures | bearer-pqc-rules | 1 |
+| `EC-secp384r1` | public-key |  | Quantum-vulnerable (disallowed after 2032) | ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures | bearer-pqc-rules | 1 |
+| `EC-secp521r1` | public-key |  | Quantum-vulnerable (disallowed after 2032) | ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures | bearer-pqc-rules | 1 |
+| `ECDH` | key agreement | curve: `secp256r1` | Quantum-vulnerable (disallowed after 2027) | ML-KEM (FIPS 203), alone or as a hybrid with a classical exchange. NIST keeps allowing the hybrid after the classical part is disallowed | bearer-pqc-rules<br>cbomkit | 5 |
+| `Ed25519` | signature | curve: `Edwards25519` | Quantum-vulnerable (disallowed after 2027) | ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) | bearer-pqc-rules<br>cbomkit | 6 |
+| `Ed448` | signature |  | Quantum-vulnerable (disallowed after 2032) | ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) | bearer-pqc-rules | 4 |
+| `X25519` | key agreement |  | Quantum-vulnerable (disallowed after 2027) | ML-KEM (FIPS 203), alone or as a hybrid with a classical exchange. NIST keeps allowing the hybrid after the classical part is disallowed | bearer-pqc-rules | 9 |
+| `X448` | key agreement |  | Quantum-vulnerable (disallowed after 2032) | ML-KEM (FIPS 203), alone or as a hybrid with a classical exchange. NIST keeps allowing the hybrid after the classical part is disallowed | bearer-pqc-rules | 5 |
 | `Dilithium` | signature |  | Pre-standard post-quantum | The final parameter sets, ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) | bearer-pqc-rules | 3 |
 | `FrodoKEM` | key encapsulation |  | Pre-standard post-quantum | The final parameter sets, ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) | bearer-pqc-rules | 1 |
 | `Kyber` | key encapsulation |  | Pre-standard post-quantum | The final parameter sets, ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) | bearer-pqc-rules | 14 |
@@ -172,7 +180,8 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>EC-secp256r1</code> (public-key): 1 occurrence</summary>
 
-> Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035.
+> Breakable by a large quantum computer (Shor's algorithm).
+> Elliptic curve smaller than 384 bits. NIST has deprecated it and disallows it for new signatures and key establishment after 31 December 2027.
 > Reported by pqc-rules: Key exchange.
 
 - [`kem/schemes/schemes.go:36`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/kem/schemes/schemes.go#L36)
@@ -181,7 +190,8 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>EC-secp384r1</code> (public-key): 1 occurrence</summary>
 
-> Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035.
+> Breakable by a large quantum computer (Shor's algorithm).
+> Elliptic curve of 384 bits or more. NIST keeps it acceptable through 2028, deprecates it after 31 December 2028 and disallows it for new use after 31 December 2032.
 > Reported by pqc-rules: Key exchange.
 
 - [`kem/schemes/schemes.go:37`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/kem/schemes/schemes.go#L37)
@@ -190,7 +200,8 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>EC-secp521r1</code> (public-key): 1 occurrence</summary>
 
-> Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035.
+> Breakable by a large quantum computer (Shor's algorithm).
+> Elliptic curve of 384 bits or more. NIST keeps it acceptable through 2028, deprecates it after 31 December 2028 and disallows it for new use after 31 December 2032.
 > Reported by pqc-rules: Key exchange.
 
 - [`kem/schemes/schemes.go:38`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/kem/schemes/schemes.go#L38)
@@ -199,7 +210,8 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>ECDH</code> (key agreement): 5 occurrences</summary>
 
-> Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035.
+> Breakable by a large quantum computer (Shor's algorithm).
+> Elliptic curve smaller than 384 bits. NIST has deprecated it and disallows it for new signatures and key establishment after 31 December 2027.
 > Reported by pqc-rules: Key exchange.
 
 - [`hpke/algs.go:249`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/hpke/algs.go#L249)
@@ -212,7 +224,8 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>Ed25519</code> (signature): 6 occurrences</summary>
 
-> Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035.
+> Breakable by a large quantum computer (Shor's algorithm).
+> Elliptic curve smaller than 384 bits. NIST has deprecated it and disallows it for new signatures and key establishment after 31 December 2027.
 > Reported by pqc-rules: Signature.
 
 - [`sign/ed25519/ed25519.go:195`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/sign/ed25519/ed25519.go#L195)
@@ -226,7 +239,8 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>Ed448</code> (signature): 4 occurrences</summary>
 
-> Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035.
+> Breakable by a large quantum computer (Shor's algorithm).
+> Elliptic curve of 384 bits or more. NIST keeps it acceptable through 2028, deprecates it after 31 December 2028 and disallows it for new use after 31 December 2032.
 > Reported by pqc-rules: Key generation.
 > Reported by pqc-rules: Signature.
 
@@ -239,7 +253,8 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>X25519</code> (key agreement): 9 occurrences</summary>
 
-> Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035.
+> Breakable by a large quantum computer (Shor's algorithm).
+> Elliptic curve smaller than 384 bits that NIST's tables do not list. NIST gives an unlisted curve the status of its security strength, which here means deprecated now and disallowed after 31 December 2027. The US government statement of 30 December 2026 covers prime-field curves other than P-384 and P-521.
 > Reported by pqc-rules: Key exchange.
 > Reported by pqc-rules: Key generation.
 
@@ -257,7 +272,8 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>X448</code> (key agreement): 5 occurrences</summary>
 
-> Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035.
+> Breakable by a large quantum computer (Shor's algorithm).
+> Elliptic curve of 384 bits or more that NIST's tables do not list. NIST gives an unlisted curve the status of its security strength, which here means disallowed for new use after 31 December 2032.
 > Reported by pqc-rules: Key exchange.
 > Reported by pqc-rules: Key generation.
 
@@ -328,7 +344,7 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>AES</code> (block cipher): 3 occurrences</summary>
 
-> Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes).
+> Considered adequate against classical and quantum attack. NIST's transition tables keep it acceptable with no end date.
 
 - [`hpke/algs.go:181`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/hpke/algs.go#L181)
 - [`internal/nist/drbg.go:28`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/internal/nist/drbg.go#L28)
@@ -338,7 +354,7 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>AES-GCM</code> (authenticated encryption): 2 occurrences</summary>
 
-> Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes).
+> Considered adequate against classical and quantum attack. NIST's transition tables keep it acceptable with no end date.
 
 - [`ot/simot/simotlocal.go:22`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/ot/simot/simotlocal.go#L22)
 - [`ot/simot/simotlocal.go:45`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/ot/simot/simotlocal.go#L45)
@@ -347,7 +363,7 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>HKDF</code> (key derivation): 1 occurrence</summary>
 
-> Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes).
+> Considered adequate against classical and quantum attack. NIST's transition tables keep it acceptable with no end date.
 
 - [`blindsign/blindrsa/partiallyblindrsa/pbrsa.go:97`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/blindsign/blindrsa/partiallyblindrsa/pbrsa.go#L97)
 
@@ -355,7 +371,7 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>HKDF-SHA-256</code> (key derivation): 1 occurrence</summary>
 
-> Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes).
+> Considered adequate against classical and quantum attack. NIST's transition tables keep it acceptable with no end date.
 
 - [`sign/bls/bls.go:272`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/sign/bls/bls.go#L272)
 
@@ -363,7 +379,7 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>HMAC</code> (MAC): 1 occurrence</summary>
 
-> Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes).
+> Considered adequate against classical and quantum attack. NIST's transition tables keep it acceptable with no end date.
 
 - [`sign/slhdsa/params.go:113`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/sign/slhdsa/params.go#L113)
 
@@ -371,7 +387,7 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>NATIVEPRNG</code> (random generator): 12 occurrences</summary>
 
-> Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes).
+> Considered adequate against classical and quantum attack. NIST's transition tables keep it acceptable with no end date.
 
 - [`dh/sidh/internal/p434/core.go:281`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/dh/sidh/internal/p434/core.go#L281)
 - [`dh/sidh/internal/p503/core.go:281`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/dh/sidh/internal/p503/core.go#L281)
@@ -390,7 +406,7 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>SHA-256</code> (hash): 4 occurrences</summary>
 
-> Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes).
+> Considered adequate against classical and quantum attack. NIST's transition tables keep it acceptable with no end date.
 
 - [`sign/bls/bls.go:272`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/sign/bls/bls.go#L272)
 - [`sign/bls/bls.go:281`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/sign/bls/bls.go#L281)
@@ -401,7 +417,7 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>SHA-512</code> (hash): 9 occurrences</summary>
 
-> Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes).
+> Considered adequate against classical and quantum attack. NIST's transition tables keep it acceptable with no end date.
 
 - [`sign/ed25519/ed25519.go:195`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/sign/ed25519/ed25519.go#L195)
 - [`sign/ed25519/ed25519.go:217`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/sign/ed25519/ed25519.go#L217)
@@ -417,7 +433,7 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>SHA3-224</code> (hash): 1 occurrence</summary>
 
-> Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes).
+> Considered adequate against classical and quantum attack. NIST's transition tables keep it acceptable with no end date.
 
 - [`internal/sha3/hashes.go:41`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/internal/sha3/hashes.go#L41)
 
@@ -425,7 +441,7 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>SHA3-256</code> (hash): 23 occurrences</summary>
 
-> Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes).
+> Considered adequate against classical and quantum attack. NIST's transition tables keep it acceptable with no end date.
 
 - [`internal/sha3/hashes.go:49`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/internal/sha3/hashes.go#L49)
 - [`kem/kyber/kyber1024/kyber.go:75`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/kem/kyber/kyber1024/kyber.go#L75)
@@ -455,7 +471,7 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>SHA3-384</code> (hash): 1 occurrence</summary>
 
-> Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes).
+> Considered adequate against classical and quantum attack. NIST's transition tables keep it acceptable with no end date.
 
 - [`internal/sha3/hashes.go:57`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/internal/sha3/hashes.go#L57)
 
@@ -463,7 +479,7 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>SHA3-512</code> (hash): 16 occurrences</summary>
 
-> Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes).
+> Considered adequate against classical and quantum attack. NIST's transition tables keep it acceptable with no end date.
 
 - [`internal/sha3/hashes.go:65`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/internal/sha3/hashes.go#L65)
 - [`kem/kyber/kyber1024/kyber.go:134`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/kem/kyber/kyber1024/kyber.go#L134)
@@ -486,7 +502,7 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>SHAKE128</code> (extendable-output function): 14 occurrences</summary>
 
-> Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes).
+> Considered adequate against classical and quantum attack. NIST's transition tables keep it acceptable with no end date.
 
 - [`internal/sha3/shake.go:91`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/internal/sha3/shake.go#L91)
 - [`kem/frodo/frodo640shake/frodo.go:98`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/kem/frodo/frodo640shake/frodo.go#L98)
@@ -507,7 +523,7 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>SHAKE256</code> (extendable-output function): 81 occurrences</summary>
 
-> Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes).
+> Considered adequate against classical and quantum attack. NIST's transition tables keep it acceptable with no end date.
 
 - [`dh/sidh/sike.go:58`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/dh/sidh/sike.go#L58)
 - [`hpke/genericnoauthkem.go:23`](https://github.com/cloudflare/circl/blob/31be93db4772d9482a06c44eb2ed134fdacd2a2b/hpke/genericnoauthkem.go#L23)
@@ -565,14 +581,14 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 ## PQC findings
 
-Machine-readable copies are in `pqc.sarif` and `pqc-findings.json`.
+Machine-readable copies are in `pqc.sarif` and `pqc-findings.json`. The rules cite NIST IR 8547, whose dates NIST replaced on 30 December 2026; the dates that now apply to each algorithm are in the inventory above.
 
 ### Key exchange: 13 (high severity)
 
 Two sides agree on a secret key with Diffie-Hellman or an elliptic curve. **What to do:** Move to a hybrid exchange that adds ML-KEM.
 
 - Replacement: FIPS 203 (ML-KEM), hybrid per RFC 10024 / SP 800-227
-- NIST IR 8547: IR 8547 Table 4 · CNSA 2.0: ML-KEM-1024
+- Rule references: NIST IR 8547, IR 8547 Table 4 · CNSA 2.0: ML-KEM-1024
 - Also supports: OWASP Top 10 A04:2025 Cryptographic Failures (A02:2021); OWASP ASVS 5.0 (11.2.2, 11.6.2); PCI DSS 4.0.1 (12.3.3, 4.2.1); NIST SP 800-53 Rev. 5 (SC-8, SC-12, SC-13); ISO/IEC 27001:2022 A.8.24; NIST CSF 2.0 (PR.DS-02); NIS2 Implementing Regulation (EU) 2024/2690, Annex 9.2
 
 <details><summary>Locations</summary>
@@ -598,7 +614,7 @@ Two sides agree on a secret key with Diffie-Hellman or an elliptic curve. **What
 Data is signed or verified with RSA, DSA, ECDSA or EdDSA. **What to do:** Plan a move to ML-DSA together with whoever verifies the signature.
 
 - Replacement: FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA)
-- NIST IR 8547: IR 8547 Table 2 · CNSA 2.0: ML-DSA-87 (LMS/XMSS for firmware)
+- Rule references: NIST IR 8547, IR 8547 Table 2 · CNSA 2.0: ML-DSA-87 (LMS/XMSS for firmware)
 - Also supports: OWASP Top 10 A04:2025 Cryptographic Failures (A02:2021); OWASP ASVS 5.0 (11.2.2, 11.6.1); PCI DSS 4.0.1 (12.3.3); NIST SP 800-53 Rev. 5 (SC-13); ISO/IEC 27001:2022 A.8.24; NIST CSF 2.0 (ID.AM-08); NIS2 Implementing Regulation (EU) 2024/2690, Annex 9.2
 
 <details><summary>Locations</summary>
@@ -615,7 +631,7 @@ Data is signed or verified with RSA, DSA, ECDSA or EdDSA. **What to do:** Plan a
 A new RSA or elliptic-curve key pair is created. **What to do:** Record what the key is for; use ML-KEM or ML-DSA in new code.
 
 - Replacement: FIPS 203, FIPS 204, FIPS 205
-- NIST IR 8547: IR 8547 Tables 2 and 4 · CNSA 2.0: ML-KEM-1024, ML-DSA-87
+- Rule references: NIST IR 8547, IR 8547 Tables 2 and 4 · CNSA 2.0: ML-KEM-1024, ML-DSA-87
 - Also supports: OWASP Top 10 A04:2025 Cryptographic Failures (A02:2021); OWASP ASVS 5.0 (11.1.2, 11.2.2, 11.6.1); PCI DSS 4.0.1 (12.3.3, 3.7); NIST SP 800-53 Rev. 5 (SC-12, SC-13); ISO/IEC 27001:2022 A.8.24; NIST CSF 2.0 (ID.AM-08); NIS2 Implementing Regulation (EU) 2024/2690, Annex 9.2
 
 <details><summary>Locations</summary>
@@ -638,7 +654,7 @@ A new RSA or elliptic-curve key pair is created. **What to do:** Record what the
 An early version of a post-quantum algorithm (Kyber, Dilithium and others) is used. **What to do:** Move to the final version (ML-KEM, ML-DSA, SLH-DSA).
 
 - Replacement: FIPS 203, FIPS 204, FIPS 205 final parameter sets
-- NIST IR 8547: IR 8547 Tables 3 and 5 · CNSA 2.0: ML-KEM-1024, ML-DSA-87
+- Rule references: NIST IR 8547, IR 8547 Tables 3 and 5 · CNSA 2.0: ML-KEM-1024, ML-DSA-87
 - Also supports: OWASP Top 10 A04:2025 Cryptographic Failures (A02:2021); OWASP ASVS 5.0 (11.2.2, 11.6.1, 11.6.2); PCI DSS 4.0.1 (12.3.3); NIST SP 800-53 Rev. 5 (SC-13); ISO/IEC 27001:2022 A.8.24; NIST CSF 2.0 (ID.AM-08); NIS2 Implementing Regulation (EU) 2024/2690, Annex 9.2
 
 <details><summary>Locations</summary>
@@ -715,6 +731,6 @@ This is static analysis of source code at one commit. Nothing in the repository 
 - **PQC findings** come from [Bearer CLI](https://github.com/Bearer/bearer) running [Bearer/pqc-rules](https://github.com/Bearer/pqc-rules). The rules match algorithm names written in code. An algorithm chosen through configuration or a variable is not reported.
 - **Test and example code is left out of the findings.** Bearer skips directories named `test`, `tests`, `spec`, `__tests__`, `fixtures`, `examples`, `mocks` and `node_modules`. Cryptography there can still appear in the inventory, because the other scanners read those files.
 - **The inventory** merges [CBOMkit](https://github.com/cbomkit) sonar-cryptography (Java, Python, Go source), CBOMkit-theia (certificates, key files, OpenSSL and `java.security` configuration) and entries derived from Bearer rule matches. The "Found by" column says which.
-- **Risk classes** follow NIST IR 8547, FIPS 203/204/205 and SP 800-131A, applied by the versioned policy in `pqcscan/data/crypto-risk.yml`.
+- **Risk classes and dates** follow NIST's Cryptographic Algorithm Transitions tables of 30 December 2026 (which replace the dates in SP 800-131A and NIST IR 8547), the US government joint statement on post-quantum cryptography of the same day, and FIPS 203/204/205. They are applied by the versioned policy in `pqcscan/data/crypto-risk.yml`. A date is given only where the scan could see the curve, group or key size that decides it.
 
 Not visible to this scan: keys and settings inside HSMs, cloud KMS and certificate authorities; TLS terminated outside the code (load balancers, ingress, CDNs, service meshes); most configuration files; cryptography inside third-party dependencies and binaries; what a live connection actually negotiates.
