@@ -4,7 +4,7 @@
   "serialNumber": "urn:uuid:60e5136f-fbf0-5af9-bf70-5b00e305dd89",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-08T15:03:24Z",
+    "timestamp": "2026-12-31T18:47:25Z",
     "tools": {
       "components": [
         {
@@ -54,7 +54,7 @@
     "properties": [
       {
         "name": "pqcscan:risk-policy-version",
-        "value": "1"
+        "value": "2"
       }
     ]
   },
@@ -91,11 +91,19 @@
         },
         {
           "name": "pqcscan:risk-reason",
-          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+          "value": "Breakable by a large quantum computer (Shor's algorithm)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Elliptic curve smaller than 384 bits. NIST has deprecated it and disallows it for new signatures and key establishment after 31 December 2027."
         },
         {
           "name": "pqcscan:replacement",
           "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        },
+        {
+          "name": "pqcscan:transition",
+          "value": "disallowed-after-2027"
         }
       ]
     },
@@ -233,7 +241,7 @@
         },
         {
           "name": "pqcscan:risk-reason",
-          "value": "Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes)."
+          "value": "Considered adequate against classical and quantum attack. NIST's transition tables keep it acceptable with no end date."
         }
       ]
     },
@@ -356,7 +364,7 @@
         },
         {
           "name": "pqcscan:risk-reason",
-          "value": "Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes)."
+          "value": "Considered adequate against classical and quantum attack. NIST's transition tables keep it acceptable with no end date."
         }
       ]
     },
@@ -395,7 +403,7 @@
         },
         {
           "name": "pqcscan:risk-reason",
-          "value": "Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes)."
+          "value": "Considered adequate against classical and quantum attack. NIST's transition tables keep it acceptable with no end date."
         }
       ]
     }

@@ -4,7 +4,7 @@
 |---|---|
 | Repository | [`ollama/ollama`](https://github.com/ollama/ollama) |
 | Commit | [`07bf76bd3dc4`](https://github.com/ollama/ollama/tree/07bf76bd3dc4d6d28f7bbabeb1aa1391b42f0721) (`main`) |
-| Scanned | 2026-12-08 15:03:24 UTC |
+| Scanned | 2026-12-31 18:47:25 UTC |
 | Request | https://github.com/AppSecHQ/pqc-scan/issues/3 |
 | Tools | pqc-scan `0.1.0` · bearer `2.1.3` · bearer-rules `v0.48.4` · cbomkit-action `edge@7dfc905` · cbomkit-theia `1.1.2` · pqc-rules `a714adde37af` |
 
@@ -23,14 +23,21 @@
 | Risk class | Assets | Meaning |
 |---|---:|---|
 | Classically weak or deprecated | 1 | Broken or deprecated today, regardless of quantum computers. |
-| Quantum-vulnerable | 1 | Broken by a large quantum computer. NIST IR 8547 deprecates these after 2030 and disallows them after 2035. |
+| Quantum-vulnerable | 1 | Public-key cryptography that a large quantum computer breaks. NIST stops allowing it between now and the end of 2032, depending on the algorithm. |
 | No known issue | 3 | Considered adequate against classical and quantum attack at current parameter sizes. |
 
 An asset can fall into more than one class, for example a 1024-bit RSA key.
 
+| When NIST stops allowing it | Quantum-vulnerable assets | What this covers |
+|---|---:|---|
+| Disallowed after 2027 | 1 | Elliptic curves smaller than 384 bits, such as P-256 and Ed25519. Deprecated now, disallowed after 31 December 2027. |
+
+Dates are from [NIST Cryptographic Algorithm Transitions, updated 30 December 2026](https://csrc.nist.gov/projects/crypto-transitions). They replace the 2030 and 2035 dates of NIST IR 8547, and apply to new signatures and new key establishment; verifying existing signatures stays permitted.
+
 ### What matters most
 
 1. 1 asset is classically weak or deprecated today: MD5.
+2. 1 asset uses an elliptic curve smaller than 384 bits, which NIST disallows for new use after 31 December 2027: Ed25519.
 
 ## Coverage
 
@@ -49,10 +56,10 @@ The PQC rules read **81.2%** of this repository's code; the source-level invento
 
 | Scanner | Result | Time |
 |---|---|---:|
-| Bearer CLI + pqc-rules (PQC findings) | completed | 41.3s |
-| Bearer CLI weak-cryptography rules (inventory input) | completed | 42.3s |
-| CBOMkit sonar-cryptography (source inventory: Java, Python, Go) | completed | 13.8s |
-| CBOMkit-theia (certificates, key files, configuration) | completed | 5.9s |
+| Bearer CLI + pqc-rules (PQC findings) | completed | 66.7s |
+| Bearer CLI weak-cryptography rules (inventory input) | completed | 65.7s |
+| CBOMkit sonar-cryptography (source inventory: Java, Python, Go) | completed | 23.4s |
+| CBOMkit-theia (certificates, key files, configuration) | completed | 10.7s |
 
 - Java is analysed from source without building the project, so calls whose types cannot be resolved may be missed.
 - Bearer skips files it recognises as tests. Certificates and key files are reported wherever they are, including test fixtures.
@@ -65,7 +72,7 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 | Asset | Kind | Details | Risk | Recommended replacement | Found by | Uses |
 |---|---|---|---|---|---|---:|
 | `MD5` | hash | parameter set: `128` | Classically weak or deprecated | SHA-256 or stronger (SHA-2 or SHA-3) | bearer-rules<br>cbomkit | 13 |
-| `Ed25519` | signature | curve: `Edwards25519` | Quantum-vulnerable | ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) | cbomkit | 1 |
+| `Ed25519` | signature | curve: `Edwards25519` | Quantum-vulnerable (disallowed after 2027) | ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) | cbomkit | 1 |
 | `NATIVEPRNG` | random generator |  | No known issue |  | cbomkit | 1 |
 | `SHA-256` | hash | parameter set: `256` | No known issue |  | cbomkit | 22 |
 | `SHA-512` | hash | parameter set: `512` | No known issue |  | cbomkit | 1 |
@@ -95,7 +102,8 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>Ed25519</code> (signature): 1 occurrence</summary>
 
-> Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035.
+> Breakable by a large quantum computer (Shor's algorithm).
+> Elliptic curve smaller than 384 bits. NIST has deprecated it and disallows it for new signatures and key establishment after 31 December 2027.
 
 - [`cmd/cmd.go:2356`](https://github.com/ollama/ollama/blob/07bf76bd3dc4d6d28f7bbabeb1aa1391b42f0721/cmd/cmd.go#L2356)
 
@@ -103,7 +111,7 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>NATIVEPRNG</code> (random generator): 1 occurrence</summary>
 
-> Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes).
+> Considered adequate against classical and quantum attack. NIST's transition tables keep it acceptable with no end date.
 
 - [`cmd/cmd.go:2356`](https://github.com/ollama/ollama/blob/07bf76bd3dc4d6d28f7bbabeb1aa1391b42f0721/cmd/cmd.go#L2356)
 
@@ -111,7 +119,7 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>SHA-256</code> (hash): 22 occurrences</summary>
 
-> Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes).
+> Considered adequate against classical and quantum attack. NIST's transition tables keep it acceptable with no end date.
 
 - [`app/store/image.go:72`](https://github.com/ollama/ollama/blob/07bf76bd3dc4d6d28f7bbabeb1aa1391b42f0721/app/store/image.go#L72)
 - [`app/updater/updater.go:292`](https://github.com/ollama/ollama/blob/07bf76bd3dc4d6d28f7bbabeb1aa1391b42f0721/app/updater/updater.go#L292)
@@ -140,7 +148,7 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 <details><summary><code>SHA-512</code> (hash): 1 occurrence</summary>
 
-> Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes).
+> Considered adequate against classical and quantum attack. NIST's transition tables keep it acceptable with no end date.
 
 - [`cmd/cmd.go:2356`](https://github.com/ollama/ollama/blob/07bf76bd3dc4d6d28f7bbabeb1aa1391b42f0721/cmd/cmd.go#L2356)
 
@@ -148,14 +156,14 @@ The complete inventory, with every occurrence, is in `cbom.cdx.json` (CycloneDX 
 
 ## PQC findings
 
-Machine-readable copies are in `pqc.sarif` and `pqc-findings.json`.
+Machine-readable copies are in `pqc.sarif` and `pqc-findings.json`. The rules cite NIST IR 8547, whose dates NIST replaced on 30 December 2026; the dates that now apply to each algorithm are in the inventory above.
 
 ### Key generation: 1 (medium severity)
 
 A new RSA or elliptic-curve key pair is created. **What to do:** Record what the key is for; use ML-KEM or ML-DSA in new code.
 
 - Replacement: FIPS 203, FIPS 204, FIPS 205
-- NIST IR 8547: IR 8547 Tables 2 and 4 · CNSA 2.0: ML-KEM-1024, ML-DSA-87
+- Rule references: NIST IR 8547, IR 8547 Tables 2 and 4 · CNSA 2.0: ML-KEM-1024, ML-DSA-87
 - Also supports: OWASP Top 10 A04:2025 Cryptographic Failures (A02:2021); OWASP ASVS 5.0 (11.1.2, 11.2.2, 11.6.1); PCI DSS 4.0.1 (12.3.3, 3.7); NIST SP 800-53 Rev. 5 (SC-12, SC-13); ISO/IEC 27001:2022 A.8.24; NIST CSF 2.0 (ID.AM-08); NIS2 Implementing Regulation (EU) 2024/2690, Annex 9.2
 
 <details><summary>Locations</summary>
@@ -178,6 +186,6 @@ This is static analysis of source code at one commit. Nothing in the repository 
 - **PQC findings** come from [Bearer CLI](https://github.com/Bearer/bearer) running [Bearer/pqc-rules](https://github.com/Bearer/pqc-rules). The rules match algorithm names written in code. An algorithm chosen through configuration or a variable is not reported.
 - **Test and example code is left out of the findings.** Bearer skips directories named `test`, `tests`, `spec`, `__tests__`, `fixtures`, `examples`, `mocks` and `node_modules`. Cryptography there can still appear in the inventory, because the other scanners read those files.
 - **The inventory** merges [CBOMkit](https://github.com/cbomkit) sonar-cryptography (Java, Python, Go source), CBOMkit-theia (certificates, key files, OpenSSL and `java.security` configuration) and entries derived from Bearer rule matches. The "Found by" column says which.
-- **Risk classes** follow NIST IR 8547, FIPS 203/204/205 and SP 800-131A, applied by the versioned policy in `pqcscan/data/crypto-risk.yml`.
+- **Risk classes and dates** follow NIST's Cryptographic Algorithm Transitions tables of 30 December 2026 (which replace the dates in SP 800-131A and NIST IR 8547), the US government joint statement on post-quantum cryptography of the same day, and FIPS 203/204/205. They are applied by the versioned policy in `pqcscan/data/crypto-risk.yml`. A date is given only where the scan could see the curve, group or key size that decides it.
 
 Not visible to this scan: keys and settings inside HSMs, cloud KMS and certificate authorities; TLS terminated outside the code (load balancers, ingress, CDNs, service meshes); most configuration files; cryptography inside third-party dependencies and binaries; what a live connection actually negotiates.
