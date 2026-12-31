@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "publisher": "AppSecHQ/pqc-scan",
+  "branch": "reports",
+  "count": 6,
+  "reports": [
+    {
+      "repository": "rustls/rustls",
+      "repository_url": "https://github.com/rustls/rustls",
+      "sha": "29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9",
+      "scanned_at": "2026-12-31T14:13:59Z",
+      "pqc_findings": 0,
+      "pqc_findings_high": 0,
+      "crypto_assets": 79,
+      "path": "reports/rustls/rustls/29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9",
+      "report_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/rustls/rustls/29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9/report.md",
+      "cbom_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/rustls/rustls/29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9/cbom.cdx.json",
+      "summary_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/rustls/rustls/29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9/summary.json"
+    },
+    {
+      "repository": "paramiko/paramiko",
+      "repository_url": "https://github.com/paramiko/paramiko",
+      "sha": "e93073265bd7d3347ccf9f04fc1d37708edf5ea2",
+      "scanned_at": "2026-12-31T14:13:41Z",
+      "pqc_findings": 12,
+      "pqc_findings_high": 2,
+      "crypto_assets": 19,
+      "path": "reports/paramiko/paramiko/e93073265bd7d3347ccf9f04fc1d37708edf5ea2",
+      "report_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/paramiko/paramiko/e93073265bd7d3347ccf9f04fc1d37708edf5ea2/report.md",
+      "cbom_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/paramiko/paramiko/e93073265bd7d3347ccf9f04fc1d37708edf5ea2/cbom.cdx.json",
+      "summary_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/paramiko/paramiko/e93073265bd7d3347ccf9f04fc1d37708edf5ea2/summary.json"
+    },
+    {
+      "repository": "panva/jose",
+      "repository_url": "https://github.com/panva/jose",
+      "sha": "58bb92ae61193d83eb6cb7dc4a538b435d9eb822",
+      "scanned_at": "2026-12-31T14:13:23Z",
+      "pqc_findings": 49,
+      "pqc_findings_high": 2,
+      "crypto_assets": 14,
+      "path": "reports/panva/jose/58bb92ae61193d83eb6cb7dc4a538b435d9eb822",
+      "report_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/panva/jose/58bb92ae61193d83eb6cb7dc4a538b435d9eb822/report.md",
+      "cbom_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/panva/jose/58bb92ae61193d83eb6cb7dc4a538b435d9eb822/cbom.cdx.json",
+      "summary_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/panva/jose/58bb92ae61193d83eb6cb7dc4a538b435d9eb822/summary.json"
+    },
+    {
+      "repository": "AppSecHQ/pqc-scan",
+      "repository_url": "https://github.com/AppSecHQ/pqc-scan",
+      "sha": "29899a59b0df7cb112ec71ebafc21667c4a17783",
+      "scanned_at": "2026-12-09T12:15:30Z",
+      "pqc_findings": 0,
+      "pqc_findings_high": 0,
+      "crypto_assets": 16,
+      "path": "reports/AppSecHQ/pqc-scan/29899a59b0df7cb112ec71ebafc21667c4a17783",
+      "report_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/AppSecHQ/pqc-scan/29899a59b0df7cb112ec71ebafc21667c4a17783/report.md",
+      "cbom_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/AppSecHQ/pqc-scan/29899a59b0df7cb112ec71ebafc21667c4a17783/cbom.cdx.json",
+      "summary_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/AppSecHQ/pqc-scan/29899a59b0df7cb112ec71ebafc21667c4a17783/summary.json"
+    },
+    {
+      "repository": "cloudflare/circl",
+      "repository_url": "https://github.com/cloudflare/circl",
+      "sha": "31be93db4772d9482a06c44eb2ed134fdacd2a2b",
+      "scanned_at": "2026-12-09T01:13:30Z",
+      "pqc_findings": 82,
+      "pqc_findings_high": 13,
+      "crypto_assets": 28,
+      "path": "reports/cloudflare/circl/31be93db4772d9482a06c44eb2ed134fdacd2a2b",
+      "report_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/cloudflare/circl/31be93db4772d9482a06c44eb2ed134fdacd2a2b/report.md",
+      "cbom_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/cloudflare/circl/31be93db4772d9482a06c44eb2ed134fdacd2a2b/cbom.cdx.json",
+      "summary_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/cloudflare/circl/31be93db4772d9482a06c44eb2ed134fdacd2a2b/summary.json"
+    },
+    {
+      "repository": "ollama/ollama",
+      "repository_url": "https://github.com/ollama/ollama",
+      "sha": "07bf76bd3dc4d6d28f7bbabeb1aa1391b42f0721",
+      "scanned_at": "2026-12-08T15:03:24Z",
+      "pqc_findings": 1,
+      "pqc_findings_high": 0,
+      "crypto_assets": 5,
+      "path": "reports/ollama/ollama/07bf76bd3dc4d6d28f7bbabeb1aa1391b42f0721",
+      "report_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/ollama/ollama/07bf76bd3dc4d6d28f7bbabeb1aa1391b42f0721/report.md",
+      "cbom_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/ollama/ollama/07bf76bd3dc4d6d28f7bbabeb1aa1391b42f0721/cbom.cdx.json",
+      "summary_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/ollama/ollama/07bf76bd3dc4d6d28f7bbabeb1aa1391b42f0721/summary.json"
+    }
+  ]
+}
