@@ -5,6 +5,19 @@
   "count": 7,
   "reports": [
     {
+      "repository": "rustls/rustls",
+      "repository_url": "https://github.com/rustls/rustls",
+      "sha": "29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9",
+      "scanned_at": "2026-12-31T18:44:33Z",
+      "pqc_findings": 0,
+      "pqc_findings_high": 0,
+      "crypto_assets": 79,
+      "path": "reports/rustls/rustls/29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9",
+      "report_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/rustls/rustls/29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9/report.md",
+      "cbom_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/rustls/rustls/29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9/cbom.cdx.json",
+      "summary_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/rustls/rustls/29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9/summary.json"
+    },
+    {
       "repository": "paramiko/paramiko",
       "repository_url": "https://github.com/paramiko/paramiko",
       "sha": "e93073265bd7d3347ccf9f04fc1d37708edf5ea2",
@@ -42,19 +55,6 @@
       "report_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/bcgit/bc-java/dbd56aeacc73fd7162c74848b4bf635c12eb8019/report.md",
       "cbom_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/bcgit/bc-java/dbd56aeacc73fd7162c74848b4bf635c12eb8019/cbom.cdx.json",
       "summary_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/bcgit/bc-java/dbd56aeacc73fd7162c74848b4bf635c12eb8019/summary.json"
-    },
-    {
-      "repository": "rustls/rustls",
-      "repository_url": "https://github.com/rustls/rustls",
-      "sha": "29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9",
-      "scanned_at": "2026-12-31T14:13:59Z",
-      "pqc_findings": 0,
-      "pqc_findings_high": 0,
-      "crypto_assets": 79,
-      "path": "reports/rustls/rustls/29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9",
-      "report_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/rustls/rustls/29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9/report.md",
-      "cbom_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/rustls/rustls/29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9/cbom.cdx.json",
-      "summary_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/rustls/rustls/29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9/summary.json"
     },
     {
       "repository": "AppSecHQ/pqc-scan",

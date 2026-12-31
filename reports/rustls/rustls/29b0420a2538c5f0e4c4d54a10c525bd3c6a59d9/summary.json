@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pqcscan_version": "0.1.0",
-  "generated_at": "2026-12-31T14:13:59Z",
+  "generated_at": "2026-12-31T18:44:33Z",
   "target": {
     "slug": "rustls/rustls",
     "url": "https://github.com/rustls/rustls",
@@ -11,8 +11,9 @@
   },
   "links": {
     "issue": "https://github.com/AppSecHQ/pqc-scan/issues/6",
-    "run": "https://github.com/AppSecHQ/pqc-scan/actions/runs/52979473200",
-    "report": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/rustls/rustls/29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9"
+    "run": "https://github.com/AppSecHQ/pqc-scan/actions/runs/53019104973",
+    "report": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/rustls/rustls/29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9",
+    "index": "https://github.com/AppSecHQ/pqc-scan/tree/reports#readme"
   },
   "tools": {
     "bearer": "2.1.3",
@@ -25,25 +26,25 @@
     {
       "name": "bearer-pqc",
       "status": "ok",
-      "duration_s": 7.2,
+      "duration_s": 5.7,
       "detail": ""
     },
     {
       "name": "bearer-weak",
       "status": "ok",
-      "duration_s": 7.8,
+      "duration_s": 5.4,
       "detail": ""
     },
     {
       "name": "cbomkit",
       "status": "ok",
-      "duration_s": 2.0,
+      "duration_s": 1.5,
       "detail": ""
     },
     {
       "name": "theia",
       "status": "ok",
-      "duration_s": 2.6,
+      "duration_s": 2.2,
       "detail": ""
     }
   ],
@@ -91,7 +92,14 @@
       "needs-review": 18,
       "no-known-issue": 3
     },
-    "risk_policy_version": 1,
+    "by_transition": {
+      "disallowed-now": 33,
+      "disallowed-after-2027": 1,
+      "disallowed-after-2032": 12,
+      "undetermined": 29
+    },
+    "transition_source": "NIST Cryptographic Algorithm Transitions, updated 30 December 2026",
+    "risk_policy_version": 2,
     "merge": {
       "tool_components": {
         "theia": 891
@@ -111,6 +119,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 54,
         "detectors": [
           "cbomkit-theia"
@@ -125,6 +134,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 2,
         "detectors": [
           "cbomkit-theia"
@@ -138,6 +148,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 14,
         "detectors": [
           "cbomkit-theia"
@@ -151,6 +162,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 21,
         "detectors": [
           "cbomkit-theia"
@@ -164,6 +176,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 12,
         "detectors": [
           "cbomkit-theia"
@@ -177,6 +190,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-after-2032",
         "occurrences": 32,
         "detectors": [
           "cbomkit-theia"
@@ -190,6 +204,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-after-2032",
         "occurrences": 58,
         "detectors": [
           "cbomkit-theia"
@@ -204,6 +219,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -218,6 +234,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 33,
         "detectors": [
           "cbomkit-theia"
@@ -232,6 +249,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 12,
         "detectors": [
           "cbomkit-theia"
@@ -246,6 +264,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 12,
         "detectors": [
           "cbomkit-theia"
@@ -259,6 +278,7 @@
         "risk": [
           "weak"
         ],
+        "transition": null,
         "occurrences": 3,
         "detectors": [
           "cbomkit-theia"
@@ -272,6 +292,7 @@
         "risk": [
           "no-known-issue"
         ],
+        "transition": null,
         "occurrences": 47,
         "detectors": [
           "cbomkit-theia"
@@ -285,6 +306,7 @@
         "risk": [
           "no-known-issue"
         ],
+        "transition": null,
         "occurrences": 33,
         "detectors": [
           "cbomkit-theia"
@@ -298,6 +320,7 @@
         "risk": [
           "no-known-issue"
         ],
+        "transition": null,
         "occurrences": 24,
         "detectors": [
           "cbomkit-theia"
@@ -311,6 +334,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 54,
         "detectors": [
           "cbomkit-theia"
@@ -325,6 +349,7 @@
           "quantum-vulnerable",
           "needs-review"
         ],
+        "transition": "undetermined",
         "occurrences": 14,
         "detectors": [
           "cbomkit-theia"
@@ -339,6 +364,7 @@
           "quantum-vulnerable",
           "needs-review"
         ],
+        "transition": "disallowed-after-2027",
         "occurrences": 4,
         "detectors": [
           "cbomkit-theia"
@@ -352,6 +378,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-after-2032",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -367,6 +394,7 @@
           "quantum-vulnerable",
           "needs-review"
         ],
+        "transition": "disallowed-now",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -380,6 +408,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-after-2032",
         "occurrences": 15,
         "detectors": [
           "cbomkit-theia"
@@ -393,6 +422,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-after-2032",
         "occurrences": 14,
         "detectors": [
           "cbomkit-theia"
@@ -407,6 +437,7 @@
           "quantum-vulnerable",
           "needs-review"
         ],
+        "transition": "disallowed-after-2032",
         "occurrences": 6,
         "detectors": [
           "cbomkit-theia"
@@ -420,7 +451,8 @@
         "risk": [
           "quantum-vulnerable"
         ],
-        "occurrences": 6,
+        "transition": "disallowed-after-2032",
+        "occurrences": 8,
         "detectors": [
           "cbomkit-theia"
         ]
@@ -433,7 +465,8 @@
         "risk": [
           "quantum-vulnerable"
         ],
-        "occurrences": 8,
+        "transition": "disallowed-after-2032",
+        "occurrences": 6,
         "detectors": [
           "cbomkit-theia"
         ]
@@ -447,6 +480,7 @@
           "quantum-vulnerable",
           "needs-review"
         ],
+        "transition": "disallowed-after-2032",
         "occurrences": 4,
         "detectors": [
           "cbomkit-theia"
@@ -460,7 +494,8 @@
         "risk": [
           "quantum-vulnerable"
         ],
-        "occurrences": 8,
+        "transition": "disallowed-after-2032",
+        "occurrences": 7,
         "detectors": [
           "cbomkit-theia"
         ]
@@ -473,7 +508,8 @@
         "risk": [
           "quantum-vulnerable"
         ],
-        "occurrences": 7,
+        "transition": "disallowed-after-2032",
+        "occurrences": 8,
         "detectors": [
           "cbomkit-theia"
         ]
@@ -487,6 +523,7 @@
           "quantum-vulnerable",
           "needs-review"
         ],
+        "transition": "disallowed-after-2032",
         "occurrences": 4,
         "detectors": [
           "cbomkit-theia"
@@ -502,6 +539,7 @@
           "quantum-vulnerable",
           "needs-review"
         ],
+        "transition": "disallowed-now",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -517,6 +555,7 @@
           "quantum-vulnerable",
           "needs-review"
         ],
+        "transition": "disallowed-now",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -532,6 +571,7 @@
           "quantum-vulnerable",
           "needs-review"
         ],
+        "transition": "disallowed-now",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -546,6 +586,7 @@
           "quantum-vulnerable",
           "needs-review"
         ],
+        "transition": "undetermined",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -560,6 +601,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -574,6 +616,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -588,6 +631,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 2,
         "detectors": [
           "cbomkit-theia"
@@ -602,6 +646,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -616,6 +661,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 3,
         "detectors": [
           "cbomkit-theia"
@@ -629,6 +675,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -643,6 +690,7 @@
           "quantum-vulnerable",
           "needs-review"
         ],
+        "transition": "undetermined",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -657,6 +705,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -671,6 +720,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -685,6 +735,7 @@
           "quantum-vulnerable",
           "needs-review"
         ],
+        "transition": "undetermined",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -698,6 +749,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 3,
         "detectors": [
           "cbomkit-theia"
@@ -711,6 +763,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 3,
         "detectors": [
           "cbomkit-theia"
@@ -724,6 +777,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 3,
         "detectors": [
           "cbomkit-theia"
@@ -738,6 +792,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 3,
         "detectors": [
           "cbomkit-theia"
@@ -752,6 +807,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 3,
         "detectors": [
           "cbomkit-theia"
@@ -766,6 +822,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 3,
         "detectors": [
           "cbomkit-theia"
@@ -779,6 +836,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 6,
         "detectors": [
           "cbomkit-theia"
@@ -792,6 +850,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 6,
         "detectors": [
           "cbomkit-theia"
@@ -805,6 +864,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 6,
         "detectors": [
           "cbomkit-theia"
@@ -818,6 +878,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 6,
         "detectors": [
           "cbomkit-theia"
@@ -831,6 +892,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 6,
         "detectors": [
           "cbomkit-theia"
@@ -844,6 +906,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 6,
         "detectors": [
           "cbomkit-theia"
@@ -858,6 +921,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 6,
         "detectors": [
           "cbomkit-theia"
@@ -872,6 +936,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 6,
         "detectors": [
           "cbomkit-theia"
@@ -886,6 +951,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 6,
         "detectors": [
           "cbomkit-theia"
@@ -900,6 +966,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 6,
         "detectors": [
           "cbomkit-theia"
@@ -914,6 +981,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 6,
         "detectors": [
           "cbomkit-theia"
@@ -928,6 +996,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 6,
         "detectors": [
           "cbomkit-theia"
@@ -942,6 +1011,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -956,6 +1026,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -971,6 +1042,7 @@
           "quantum-vulnerable",
           "needs-review"
         ],
+        "transition": "disallowed-now",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -984,6 +1056,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -997,6 +1070,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 2,
         "detectors": [
           "cbomkit-theia"
@@ -1011,6 +1085,7 @@
           "quantum-vulnerable",
           "needs-review"
         ],
+        "transition": "undetermined",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -1025,6 +1100,7 @@
           "quantum-vulnerable",
           "needs-review"
         ],
+        "transition": "undetermined",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -1038,6 +1114,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 3,
         "detectors": [
           "cbomkit-theia"
@@ -1051,6 +1128,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 3,
         "detectors": [
           "cbomkit-theia"
@@ -1064,6 +1142,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 3,
         "detectors": [
           "cbomkit-theia"
@@ -1078,6 +1157,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 3,
         "detectors": [
           "cbomkit-theia"
@@ -1092,6 +1172,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 3,
         "detectors": [
           "cbomkit-theia"
@@ -1106,6 +1187,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 3,
         "detectors": [
           "cbomkit-theia"
@@ -1119,6 +1201,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -1133,6 +1216,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -1148,6 +1232,7 @@
           "quantum-vulnerable",
           "needs-review"
         ],
+        "transition": "disallowed-now",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -1162,6 +1247,7 @@
           "quantum-vulnerable",
           "needs-review"
         ],
+        "transition": "undetermined",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -1177,6 +1263,7 @@
           "quantum-vulnerable",
           "needs-review"
         ],
+        "transition": "disallowed-now",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -1186,6 +1273,7 @@
   },
   "highlights": [
     "35 assets are classically weak or deprecated today: RSA-PKCS1-1.5-SHA-256, RSA-PKCS1-1.5-SHA-384, RSA-PKCS1-1.5-SHA-512, ponytown RSA 2048 CA, ponytown RSA 2048 level 2 intermediate, ponytown RSA 3072 CA and 22 more.",
+    "1 asset uses an elliptic curve smaller than 384 bits, which NIST disallows for new use after 31 December 2027: Ed25519.",
     "33 private key files are committed to the repository. Check whether any is used outside tests.",
     "Only 0.1% of the code is in a language the PQC rules read. A short findings list here does not mean the repository is free of quantum-vulnerable cryptography."
   ]
