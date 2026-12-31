@@ -337,8 +337,12 @@ def test_malformed_triage_records_are_refused(record):
     [
         (comment_event(labels=("scan-request", "scanning")), "already running"),
         (comment_event(labels=("scan-request", "scan-completed"), state="closed"), "not waiting for approval"),
-        (comment_event(labels=("scan-request", "scan-rejected")), "not waiting for approval"),
-        (comment_event("/rescan"), "no finished or failed scan"),
+        (comment_event("/rescan"), "Use `/approve` to start the first one"),
+        # A request triage refused (or never accepted) is told how to run triage again, by either command.
+        (comment_event(labels=("scan-request", "scan-rejected")), "To run triage again"),
+        (comment_event(labels=("scan-request",)), "To run triage again"),
+        (comment_event("/rescan", labels=("scan-request",)), "To run triage again"),
+        (comment_event("/rescan", labels=("scan-request", "scan-rejected")), "To run triage again"),
     ],
 )
 def test_commands_in_the_wrong_state_are_refused(event, message):

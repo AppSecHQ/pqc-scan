@@ -331,6 +331,13 @@ def latest_triage(comments: list[dict]) -> tuple[dict, datetime] | None:
     return None
 
 
+_NOT_TRIAGED = (
+    "Triage has not accepted this request, so there is nothing to approve or repeat yet. To run triage again, "
+    "edit the issue (any change will do) or close and reopen it. When the new triage comment shows the "
+    "repository and commit, a repository admin can `/approve`."
+)
+
+
 def authorize(gh: GitHub, repo: str, event: dict, limits: Limits = LIMITS) -> Decision:
     issue, comment = event.get("issue") or {}, event.get("comment") or {}
     command = parse_command(comment.get("body") or "")
@@ -368,10 +375,17 @@ def authorize(gh: GitHub, repo: str, event: dict, limits: Limits = LIMITS) -> De
 
     if L_SCANNING in labels:
         return Decision("none", comment="A scan of this request is already running.")
-    if verb == "approve" and (issue.get("state") != "open" or L_AWAITING not in labels):
-        return Decision("none", comment="This request is not waiting for approval. Use `/rescan` to repeat a finished or failed scan.")
-    if verb == "rescan" and not labels & {L_COMPLETED, L_FAILED}:
-        return Decision("none", comment="There is no finished or failed scan to repeat. Use `/approve` to start the first one.")
+    # Each refusal names the step that does work from here, so the two commands never point at each other.
+    scanned = bool(labels & {L_COMPLETED, L_FAILED})
+    awaiting = issue.get("state") == "open" and L_AWAITING in labels
+    if verb == "approve" and not awaiting:
+        if scanned:
+            return Decision("none", comment="This request is not waiting for approval. Use `/rescan` to repeat a finished or failed scan.")
+        return Decision("none", comment=_NOT_TRIAGED)
+    if verb == "rescan" and not scanned:
+        if awaiting:
+            return Decision("none", comment="There is no finished or failed scan to repeat. Use `/approve` to start the first one.")
+        return Decision("none", comment=_NOT_TRIAGED)
 
     found = latest_triage(gh.paginate(f"/repos/{repo}/issues/{issue['number']}/comments"))
     if found is None:

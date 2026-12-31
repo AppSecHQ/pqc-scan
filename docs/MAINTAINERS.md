@@ -30,6 +30,8 @@ No secrets or personal access tokens are needed.
 3. If the requester edits the issue after triage, wait for the new triage comment before approving. The pipeline
    refuses an approval that predates an edit.
 4. If a scan fails, the bot says so and links the run. Comment `/rescan` to try again.
+   If triage refused a request and the reason no longer applies, run triage again by editing the issue (any
+   change) or closing and reopening it. `/approve` works only after a triage comment that accepts the request.
 5. The files of the scanned commit may come to 500 MB at most. To allow more for one scan, add `max-mb=N` to the
    command: `/approve max-mb=1500` or `/rescan max-mb=1500`. N is in megabytes and may be at most 2000. The
    triage comment shows GitHub's size for the repository, which includes history and is usually much larger
