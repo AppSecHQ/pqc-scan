@@ -165,7 +165,8 @@ jobs:
           python -m pqcscan.cli "${args[@]}" \
             --issue-url "$base/issues/$ISSUE" \
             --run-url "$base/actions/runs/$GITHUB_RUN_ID" \
-            --report-url "$base/blob/reports/reports/$SLUG/$SHA"
+            --report-url "$base/blob/reports/reports/$SLUG/$SHA" \
+            --index-url "$base/tree/reports#readme"
 
       - name: Upload report
         if: steps.build.outcome == 'success'

@@ -76,7 +76,8 @@ def cmd_report(args) -> int:
     from .report import build_report
 
     slug, sha, ref = _validated_target(args)
-    links = {k: v for k, v in (("issue", args.issue_url), ("run", args.run_url), ("report", args.report_url)) if v}
+    pairs = (("issue", args.issue_url), ("run", args.run_url), ("report", args.report_url), ("index", args.index_url))
+    links = {k: v for k, v in pairs if v}
     limits = dataclasses.replace(LIMITS, max_repo_mb=args.max_mb)
     summary = build_report(Path(args.raw), Path(args.out), slug, sha, ref, links, limits=limits)
     _print_summary(summary, Path(args.out))
@@ -174,6 +175,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--issue-url", type=_url)
     p.add_argument("--run-url", type=_url)
     p.add_argument("--report-url", type=_url)
+    p.add_argument("--index-url", type=_url, help="page listing every completed scan, linked from the issue comment")
     p.add_argument("--max-mb", type=_max_mb, default=LIMITS.max_repo_mb, help="size limit the scan ran with, recorded in scan-meta.json")
     _add_target_args(p)
     p.set_defaults(func=cmd_report)

@@ -1,5 +1,7 @@
 # pqc-scan
 
+[![Repositories scanned](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FAppSecHQ%2Fpqc-scan%2Freports%2Findex.json&query=%24.count&label=repositories%20scanned&color=blue)](https://github.com/AppSecHQ/pqc-scan/tree/reports#readme)
+
 Find the cryptography in a codebase that a quantum computer will break, and get an inventory of all the
 cryptography it uses.
 

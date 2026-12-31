@@ -296,6 +296,9 @@ def comment_md(summary: dict, findings: list[Finding], limits: Limits = LIMITS) 
         ]
     if links.get("run"):
         lines.append(f"- [Workflow run]({links['run']}) with the same files as a downloadable artifact")
+    if links.get("index"):
+        # Finished requests are closed, so each one points at the list of all the others.
+        lines.append(f"- [All completed scans]({links['index']}): every repository scanned so far, with its latest report")
     lines += ["", f"<sub>{DISCLAIMER}</sub>", ""]
     text = "\n".join(lines)
     if len(text) > limits.max_comment_chars:

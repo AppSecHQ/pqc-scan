@@ -22,7 +22,11 @@ def load(out, name):
 def test_sample_app_report(tmp_path):
     """The recorded scanner output for tests/fixtures/sample-app, through the whole report stage."""
     out = tmp_path / "report"
-    links = {"report": f"https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/o/r/{SHA}", "run": "https://github.com/AppSecHQ/pqc-scan/actions/runs/1"}
+    links = {
+        "report": f"https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/o/r/{SHA}",
+        "run": "https://github.com/AppSecHQ/pqc-scan/actions/runs/1",
+        "index": "https://github.com/AppSecHQ/pqc-scan/tree/reports#readme",
+    }
     summary = build_report(SAMPLE_RAW, out, slug="o/r", sha=SHA, links=links, now=NOW)
 
     assert {p.name for p in out.iterdir()} == FILES
@@ -59,7 +63,11 @@ def test_sample_app_report(tmp_path):
     assert "Test and example code is left out of the findings" in report
     assert "| Disallowed after 2027 | 2 |" in report and "Quantum-vulnerable (disallowed after 2027)" in report
     assert "after 2030" not in report and "after 2035" not in report  # the dates NIST replaced on 30 December 2026
-    assert "| Disallowed after 2027 | 2 |" in (out / "comment.md").read_text()
+    comment = (out / "comment.md").read_text()
+    assert "| Disallowed after 2027 | 2 |" in comment
+    # A closed request still leads to every other completed scan.
+    assert "- [All completed scans](https://github.com/AppSecHQ/pqc-scan/tree/reports#readme)" in comment
+    assert "All completed scans" not in report
     assert f"https://github.com/o/r/blob/{SHA}/go/main.go#L15" in report
     assert "| Rust |" in report and "**not covered**" in report
 
