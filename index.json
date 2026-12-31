@@ -5,6 +5,19 @@
   "count": 7,
   "reports": [
     {
+      "repository": "AppSecHQ/pqc-scan",
+      "repository_url": "https://github.com/AppSecHQ/pqc-scan",
+      "sha": "29899a59b0df7cb112ec71ebafc21667c4a17783",
+      "scanned_at": "2026-12-31T18:45:16Z",
+      "pqc_findings": 0,
+      "pqc_findings_high": 0,
+      "crypto_assets": 16,
+      "path": "reports/AppSecHQ/pqc-scan/29899a59b0df7cb112ec71ebafc21667c4a17783",
+      "report_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/AppSecHQ/pqc-scan/29899a59b0df7cb112ec71ebafc21667c4a17783/report.md",
+      "cbom_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/AppSecHQ/pqc-scan/29899a59b0df7cb112ec71ebafc21667c4a17783/cbom.cdx.json",
+      "summary_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/AppSecHQ/pqc-scan/29899a59b0df7cb112ec71ebafc21667c4a17783/summary.json"
+    },
+    {
       "repository": "cloudflare/circl",
       "repository_url": "https://github.com/cloudflare/circl",
       "sha": "31be93db4772d9482a06c44eb2ed134fdacd2a2b",
@@ -68,19 +81,6 @@
       "report_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/bcgit/bc-java/dbd56aeacc73fd7162c74848b4bf635c12eb8019/report.md",
       "cbom_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/bcgit/bc-java/dbd56aeacc73fd7162c74848b4bf635c12eb8019/cbom.cdx.json",
       "summary_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/bcgit/bc-java/dbd56aeacc73fd7162c74848b4bf635c12eb8019/summary.json"
-    },
-    {
-      "repository": "AppSecHQ/pqc-scan",
-      "repository_url": "https://github.com/AppSecHQ/pqc-scan",
-      "sha": "29899a59b0df7cb112ec71ebafc21667c4a17783",
-      "scanned_at": "2026-12-09T12:15:30Z",
-      "pqc_findings": 0,
-      "pqc_findings_high": 0,
-      "crypto_assets": 16,
-      "path": "reports/AppSecHQ/pqc-scan/29899a59b0df7cb112ec71ebafc21667c4a17783",
-      "report_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/AppSecHQ/pqc-scan/29899a59b0df7cb112ec71ebafc21667c4a17783/report.md",
-      "cbom_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/AppSecHQ/pqc-scan/29899a59b0df7cb112ec71ebafc21667c4a17783/cbom.cdx.json",
-      "summary_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/AppSecHQ/pqc-scan/29899a59b0df7cb112ec71ebafc21667c4a17783/summary.json"
     },
     {
       "repository": "ollama/ollama",
