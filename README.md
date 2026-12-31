@@ -2,10 +2,11 @@
 
 This branch holds the reports published by [pqc-scan](https://github.com/AppSecHQ/pqc-scan#readme), which scans public repositories for quantum-vulnerable cryptography and writes a Cryptography Bill of Materials (CBOM) for each. To have a repository scanned, [request a scan](https://github.com/AppSecHQ/pqc-scan/issues/new?template=scan-request.yml).
 
-**6 repositories scanned.** Each row is the latest scan of one repository, newest first.
+**7 repositories scanned.** Each row is the latest scan of one repository, newest first.
 
 | Repository | Commit | Scanned | PQC findings | Cryptographic assets | Report | CBOM |
 |---|---|---|---:|---:|---|---|
+| [`bcgit/bc-java`](https://github.com/bcgit/bc-java) | [`dbd56aeacc73`](https://github.com/bcgit/bc-java/tree/dbd56aeacc73fd7162c74848b4bf635c12eb8019) | 2026-12-31 | 1085 (64 high) | 459 | [report.md](https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/bcgit/bc-java/dbd56aeacc73fd7162c74848b4bf635c12eb8019/report.md) | [cbom.cdx.json](https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/bcgit/bc-java/dbd56aeacc73fd7162c74848b4bf635c12eb8019/cbom.cdx.json) |
 | [`rustls/rustls`](https://github.com/rustls/rustls) | [`29b0420a2538`](https://github.com/rustls/rustls/tree/29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9) | 2026-12-31 | 0 | 79 | [report.md](https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/rustls/rustls/29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9/report.md) | [cbom.cdx.json](https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/rustls/rustls/29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9/cbom.cdx.json) |
 | [`paramiko/paramiko`](https://github.com/paramiko/paramiko) | [`e93073265bd7`](https://github.com/paramiko/paramiko/tree/e93073265bd7d3347ccf9f04fc1d37708edf5ea2) | 2026-12-31 | 12 (2 high) | 19 | [report.md](https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/paramiko/paramiko/e93073265bd7d3347ccf9f04fc1d37708edf5ea2/report.md) | [cbom.cdx.json](https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/paramiko/paramiko/e93073265bd7d3347ccf9f04fc1d37708edf5ea2/cbom.cdx.json) |
 | [`panva/jose`](https://github.com/panva/jose) | [`58bb92ae6119`](https://github.com/panva/jose/tree/58bb92ae61193d83eb6cb7dc4a538b435d9eb822) | 2026-12-31 | 49 (2 high) | 14 | [report.md](https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/panva/jose/58bb92ae61193d83eb6cb7dc4a538b435d9eb822/report.md) | [cbom.cdx.json](https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/panva/jose/58bb92ae61193d83eb6cb7dc4a538b435d9eb822/cbom.cdx.json) |

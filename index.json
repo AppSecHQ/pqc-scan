@@ -2,8 +2,21 @@
   "schema_version": 1,
   "publisher": "AppSecHQ/pqc-scan",
   "branch": "reports",
-  "count": 6,
+  "count": 7,
   "reports": [
+    {
+      "repository": "bcgit/bc-java",
+      "repository_url": "https://github.com/bcgit/bc-java",
+      "sha": "dbd56aeacc73fd7162c74848b4bf635c12eb8019",
+      "scanned_at": "2026-12-31T15:04:35Z",
+      "pqc_findings": 1085,
+      "pqc_findings_high": 64,
+      "crypto_assets": 459,
+      "path": "reports/bcgit/bc-java/dbd56aeacc73fd7162c74848b4bf635c12eb8019",
+      "report_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/bcgit/bc-java/dbd56aeacc73fd7162c74848b4bf635c12eb8019/report.md",
+      "cbom_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/bcgit/bc-java/dbd56aeacc73fd7162c74848b4bf635c12eb8019/cbom.cdx.json",
+      "summary_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/bcgit/bc-java/dbd56aeacc73fd7162c74848b4bf635c12eb8019/summary.json"
+    },
     {
       "repository": "rustls/rustls",
       "repository_url": "https://github.com/rustls/rustls",
