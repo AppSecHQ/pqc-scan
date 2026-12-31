@@ -5,6 +5,19 @@
   "count": 7,
   "reports": [
     {
+      "repository": "paramiko/paramiko",
+      "repository_url": "https://github.com/paramiko/paramiko",
+      "sha": "e93073265bd7d3347ccf9f04fc1d37708edf5ea2",
+      "scanned_at": "2026-12-31T18:44:04Z",
+      "pqc_findings": 12,
+      "pqc_findings_high": 2,
+      "crypto_assets": 19,
+      "path": "reports/paramiko/paramiko/e93073265bd7d3347ccf9f04fc1d37708edf5ea2",
+      "report_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/paramiko/paramiko/e93073265bd7d3347ccf9f04fc1d37708edf5ea2/report.md",
+      "cbom_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/paramiko/paramiko/e93073265bd7d3347ccf9f04fc1d37708edf5ea2/cbom.cdx.json",
+      "summary_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/paramiko/paramiko/e93073265bd7d3347ccf9f04fc1d37708edf5ea2/summary.json"
+    },
+    {
       "repository": "panva/jose",
       "repository_url": "https://github.com/panva/jose",
       "sha": "58bb92ae61193d83eb6cb7dc4a538b435d9eb822",
@@ -42,19 +55,6 @@
       "report_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/rustls/rustls/29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9/report.md",
       "cbom_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/rustls/rustls/29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9/cbom.cdx.json",
       "summary_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/rustls/rustls/29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9/summary.json"
-    },
-    {
-      "repository": "paramiko/paramiko",
-      "repository_url": "https://github.com/paramiko/paramiko",
-      "sha": "e93073265bd7d3347ccf9f04fc1d37708edf5ea2",
-      "scanned_at": "2026-12-31T14:13:41Z",
-      "pqc_findings": 12,
-      "pqc_findings_high": 2,
-      "crypto_assets": 19,
-      "path": "reports/paramiko/paramiko/e93073265bd7d3347ccf9f04fc1d37708edf5ea2",
-      "report_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/paramiko/paramiko/e93073265bd7d3347ccf9f04fc1d37708edf5ea2/report.md",
-      "cbom_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/paramiko/paramiko/e93073265bd7d3347ccf9f04fc1d37708edf5ea2/cbom.cdx.json",
-      "summary_url": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/paramiko/paramiko/e93073265bd7d3347ccf9f04fc1d37708edf5ea2/summary.json"
     },
     {
       "repository": "AppSecHQ/pqc-scan",

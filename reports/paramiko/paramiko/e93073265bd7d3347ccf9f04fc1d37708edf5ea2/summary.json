@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pqcscan_version": "0.1.0",
-  "generated_at": "2026-12-31T14:13:41Z",
+  "generated_at": "2026-12-31T18:44:04Z",
   "target": {
     "slug": "paramiko/paramiko",
     "url": "https://github.com/paramiko/paramiko",
@@ -11,8 +11,9 @@
   },
   "links": {
     "issue": "https://github.com/AppSecHQ/pqc-scan/issues/7",
-    "run": "https://github.com/AppSecHQ/pqc-scan/actions/runs/52979432909",
-    "report": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/paramiko/paramiko/e93073265bd7d3347ccf9f04fc1d37708edf5ea2"
+    "run": "https://github.com/AppSecHQ/pqc-scan/actions/runs/53019087281",
+    "report": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/paramiko/paramiko/e93073265bd7d3347ccf9f04fc1d37708edf5ea2",
+    "index": "https://github.com/AppSecHQ/pqc-scan/tree/reports#readme"
   },
   "tools": {
     "bearer": "2.1.3",
@@ -25,25 +26,25 @@
     {
       "name": "bearer-pqc",
       "status": "ok",
-      "duration_s": 3.1,
+      "duration_s": 4.2,
       "detail": ""
     },
     {
       "name": "bearer-weak",
       "status": "ok",
-      "duration_s": 3.1,
+      "duration_s": 4.7,
       "detail": ""
     },
     {
       "name": "cbomkit",
       "status": "ok",
-      "duration_s": 6.2,
+      "duration_s": 8.0,
       "detail": ""
     },
     {
       "name": "theia",
       "status": "ok",
-      "duration_s": 0.6,
+      "duration_s": 1.0,
       "detail": ""
     }
   ],
@@ -116,7 +117,14 @@
       "needs-review": 3,
       "no-known-issue": 2
     },
-    "risk_policy_version": 1,
+    "by_transition": {
+      "disallowed-now": 2,
+      "disallowed-after-2027": 2,
+      "disallowed-after-2032": 4,
+      "undetermined": 6
+    },
+    "transition_source": "NIST Cryptographic Algorithm Transitions, updated 30 December 2026",
+    "risk_policy_version": 2,
     "merge": {
       "tool_components": {
         "cbomkit": 14,
@@ -137,6 +145,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 2,
         "detectors": [
           "bearer-pqc-rules"
@@ -150,6 +159,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 2,
         "detectors": [
           "bearer-pqc-rules"
@@ -163,6 +173,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 2,
         "detectors": [
           "bearer-pqc-rules"
@@ -176,6 +187,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 1,
         "detectors": [
           "bearer-pqc-rules"
@@ -189,6 +201,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-after-2027",
         "occurrences": 2,
         "detectors": [
           "cbomkit"
@@ -202,6 +215,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-after-2032",
         "occurrences": 2,
         "detectors": [
           "cbomkit"
@@ -215,6 +229,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-after-2032",
         "occurrences": 4,
         "detectors": [
           "bearer-pqc-rules",
@@ -229,6 +244,7 @@
         "risk": [
           "weak"
         ],
+        "transition": null,
         "occurrences": 3,
         "detectors": [
           "bearer-rules"
@@ -242,6 +258,7 @@
         "risk": [
           "no-known-issue"
         ],
+        "transition": null,
         "occurrences": 2,
         "detectors": [
           "cbomkit"
@@ -255,6 +272,7 @@
         "risk": [
           "no-known-issue"
         ],
+        "transition": null,
         "occurrences": 2,
         "detectors": [
           "cbomkit"
@@ -268,6 +286,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-after-2027",
         "occurrences": 6,
         "detectors": [
           "cbomkit"
@@ -281,6 +300,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-after-2032",
         "occurrences": 2,
         "detectors": [
           "cbomkit"
@@ -294,6 +314,7 @@
         "risk": [
           "quantum-vulnerable"
         ],
+        "transition": "undetermined",
         "occurrences": 7,
         "detectors": [
           "cbomkit-theia"
@@ -308,6 +329,7 @@
           "quantum-vulnerable",
           "needs-review"
         ],
+        "transition": "undetermined",
         "occurrences": 7,
         "detectors": [
           "cbomkit-theia"
@@ -319,6 +341,7 @@
         "type": "related-crypto-material",
         "kind": "private key (in code)",
         "risk": [],
+        "transition": null,
         "occurrences": 3,
         "detectors": [
           "cbomkit"
@@ -330,6 +353,7 @@
         "type": "related-crypto-material",
         "kind": "public key (in code)",
         "risk": [],
+        "transition": null,
         "occurrences": 2,
         "detectors": [
           "cbomkit"
@@ -345,6 +369,7 @@
           "quantum-vulnerable",
           "needs-review"
         ],
+        "transition": "disallowed-now",
         "occurrences": 6,
         "detectors": [
           "cbomkit-theia"
@@ -359,6 +384,7 @@
           "weak",
           "quantum-vulnerable"
         ],
+        "transition": "disallowed-now",
         "occurrences": 6,
         "detectors": [
           "cbomkit-theia"
@@ -373,6 +399,7 @@
           "quantum-vulnerable",
           "needs-review"
         ],
+        "transition": "disallowed-after-2032",
         "occurrences": 1,
         "detectors": [
           "cbomkit-theia"
@@ -383,6 +410,7 @@
   "highlights": [
     "2 places establish or encrypt keys with quantum-vulnerable algorithms: key exchange (2). Traffic or data protected this way can be recorded today and decrypted once a quantum computer exists.",
     "3 assets are classically weak or deprecated today: RSA-1024, SHA-1.",
+    "2 assets use elliptic curves smaller than 384 bits, which NIST disallows for new use after 31 December 2027: X25519, Ed25519.",
     "14 private key files are committed to the repository. Check whether any is used outside tests.",
     "3 places sign or verify with quantum-vulnerable algorithms: signature (3). Every verifier has to change before the signer does."
   ]
