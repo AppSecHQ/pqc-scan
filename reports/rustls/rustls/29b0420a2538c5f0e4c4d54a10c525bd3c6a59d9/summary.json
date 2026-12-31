@@ -1,0 +1,1192 @@
+{
+  "schema_version": 1,
+  "pqcscan_version": "0.1.0",
+  "generated_at": "2026-12-31T14:13:59Z",
+  "target": {
+    "slug": "rustls/rustls",
+    "url": "https://github.com/rustls/rustls",
+    "sha": "29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9",
+    "ref": "main",
+    "name": "src"
+  },
+  "links": {
+    "issue": "https://github.com/AppSecHQ/pqc-scan/issues/6",
+    "run": "https://github.com/AppSecHQ/pqc-scan/actions/runs/52979473200",
+    "report": "https://github.com/AppSecHQ/pqc-scan/blob/reports/reports/rustls/rustls/29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9"
+  },
+  "tools": {
+    "bearer": "2.1.3",
+    "pqc-rules": "a714adde37af44d12173908eb8e320730a2a674b",
+    "bearer-rules": "v0.48.4",
+    "cbomkit-action": "edge@7dfc905c6145",
+    "cbomkit-theia": "1.1.2"
+  },
+  "scanners": [
+    {
+      "name": "bearer-pqc",
+      "status": "ok",
+      "duration_s": 7.2,
+      "detail": ""
+    },
+    {
+      "name": "bearer-weak",
+      "status": "ok",
+      "duration_s": 7.8,
+      "detail": ""
+    },
+    {
+      "name": "cbomkit",
+      "status": "ok",
+      "duration_s": 2.0,
+      "detail": ""
+    },
+    {
+      "name": "theia",
+      "status": "ok",
+      "duration_s": 2.6,
+      "detail": ""
+    }
+  ],
+  "coverage": {
+    "languages": [
+      {
+        "name": "Rust",
+        "bytes": 2943652,
+        "files": 161,
+        "percent": 99.9,
+        "scanners": []
+      },
+      {
+        "name": "Python",
+        "bytes": 2338,
+        "files": 1,
+        "percent": 0.1,
+        "scanners": [
+          "bearer-pqc-rules",
+          "cbomkit"
+        ]
+      }
+    ],
+    "total_bytes": 2945990,
+    "pqc_rules_percent": 0.1,
+    "cbomkit_percent": 0.1
+  },
+  "pqc": {
+    "total": 0,
+    "by_severity": {},
+    "by_family": [],
+    "by_language": {},
+    "dropped_invalid": 0
+  },
+  "inventory": {
+    "total": 79,
+    "by_type": {
+      "algorithm": 15,
+      "certificate": 50,
+      "related-crypto-material": 14
+    },
+    "by_risk": {
+      "weak": 35,
+      "quantum-vulnerable": 75,
+      "needs-review": 18,
+      "no-known-issue": 3
+    },
+    "risk_policy_version": 1,
+    "merge": {
+      "tool_components": {
+        "theia": 891
+      },
+      "dropped_invalid": 0,
+      "dropped_filtered": 0,
+      "derived_added": 0,
+      "derived_skipped": 0,
+      "total": 79
+    },
+    "assets": [
+      {
+        "ref": "crypto/algorithm/ecdsa",
+        "name": "ECDSA",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 54,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/ecdsa-sha-1",
+        "name": "ECDSA-SHA-1",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 2,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/ecdsa-sha-256",
+        "name": "ECDSA-SHA-256",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 14,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/ecdsa-sha-384",
+        "name": "ECDSA-SHA-384",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 21,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/ecdsa-sha-512",
+        "name": "ECDSA-SHA-512",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 12,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/rsa",
+        "name": "RSA",
+        "type": "algorithm",
+        "kind": "public-key",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 32,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/rsa-2",
+        "name": "RSA",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 58,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-1",
+        "name": "RSA-PKCS1-1.5-SHA-1",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+        "name": "RSA-PKCS1-1.5-SHA-256",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 33,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-384",
+        "name": "RSA-PKCS1-1.5-SHA-384",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 12,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-512",
+        "name": "RSA-PKCS1-1.5-SHA-512",
+        "type": "algorithm",
+        "kind": "signature",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 12,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/sha-1",
+        "name": "SHA-1",
+        "type": "algorithm",
+        "kind": "hash",
+        "risk": [
+          "weak"
+        ],
+        "occurrences": 3,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/sha-256",
+        "name": "SHA-256",
+        "type": "algorithm",
+        "kind": "hash",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 47,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/sha-384",
+        "name": "SHA-384",
+        "type": "algorithm",
+        "kind": "hash",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 33,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/algorithm/sha-512",
+        "name": "SHA-512",
+        "type": "algorithm",
+        "kind": "hash",
+        "risk": [
+          "no-known-issue"
+        ],
+        "occurrences": 24,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/related-crypto-material/ecdsa",
+        "name": "ECDSA",
+        "type": "related-crypto-material",
+        "kind": "public key file",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 54,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/related-crypto-material/ecdsa-2",
+        "name": "ECDSA",
+        "type": "related-crypto-material",
+        "kind": "private key file",
+        "risk": [
+          "quantum-vulnerable",
+          "needs-review"
+        ],
+        "occurrences": 14,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/related-crypto-material/ed25519",
+        "name": "Ed25519",
+        "type": "related-crypto-material",
+        "kind": "private key file",
+        "risk": [
+          "quantum-vulnerable",
+          "needs-review"
+        ],
+        "occurrences": 4,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/related-crypto-material/rsa-1024",
+        "name": "RSA-1024",
+        "type": "related-crypto-material",
+        "kind": "public key file",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/related-crypto-material/rsa-1024-2",
+        "name": "RSA-1024",
+        "type": "related-crypto-material",
+        "kind": "private key file",
+        "risk": [
+          "weak",
+          "quantum-vulnerable",
+          "needs-review"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/related-crypto-material/rsa-2048",
+        "name": "RSA-2048",
+        "type": "related-crypto-material",
+        "kind": "public key file",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 15,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/related-crypto-material/rsa-2048-2",
+        "name": "RSA-2048",
+        "type": "related-crypto-material",
+        "kind": "public key file",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 14,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/related-crypto-material/rsa-2048-3",
+        "name": "RSA-2048",
+        "type": "related-crypto-material",
+        "kind": "private key file",
+        "risk": [
+          "quantum-vulnerable",
+          "needs-review"
+        ],
+        "occurrences": 6,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/related-crypto-material/rsa-3072",
+        "name": "RSA-3072",
+        "type": "related-crypto-material",
+        "kind": "public key file",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 6,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/related-crypto-material/rsa-3072-2",
+        "name": "RSA-3072",
+        "type": "related-crypto-material",
+        "kind": "public key file",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 8,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/related-crypto-material/rsa-3072-3",
+        "name": "RSA-3072",
+        "type": "related-crypto-material",
+        "kind": "private key file",
+        "risk": [
+          "quantum-vulnerable",
+          "needs-review"
+        ],
+        "occurrences": 4,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/related-crypto-material/rsa-4096",
+        "name": "RSA-4096",
+        "type": "related-crypto-material",
+        "kind": "public key file",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 8,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/related-crypto-material/rsa-4096-2",
+        "name": "RSA-4096",
+        "type": "related-crypto-material",
+        "kind": "public key file",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 7,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/related-crypto-material/rsa-4096-3",
+        "name": "RSA-4096",
+        "type": "related-crypto-material",
+        "kind": "private key file",
+        "risk": [
+          "quantum-vulnerable",
+          "needs-review"
+        ],
+        "occurrences": 4,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/.arstechnica.com",
+        "name": "*.arstechnica.com",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable",
+          "needs-review"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/.duckduckgo.com",
+        "name": "*.duckduckgo.com",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable",
+          "needs-review"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/.reddit.com",
+        "name": "*.reddit.com",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable",
+          "needs-review"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/.wikipedia.org",
+        "name": "*.wikipedia.org",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable",
+          "needs-review"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/amazon-root-ca-1",
+        "name": "Amazon Root CA 1",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/amazon-rsa-2048-m03",
+        "name": "Amazon RSA 2048 M03",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/digicert-global-g2-tls-rsa-sha256-2020-ca1",
+        "name": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 2,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/digicert-global-root-g2",
+        "name": "DigiCert Global Root G2",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/e8",
+        "name": "E8",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 3,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/entrust-ov-tls-issuing-ecc-ca-2",
+        "name": "Entrust OV TLS Issuing ECC CA 2",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/github.com",
+        "name": "github.com",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable",
+          "needs-review"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/gts-root-r1",
+        "name": "GTS Root R1",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/gts-root-r4",
+        "name": "GTS Root R4",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/news.ycombinator.com",
+        "name": "news.ycombinator.com",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable",
+          "needs-review"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/ponytown-client",
+        "name": "ponytown client",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 3,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/ponytown-client-2",
+        "name": "ponytown client",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 3,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/ponytown-client-3",
+        "name": "ponytown client",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 3,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/ponytown-client-4",
+        "name": "ponytown client",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 3,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/ponytown-client-5",
+        "name": "ponytown client",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 3,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/ponytown-client-6",
+        "name": "ponytown client",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 3,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/ponytown-ecdsa-p256-ca",
+        "name": "ponytown ECDSA p256 CA",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 6,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/ponytown-ecdsa-p256-level-2-intermediate",
+        "name": "ponytown ECDSA p256 level 2 intermediate",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 6,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/ponytown-ecdsa-p384-ca",
+        "name": "ponytown ECDSA p384 CA",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 6,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/ponytown-ecdsa-p384-level-2-intermediate",
+        "name": "ponytown ECDSA p384 level 2 intermediate",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 6,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/ponytown-ecdsa-p521-ca",
+        "name": "ponytown ECDSA p521 CA",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 6,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/ponytown-ecdsa-p521-level-2-intermediate",
+        "name": "ponytown ECDSA p521 level 2 intermediate",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 6,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/ponytown-rsa-2048-ca",
+        "name": "ponytown RSA 2048 CA",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 6,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/ponytown-rsa-2048-level-2-intermediate",
+        "name": "ponytown RSA 2048 level 2 intermediate",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 6,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/ponytown-rsa-3072-ca",
+        "name": "ponytown RSA 3072 CA",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 6,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/ponytown-rsa-3072-level-2-intermediate",
+        "name": "ponytown RSA 3072 level 2 intermediate",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 6,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/ponytown-rsa-4096-ca",
+        "name": "ponytown RSA 4096 CA",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 6,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/ponytown-rsa-4096-level-2-intermediate",
+        "name": "ponytown RSA 4096 level 2 intermediate",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 6,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/r12",
+        "name": "R12",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/r13",
+        "name": "R13",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/rust-lang.org",
+        "name": "rust-lang.org",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable",
+          "needs-review"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/sectigo-public-server-authentication-ca-dv-e36",
+        "name": "Sectigo Public Server Authentication CA DV E36",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/sectigo-public-server-authentication-root-e46",
+        "name": "Sectigo Public Server Authentication Root E46",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 2,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/servo.org",
+        "name": "servo.org",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable",
+          "needs-review"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/stackoverflow.com",
+        "name": "stackoverflow.com",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable",
+          "needs-review"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/testserver.com",
+        "name": "testserver.com",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 3,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/testserver.com-2",
+        "name": "testserver.com",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 3,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/testserver.com-3",
+        "name": "testserver.com",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 3,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/testserver.com-4",
+        "name": "testserver.com",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 3,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/testserver.com-5",
+        "name": "testserver.com",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 3,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/testserver.com-6",
+        "name": "testserver.com",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 3,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/we1",
+        "name": "WE1",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/wr2",
+        "name": "WR2",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/www.google.com",
+        "name": "www.google.com",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable",
+          "needs-review"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/www.washingtonpost.com",
+        "name": "www.washingtonpost.com",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "quantum-vulnerable",
+          "needs-review"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      },
+      {
+        "ref": "crypto/certificate/x.com",
+        "name": "x.com",
+        "type": "certificate",
+        "kind": "certificate",
+        "risk": [
+          "weak",
+          "quantum-vulnerable",
+          "needs-review"
+        ],
+        "occurrences": 1,
+        "detectors": [
+          "cbomkit-theia"
+        ]
+      }
+    ]
+  },
+  "highlights": [
+    "35 assets are classically weak or deprecated today: RSA-PKCS1-1.5-SHA-256, RSA-PKCS1-1.5-SHA-384, RSA-PKCS1-1.5-SHA-512, ponytown RSA 2048 CA, ponytown RSA 2048 level 2 intermediate, ponytown RSA 3072 CA and 22 more.",
+    "33 private key files are committed to the repository. Check whether any is used outside tests.",
+    "Only 0.1% of the code is in a language the PQC rules read. A short findings list here does not mean the repository is free of quantum-vulnerable cryptography."
+  ]
+}

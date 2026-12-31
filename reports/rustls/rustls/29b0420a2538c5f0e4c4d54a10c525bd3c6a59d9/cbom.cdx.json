@@ -1,0 +1,6197 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:e821eac6-cd05-506e-bbfa-fd7d1d5547a0",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-31T14:13:59Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "pqc-scan",
+          "version": "0.1.0"
+        },
+        {
+          "type": "application",
+          "name": "bearer",
+          "version": "2.1.3"
+        },
+        {
+          "type": "application",
+          "name": "bearer-rules",
+          "version": "v0.48.4"
+        },
+        {
+          "type": "application",
+          "name": "cbomkit-action",
+          "version": "edge@7dfc905c6145"
+        },
+        {
+          "type": "application",
+          "name": "cbomkit-theia",
+          "version": "1.1.2"
+        },
+        {
+          "type": "application",
+          "name": "pqc-rules",
+          "version": "a714adde37af44d12173908eb8e320730a2a674b"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "target",
+      "name": "rustls/rustls",
+      "version": "29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/rustls/rustls"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "pqcscan:risk-policy-version",
+        "value": "1"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "bogo/keys/ecdsa_p256_cert.pem"
+          },
+          {
+            "location": "bogo/keys/ecdsa_p384_cert.pem"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-github.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-github.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-github.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-google.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-hn.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-hn.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-servo.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-servo.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-servo.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-stackoverflow.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-stackoverflow.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wapo.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wapo.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wapo.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wikipedia.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wikipedia.1.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/ca.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/ca.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/client.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/client.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/client.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/client.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/inter.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/inter.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/ca.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/ca.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/client.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/client.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/client.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/client.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/inter.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/inter.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/ca.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/ca.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/client.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/client.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/client.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/client.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/inter.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/inter.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-sha-1",
+      "name": "ECDSA-SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "160",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.4.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "bogo/keys/ecdsa_p256_cert.pem"
+          },
+          {
+            "location": "bogo/keys/ecdsa_p384_cert.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "SHA-1 is deprecated; collisions have been demonstrated and NIST disallows it for signatures."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "SHA-256 or stronger (SHA-2 or SHA-3)"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-sha-256",
+      "name": "ECDSA-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.4.3.2"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-github.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-servo.0.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/ca.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/ca.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/client.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/client.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/client.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/client.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/inter.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/inter.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-sha-384",
+      "name": "ECDSA-SHA-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "384",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.4.3.3"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-github.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-github.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-hn.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-servo.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-stackoverflow.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wapo.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wapo.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wapo.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wikipedia.0.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/ca.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/ca.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/client.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/client.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/client.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/client.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/inter.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/inter.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-sha-512",
+      "name": "ECDSA-SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "512",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.4.3.4"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/ecdsa-p521/ca.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/ca.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/client.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/client.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/client.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/client.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/inter.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/inter.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "bogo/keys/cert.pem"
+          },
+          {
+            "location": "bogo/keys/rsa_1024_cert.pem"
+          },
+          {
+            "location": "bogo/keys/rsa_chain_cert.pem"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-arstechnica.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-duckduckgo.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-reddit.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-rustlang.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-twitter.0.der"
+          },
+          {
+            "location": "test-ca/rsa-2048/ca.cert"
+          },
+          {
+            "location": "test-ca/rsa-2048/ca.der"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.chain"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.chain"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-2048/inter.cert"
+          },
+          {
+            "location": "test-ca/rsa-2048/inter.der"
+          },
+          {
+            "location": "test-ca/rsa-3072/ca.cert"
+          },
+          {
+            "location": "test-ca/rsa-3072/ca.der"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.chain"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.chain"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-3072/inter.cert"
+          },
+          {
+            "location": "test-ca/rsa-3072/inter.der"
+          },
+          {
+            "location": "test-ca/rsa-4096/ca.cert"
+          },
+          {
+            "location": "test-ca/rsa-4096/ca.der"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.chain"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.chain"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-4096/inter.cert"
+          },
+          {
+            "location": "test-ca/rsa-4096/inter.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "bogo/keys/cert.pem"
+          },
+          {
+            "location": "bogo/keys/rsa_1024_cert.pem"
+          },
+          {
+            "location": "bogo/keys/rsa_chain_cert.pem"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-arstechnica.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-arstechnica.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-arstechnica.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-duckduckgo.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-duckduckgo.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-duckduckgo.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-google.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-google.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-google.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-hn.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-reddit.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-reddit.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-rustlang.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-rustlang.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-servo.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-stackoverflow.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-twitter.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-twitter.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wikipedia.1.der"
+          },
+          {
+            "location": "test-ca/rsa-2048/ca.cert"
+          },
+          {
+            "location": "test-ca/rsa-2048/ca.der"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.cert"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.chain"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.der"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.cert"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.chain"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.der"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-2048/inter.cert"
+          },
+          {
+            "location": "test-ca/rsa-2048/inter.der"
+          },
+          {
+            "location": "test-ca/rsa-3072/ca.cert"
+          },
+          {
+            "location": "test-ca/rsa-3072/ca.der"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.cert"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.chain"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.der"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.cert"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.chain"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.der"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-3072/inter.cert"
+          },
+          {
+            "location": "test-ca/rsa-3072/inter.der"
+          },
+          {
+            "location": "test-ca/rsa-4096/ca.cert"
+          },
+          {
+            "location": "test-ca/rsa-4096/ca.der"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.cert"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.chain"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.der"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.cert"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.chain"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.der"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-4096/inter.cert"
+          },
+          {
+            "location": "test-ca/rsa-4096/inter.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-1",
+      "name": "RSA-PKCS1-1.5-SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "160",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.5"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "bogo/keys/rsa_1024_cert.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "SHA-1 is deprecated; collisions have been demonstrated and NIST disallows it for signatures."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "SHA-256 or stronger (SHA-2 or SHA-3)"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+      "name": "RSA-PKCS1-1.5-SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "bogo/keys/cert.pem"
+          },
+          {
+            "location": "bogo/keys/rsa_chain_cert.pem"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-arstechnica.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-arstechnica.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-arstechnica.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-duckduckgo.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-duckduckgo.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-duckduckgo.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-google.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-google.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-google.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-hn.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-reddit.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-reddit.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-rustlang.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-rustlang.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-servo.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-stackoverflow.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-twitter.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-twitter.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wikipedia.1.der"
+          },
+          {
+            "location": "test-ca/rsa-2048/ca.cert"
+          },
+          {
+            "location": "test-ca/rsa-2048/ca.der"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.cert"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.chain"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.der"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.cert"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.chain"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.der"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-2048/inter.cert"
+          },
+          {
+            "location": "test-ca/rsa-2048/inter.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-384",
+      "name": "RSA-PKCS1-1.5-SHA-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "384",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.12"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/rsa-3072/ca.cert"
+          },
+          {
+            "location": "test-ca/rsa-3072/ca.der"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.cert"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.chain"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.der"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.cert"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.chain"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.der"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-3072/inter.cert"
+          },
+          {
+            "location": "test-ca/rsa-3072/inter.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-512",
+      "name": "RSA-PKCS1-1.5-SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "512",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.13"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/rsa-4096/ca.cert"
+          },
+          {
+            "location": "test-ca/rsa-4096/ca.der"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.cert"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.chain"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.der"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.cert"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.chain"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.der"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-4096/inter.cert"
+          },
+          {
+            "location": "test-ca/rsa-4096/inter.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-1",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "1",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "bogo/keys/ecdsa_p256_cert.pem"
+          },
+          {
+            "location": "bogo/keys/ecdsa_p384_cert.pem"
+          },
+          {
+            "location": "bogo/keys/rsa_1024_cert.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "SHA-1 is deprecated; collisions have been demonstrated and NIST disallows it for signatures."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "SHA-256 or stronger (SHA-2 or SHA-3)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 2
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "bogo/keys/cert.pem"
+          },
+          {
+            "location": "bogo/keys/rsa_chain_cert.pem"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-arstechnica.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-arstechnica.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-arstechnica.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-duckduckgo.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-duckduckgo.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-duckduckgo.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-github.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-google.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-google.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-google.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-hn.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-reddit.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-reddit.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-rustlang.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-rustlang.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-servo.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-servo.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-stackoverflow.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-twitter.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-twitter.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wikipedia.1.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/ca.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/ca.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/client.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/client.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/client.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/client.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/inter.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/inter.der"
+          },
+          {
+            "location": "test-ca/rsa-2048/ca.cert"
+          },
+          {
+            "location": "test-ca/rsa-2048/ca.der"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.cert"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.chain"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.der"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.cert"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.chain"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.der"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-2048/inter.cert"
+          },
+          {
+            "location": "test-ca/rsa-2048/inter.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "no-known-issue"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes)."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-384",
+      "name": "SHA-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "384",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 4
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-github.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-github.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-hn.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-servo.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-stackoverflow.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wapo.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wapo.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wapo.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wikipedia.0.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/ca.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/ca.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/client.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/client.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/client.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/client.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/inter.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/inter.der"
+          },
+          {
+            "location": "test-ca/rsa-3072/ca.cert"
+          },
+          {
+            "location": "test-ca/rsa-3072/ca.der"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.cert"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.chain"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.der"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.cert"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.chain"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.der"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-3072/inter.cert"
+          },
+          {
+            "location": "test-ca/rsa-3072/inter.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "no-known-issue"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes)."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-512",
+      "name": "SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "512",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 5
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/ecdsa-p521/ca.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/ca.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/client.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/client.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/client.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/client.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/inter.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/inter.der"
+          },
+          {
+            "location": "test-ca/rsa-4096/ca.cert"
+          },
+          {
+            "location": "test-ca/rsa-4096/ca.der"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.cert"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.chain"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.der"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.cert"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.chain"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.der"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-4096/inter.cert"
+          },
+          {
+            "location": "test-ca/rsa-4096/inter.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "no-known-issue"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Considered adequate against classical and quantum attack (NIST IR 8547 keeps symmetric algorithms and hashes)."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/ecdsa",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "crypto/algorithm/ecdsa",
+          "format": "PEM"
+        },
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "bogo/keys/ecdsa_p256_cert.pem"
+          },
+          {
+            "location": "bogo/keys/ecdsa_p384_cert.pem"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-github.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-github.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-github.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-google.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-hn.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-hn.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-servo.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-servo.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-servo.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-stackoverflow.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-stackoverflow.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wapo.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wapo.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wapo.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wikipedia.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wikipedia.1.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/ca.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/ca.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/client.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/client.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/client.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/client.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/inter.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/inter.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/ca.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/ca.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/client.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/client.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/client.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/client.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/inter.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/inter.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/ca.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/ca.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/client.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/client.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/client.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/client.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/inter.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/inter.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/ecdsa-2",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PEM"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "bogo/keys/ecdsa_p256_key.pem"
+          },
+          {
+            "location": "bogo/keys/ecdsa_p384_key.pem"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/ca.key"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/client.key"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.key"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/inter.key"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/ca.key"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/client.key"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.key"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/inter.key"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/ca.key"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/client.key"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.key"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/inter.key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "needs-review"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Private key file committed to the repository."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/ed25519",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PEM"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/eddsa/ca.key"
+          },
+          {
+            "location": "test-ca/eddsa/client.key"
+          },
+          {
+            "location": "test-ca/eddsa/end.key"
+          },
+          {
+            "location": "test-ca/eddsa/inter.key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "needs-review"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Private key file committed to the repository."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/rsa-1024",
+      "name": "RSA-1024",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "crypto/algorithm/rsa",
+          "size": 1024,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "bogo/keys/rsa_1024_cert.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/rsa-1024-2",
+      "name": "RSA-1024",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 1024,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "bogo/keys/rsa_1024_key.pem"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "needs-review"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Private key file committed to the repository."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "crypto/algorithm/rsa",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "bogo/keys/cert.pem"
+          },
+          {
+            "location": "bogo/keys/rsa_chain_cert.pem"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-arstechnica.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-duckduckgo.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-reddit.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-rustlang.0.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-twitter.0.der"
+          },
+          {
+            "location": "test-ca/rsa-2048/ca.cert"
+          },
+          {
+            "location": "test-ca/rsa-2048/ca.der"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.chain"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.chain"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-2048/inter.cert"
+          },
+          {
+            "location": "test-ca/rsa-2048/inter.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/rsa-2048-2",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "crypto/algorithm/rsa-2",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-arstechnica.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-arstechnica.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-duckduckgo.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-duckduckgo.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-google.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-reddit.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-rustlang.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-twitter.1.der"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.cert"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.der"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.cert"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.der"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.fullchain"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/rsa-2048-3",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "bogo/keys/key.pem"
+          },
+          {
+            "location": "bogo/keys/rsa_chain_key.pem"
+          },
+          {
+            "location": "test-ca/rsa-2048/ca.key"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.key"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.key"
+          },
+          {
+            "location": "test-ca/rsa-2048/inter.key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "needs-review"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Private key file committed to the repository."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/rsa-3072",
+      "name": "RSA-3072",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "crypto/algorithm/rsa-2",
+          "size": 3072,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/rsa-3072/client.cert"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.der"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.cert"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.der"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.fullchain"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/rsa-3072-2",
+      "name": "RSA-3072",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "crypto/algorithm/rsa",
+          "size": 3072,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/rsa-3072/ca.cert"
+          },
+          {
+            "location": "test-ca/rsa-3072/ca.der"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.chain"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.chain"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-3072/inter.cert"
+          },
+          {
+            "location": "test-ca/rsa-3072/inter.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/rsa-3072-3",
+      "name": "RSA-3072",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 3072,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/rsa-3072/ca.key"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.key"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.key"
+          },
+          {
+            "location": "test-ca/rsa-3072/inter.key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "needs-review"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Private key file committed to the repository."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/rsa-4096",
+      "name": "RSA-4096",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "crypto/algorithm/rsa",
+          "size": 4096,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/rsa-4096/ca.cert"
+          },
+          {
+            "location": "test-ca/rsa-4096/ca.der"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.chain"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.chain"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-4096/inter.cert"
+          },
+          {
+            "location": "test-ca/rsa-4096/inter.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/rsa-4096-2",
+      "name": "RSA-4096",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "crypto/algorithm/rsa-2",
+          "size": 4096,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-google.2.der"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.cert"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.der"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.cert"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.der"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.fullchain"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/related-crypto-material/rsa-4096-3",
+      "name": "RSA-4096",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 4096,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/rsa-4096/ca.key"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.key"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.key"
+          },
+          {
+            "location": "test-ca/rsa-4096/inter.key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "needs-review"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Private key file committed to the repository."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/.arstechnica.com",
+      "name": "*.arstechnica.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "*.arstechnica.com",
+          "issuerName": "Amazon RSA 2048 M03",
+          "notValidBefore": "2025-07-27T00:00:00Z",
+          "notValidAfter": "2026-08-23T23:59:59Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-2048",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-arstechnica.0.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "needs-review"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-2048: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Expired on 2026-08-23."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/.duckduckgo.com",
+      "name": "*.duckduckgo.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "*.duckduckgo.com",
+          "issuerName": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "notValidBefore": "2025-11-19T00:00:00Z",
+          "notValidAfter": "2026-12-20T23:59:59Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-2048",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-duckduckgo.0.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "needs-review"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-2048: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Expired on 2026-12-20."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/.reddit.com",
+      "name": "*.reddit.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "*.reddit.com",
+          "issuerName": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "notValidBefore": "2025-11-24T00:00:00Z",
+          "notValidAfter": "2026-05-22T23:59:59Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-2048",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-reddit.0.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "needs-review"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-2048: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Expired on 2026-05-22."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/.wikipedia.org",
+      "name": "*.wikipedia.org",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "*.wikipedia.org",
+          "issuerName": "E8",
+          "notValidBefore": "2025-12-08T22:27:50Z",
+          "notValidAfter": "2026-03-08T22:27:49Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa-sha-384",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-wikipedia.0.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "needs-review"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm ECDSA-SHA-384: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Expired on 2026-03-08."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/amazon-root-ca-1",
+      "name": "Amazon Root CA 1",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "Amazon Root CA 1",
+          "issuerName": "Starfield Services Root Certificate Authority - G2",
+          "notValidBefore": "2015-05-25T12:00:00Z",
+          "notValidAfter": "2037-12-31T01:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-2048-2",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-arstechnica.2.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-2048: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/amazon-rsa-2048-m03",
+      "name": "Amazon RSA 2048 M03",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "Amazon RSA 2048 M03",
+          "issuerName": "Amazon Root CA 1",
+          "notValidBefore": "2022-08-23T22:26:04Z",
+          "notValidAfter": "2030-08-23T22:26:04Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-2048-2",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-arstechnica.1.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-2048: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/digicert-global-g2-tls-rsa-sha256-2020-ca1",
+      "name": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "issuerName": "DigiCert Global Root G2",
+          "notValidBefore": "2021-03-30T00:00:00Z",
+          "notValidAfter": "2031-03-29T23:59:59Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-2048-2",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-duckduckgo.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-reddit.1.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-2048: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/digicert-global-root-g2",
+      "name": "DigiCert Global Root G2",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "DigiCert Global Root G2",
+          "issuerName": "DigiCert Global Root G2",
+          "notValidBefore": "2013-08-01T12:00:00Z",
+          "notValidAfter": "2038-01-15T12:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-2048-2",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-duckduckgo.2.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-2048: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/e8",
+      "name": "E8",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "E8",
+          "issuerName": "ISRG Root X1",
+          "notValidBefore": "2024-03-13T00:00:00Z",
+          "notValidAfter": "2027-03-12T23:59:59Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-hn.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-stackoverflow.1.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wikipedia.1.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/entrust-ov-tls-issuing-ecc-ca-2",
+      "name": "Entrust OV TLS Issuing ECC CA 2",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "Entrust OV TLS Issuing ECC CA 2",
+          "issuerName": "Sectigo Public Server Authentication Root E46",
+          "notValidBefore": "2024-12-11T00:00:00Z",
+          "notValidAfter": "2027-12-10T23:59:59Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa-sha-384",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-wapo.1.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm ECDSA-SHA-384: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/github.com",
+      "name": "github.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "github.com",
+          "issuerName": "Sectigo Public Server Authentication CA DV E36",
+          "notValidBefore": "2026-01-06T00:00:00Z",
+          "notValidAfter": "2026-04-05T23:59:59Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-github.0.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "needs-review"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm ECDSA-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Expired on 2026-04-05."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/gts-root-r1",
+      "name": "GTS Root R1",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "GTS Root R1",
+          "issuerName": "GlobalSign Root CA",
+          "notValidBefore": "2020-06-19T00:00:42Z",
+          "notValidAfter": "2028-01-28T00:00:42Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-4096-2",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-google.2.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-4096: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/gts-root-r4",
+      "name": "GTS Root R4",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "GTS Root R4",
+          "issuerName": "GlobalSign Root CA",
+          "notValidBefore": "2023-11-15T03:43:21Z",
+          "notValidAfter": "2028-01-28T00:00:42Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-servo.2.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/news.ycombinator.com",
+      "name": "news.ycombinator.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "news.ycombinator.com",
+          "issuerName": "E8",
+          "notValidBefore": "2026-01-11T08:06:31Z",
+          "notValidAfter": "2026-04-11T08:06:30Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa-sha-384",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-hn.0.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "needs-review"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm ECDSA-SHA-384: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Expired on 2026-04-11."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ponytown-client",
+      "name": "ponytown client",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "ponytown client",
+          "issuerName": "ponytown ECDSA p256 level 2 intermediate",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/ecdsa-p256/client.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/client.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/client.fullchain"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm ECDSA-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ponytown-client-2",
+      "name": "ponytown client",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "ponytown client",
+          "issuerName": "ponytown ECDSA p384 level 2 intermediate",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa-sha-384",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/ecdsa-p384/client.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/client.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/client.fullchain"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm ECDSA-SHA-384: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ponytown-client-3",
+      "name": "ponytown client",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "ponytown client",
+          "issuerName": "ponytown ECDSA p521 level 2 intermediate",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa-sha-512",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/ecdsa-p521/client.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/client.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/client.fullchain"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm ECDSA-SHA-512: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ponytown-client-4",
+      "name": "ponytown client",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "ponytown client",
+          "issuerName": "ponytown RSA 2048 level 2 intermediate",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-2048-2",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/rsa-2048/client.cert"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.der"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.fullchain"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-2048: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ponytown-client-5",
+      "name": "ponytown client",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "ponytown client",
+          "issuerName": "ponytown RSA 3072 level 2 intermediate",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-384",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-3072",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/rsa-3072/client.cert"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.der"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.fullchain"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-384: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-384: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-3072: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ponytown-client-6",
+      "name": "ponytown client",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "ponytown client",
+          "issuerName": "ponytown RSA 4096 level 2 intermediate",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-512",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-4096-2",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/rsa-4096/client.cert"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.der"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.fullchain"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-512: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-512: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-4096: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ponytown-ecdsa-p256-ca",
+      "name": "ponytown ECDSA p256 CA",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "ponytown ECDSA p256 CA",
+          "issuerName": "ponytown ECDSA p256 CA",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/ecdsa-p256/ca.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/ca.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/client.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/client.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.fullchain"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm ECDSA-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ponytown-ecdsa-p256-level-2-intermediate",
+      "name": "ponytown ECDSA p256 level 2 intermediate",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "ponytown ECDSA p256 level 2 intermediate",
+          "issuerName": "ponytown ECDSA p256 CA",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/ecdsa-p256/client.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/client.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/inter.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/inter.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm ECDSA-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ponytown-ecdsa-p384-ca",
+      "name": "ponytown ECDSA p384 CA",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "ponytown ECDSA p384 CA",
+          "issuerName": "ponytown ECDSA p384 CA",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa-sha-384",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/ecdsa-p384/ca.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/ca.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/client.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/client.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.fullchain"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm ECDSA-SHA-384: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ponytown-ecdsa-p384-level-2-intermediate",
+      "name": "ponytown ECDSA p384 level 2 intermediate",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "ponytown ECDSA p384 level 2 intermediate",
+          "issuerName": "ponytown ECDSA p384 CA",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa-sha-384",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/ecdsa-p384/client.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/client.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/inter.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/inter.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm ECDSA-SHA-384: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ponytown-ecdsa-p521-ca",
+      "name": "ponytown ECDSA p521 CA",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "ponytown ECDSA p521 CA",
+          "issuerName": "ponytown ECDSA p521 CA",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa-sha-512",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/ecdsa-p521/ca.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/ca.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/client.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/client.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.fullchain"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm ECDSA-SHA-512: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ponytown-ecdsa-p521-level-2-intermediate",
+      "name": "ponytown ECDSA p521 level 2 intermediate",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "ponytown ECDSA p521 level 2 intermediate",
+          "issuerName": "ponytown ECDSA p521 CA",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa-sha-512",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/ecdsa-p521/client.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/client.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.chain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.fullchain"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/inter.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/inter.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm ECDSA-SHA-512: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ponytown-rsa-2048-ca",
+      "name": "ponytown RSA 2048 CA",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "ponytown RSA 2048 CA",
+          "issuerName": "ponytown RSA 2048 CA",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-2048",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/rsa-2048/ca.cert"
+          },
+          {
+            "location": "test-ca/rsa-2048/ca.der"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.chain"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.chain"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.fullchain"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-2048: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ponytown-rsa-2048-level-2-intermediate",
+      "name": "ponytown RSA 2048 level 2 intermediate",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "ponytown RSA 2048 level 2 intermediate",
+          "issuerName": "ponytown RSA 2048 CA",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-2048",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/rsa-2048/client.chain"
+          },
+          {
+            "location": "test-ca/rsa-2048/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.chain"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-2048/inter.cert"
+          },
+          {
+            "location": "test-ca/rsa-2048/inter.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-2048: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ponytown-rsa-3072-ca",
+      "name": "ponytown RSA 3072 CA",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "ponytown RSA 3072 CA",
+          "issuerName": "ponytown RSA 3072 CA",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-384",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-3072-2",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/rsa-3072/ca.cert"
+          },
+          {
+            "location": "test-ca/rsa-3072/ca.der"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.chain"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.chain"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.fullchain"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-384: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-384: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-3072: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ponytown-rsa-3072-level-2-intermediate",
+      "name": "ponytown RSA 3072 level 2 intermediate",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "ponytown RSA 3072 level 2 intermediate",
+          "issuerName": "ponytown RSA 3072 CA",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-384",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-3072-2",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/rsa-3072/client.chain"
+          },
+          {
+            "location": "test-ca/rsa-3072/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.chain"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-3072/inter.cert"
+          },
+          {
+            "location": "test-ca/rsa-3072/inter.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-384: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-384: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-3072: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ponytown-rsa-4096-ca",
+      "name": "ponytown RSA 4096 CA",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "ponytown RSA 4096 CA",
+          "issuerName": "ponytown RSA 4096 CA",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-512",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-4096",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/rsa-4096/ca.cert"
+          },
+          {
+            "location": "test-ca/rsa-4096/ca.der"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.chain"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.chain"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.fullchain"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-512: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-512: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-4096: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ponytown-rsa-4096-level-2-intermediate",
+      "name": "ponytown RSA 4096 level 2 intermediate",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "ponytown RSA 4096 level 2 intermediate",
+          "issuerName": "ponytown RSA 4096 CA",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-512",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-4096",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/rsa-4096/client.chain"
+          },
+          {
+            "location": "test-ca/rsa-4096/client.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.chain"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.fullchain"
+          },
+          {
+            "location": "test-ca/rsa-4096/inter.cert"
+          },
+          {
+            "location": "test-ca/rsa-4096/inter.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-512: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-512: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-4096: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/r12",
+      "name": "R12",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "R12",
+          "issuerName": "ISRG Root X1",
+          "notValidBefore": "2024-03-13T00:00:00Z",
+          "notValidAfter": "2027-03-12T23:59:59Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-2048-2",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-rustlang.1.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-2048: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/r13",
+      "name": "R13",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "R13",
+          "issuerName": "ISRG Root X1",
+          "notValidBefore": "2024-03-13T00:00:00Z",
+          "notValidAfter": "2027-03-12T23:59:59Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-2048-2",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-twitter.1.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-2048: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/rust-lang.org",
+      "name": "rust-lang.org",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "rust-lang.org",
+          "issuerName": "R12",
+          "notValidBefore": "2026-01-24T13:05:40Z",
+          "notValidAfter": "2026-04-24T13:05:39Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-2048",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-rustlang.0.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "needs-review"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-2048: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Expired on 2026-04-24."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/sectigo-public-server-authentication-ca-dv-e36",
+      "name": "Sectigo Public Server Authentication CA DV E36",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "Sectigo Public Server Authentication CA DV E36",
+          "issuerName": "Sectigo Public Server Authentication Root E46",
+          "notValidBefore": "2021-03-22T00:00:00Z",
+          "notValidAfter": "2036-03-21T23:59:59Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa-sha-384",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-github.1.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm ECDSA-SHA-384: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/sectigo-public-server-authentication-root-e46",
+      "name": "Sectigo Public Server Authentication Root E46",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "Sectigo Public Server Authentication Root E46",
+          "issuerName": "USERTrust ECC Certification Authority",
+          "notValidBefore": "2021-03-22T00:00:00Z",
+          "notValidAfter": "2038-01-18T23:59:59Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa-sha-384",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-github.2.der"
+          },
+          {
+            "location": "rustls-test/benches/data/cert-wapo.2.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm ECDSA-SHA-384: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/servo.org",
+      "name": "servo.org",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "servo.org",
+          "issuerName": "WE1",
+          "notValidBefore": "2026-01-24T20:37:05Z",
+          "notValidAfter": "2026-04-24T21:34:24Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-servo.0.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "needs-review"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm ECDSA-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Expired on 2026-04-24."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/stackoverflow.com",
+      "name": "stackoverflow.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "stackoverflow.com",
+          "issuerName": "E8",
+          "notValidBefore": "2025-12-22T14:45:33Z",
+          "notValidAfter": "2026-03-22T14:45:32Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa-sha-384",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-stackoverflow.0.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "needs-review"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm ECDSA-SHA-384: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Expired on 2026-03-22."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/testserver.com",
+      "name": "testserver.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "testserver.com",
+          "issuerName": "ponytown ECDSA p256 level 2 intermediate",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/ecdsa-p256/end.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p256/end.fullchain"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm ECDSA-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/testserver.com-2",
+      "name": "testserver.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "testserver.com",
+          "issuerName": "ponytown ECDSA p384 level 2 intermediate",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa-sha-384",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/ecdsa-p384/end.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p384/end.fullchain"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm ECDSA-SHA-384: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/testserver.com-3",
+      "name": "testserver.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "testserver.com",
+          "issuerName": "ponytown ECDSA p521 level 2 intermediate",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa-sha-512",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/ecdsa-p521/end.cert"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.der"
+          },
+          {
+            "location": "test-ca/ecdsa-p521/end.fullchain"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm ECDSA-SHA-512: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/testserver.com-4",
+      "name": "testserver.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "testserver.com",
+          "issuerName": "ponytown RSA 2048 level 2 intermediate",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-2048-2",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/rsa-2048/end.cert"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.der"
+          },
+          {
+            "location": "test-ca/rsa-2048/end.fullchain"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-2048: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/testserver.com-5",
+      "name": "testserver.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "testserver.com",
+          "issuerName": "ponytown RSA 3072 level 2 intermediate",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-384",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-3072",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/rsa-3072/end.cert"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.der"
+          },
+          {
+            "location": "test-ca/rsa-3072/end.fullchain"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-384: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-384: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-3072: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/testserver.com-6",
+      "name": "testserver.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "testserver.com",
+          "issuerName": "ponytown RSA 4096 level 2 intermediate",
+          "notValidBefore": "1975-01-01T00:00:00Z",
+          "notValidAfter": "4096-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-512",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-4096-2",
+          "certificateFormat": "X.509",
+          "certificateExtension": "cert"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test-ca/rsa-4096/end.cert"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.der"
+          },
+          {
+            "location": "test-ca/rsa-4096/end.fullchain"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-512: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-512: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-4096: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/we1",
+      "name": "WE1",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "WE1",
+          "issuerName": "GTS Root R4",
+          "notValidBefore": "2023-12-13T09:00:00Z",
+          "notValidAfter": "2029-02-20T14:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa-sha-384",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-servo.1.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm ECDSA-SHA-384: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/wr2",
+      "name": "WR2",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "WR2",
+          "issuerName": "GTS Root R1",
+          "notValidBefore": "2023-12-13T09:00:00Z",
+          "notValidAfter": "2029-02-20T14:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-2048-2",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-google.1.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-2048: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/www.google.com",
+      "name": "www.google.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.google.com",
+          "issuerName": "WR2",
+          "notValidBefore": "2026-01-12T08:38:41Z",
+          "notValidAfter": "2026-04-06T08:38:40Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-google.0.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "needs-review"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Expired on 2026-04-06."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/www.washingtonpost.com",
+      "name": "www.washingtonpost.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.washingtonpost.com",
+          "issuerName": "Entrust OV TLS Issuing ECC CA 2",
+          "notValidBefore": "2025-09-05T00:00:00Z",
+          "notValidAfter": "2026-10-05T23:59:59Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa-sha-384",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/ecdsa",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-wapo.0.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "needs-review"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm ECDSA-SHA-384: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key ECDSA: Algorithm ECDSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Expired on 2026-10-05."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/x.com",
+      "name": "x.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "x.com",
+          "issuerName": "R13",
+          "notValidBefore": "2026-01-23T03:35:25Z",
+          "notValidAfter": "2026-04-23T03:35:24Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+          "subjectPublicKeyRef": "crypto/related-crypto-material/rsa-2048",
+          "certificateFormat": "X.509",
+          "certificateExtension": "der"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rustls-test/benches/data/cert-twitter.0.der"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcscan:detector",
+          "value": "cbomkit-theia"
+        },
+        {
+          "name": "pqcscan:source-kind",
+          "value": "file"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "weak"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcscan:risk",
+          "value": "needs-review"
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Key shorter than 2048 bits; below the minimum NIST allows (SP 800-131A)."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Signature algorithm RSA-PKCS1-1.5-SHA-256: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Public key RSA-2048: Algorithm RSA: Breakable by a large quantum computer (Shor's algorithm). NIST IR 8547 deprecates it after 2030 and disallows it after 2035."
+        },
+        {
+          "name": "pqcscan:risk-reason",
+          "value": "Expired on 2026-04-23."
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) for signatures"
+        },
+        {
+          "name": "pqcscan:replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "crypto/algorithm/ecdsa-sha-1",
+      "dependsOn": [
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/sha-1"
+      ]
+    },
+    {
+      "ref": "crypto/algorithm/ecdsa-sha-256",
+      "dependsOn": [
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/sha-256"
+      ]
+    },
+    {
+      "ref": "crypto/algorithm/ecdsa-sha-384",
+      "dependsOn": [
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/sha-384"
+      ]
+    },
+    {
+      "ref": "crypto/algorithm/ecdsa-sha-512",
+      "dependsOn": [
+        "crypto/algorithm/ecdsa",
+        "crypto/algorithm/sha-512"
+      ]
+    },
+    {
+      "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-1",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2",
+        "crypto/algorithm/sha-1"
+      ]
+    },
+    {
+      "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-256",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2",
+        "crypto/algorithm/sha-256"
+      ]
+    },
+    {
+      "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-384",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2",
+        "crypto/algorithm/sha-384"
+      ]
+    },
+    {
+      "ref": "crypto/algorithm/rsa-pkcs1-1.5-sha-512",
+      "dependsOn": [
+        "crypto/algorithm/rsa-2",
+        "crypto/algorithm/sha-512"
+      ]
+    }
+  ]
+}
