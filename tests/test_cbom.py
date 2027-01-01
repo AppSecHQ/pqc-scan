@@ -328,6 +328,24 @@ def test_a_rule_match_does_not_override_what_the_name_says_about_a_post_quantum_
     assert bom_errors(bom) == []
 
 
+def test_a_name_joins_the_asset_another_scanner_described_under_that_name():
+    derived = [
+        Derived("RSA", "algorithm", "pke", "src/tls.c", 40, DETECTOR_NAMES, None),  # listed first, still joined
+        Derived("RSA", "algorithm", "signature", "app.js", 3, DETECTOR_PQC, "javascript_pqc_signature", "signature"),
+        Derived("Ed448", "algorithm", "signature", "src/sig.c", 7, DETECTOR_NAMES, None),
+        Derived("Ed448", "algorithm", "signature", "src/sig.c", 9, DETECTOR_NAMES, None),
+    ]
+    bom, _ = build(derived=derived)
+    rsa = [c for c in bom["components"] if c["name"] == "RSA"]
+    assert len(rsa) == 1 and rsa[0]["cryptoProperties"]["algorithmProperties"]["primitive"] == "signature"
+    assert classify.props(rsa[0], classify.P_DETECTOR) == ["bearer-pqc-rules", "pqc-scan name search"]
+    assert [(o["location"], o["line"]) for o in rsa[0]["evidence"]["occurrences"]] == [("app.js", 3), ("src/tls.c", 40)]
+    # Nothing else names Ed448, so the name search's own entry stands, with both locations.
+    ed448 = by_name(bom, "Ed448")
+    assert classify.props(ed448, classify.P_DETECTOR) == ["pqc-scan name search"] and len(ed448["evidence"]["occurrences"]) == 2
+    assert bom_errors(bom) == []
+
+
 def test_code_level_keys_are_grouped_and_inherit_from_their_algorithm():
     cbomkit = [
         crypto_component("RSA-2048", "algorithm", {"primitive": "pke"}, [("src/A.java", 5)], ref="alg"),

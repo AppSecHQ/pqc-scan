@@ -197,6 +197,14 @@ scanners and writes only names from a fixed list, paths and line numbers. The sa
 which directories contain a hybrid KEM. Classical key exchange in a directory named for a hybrid scheme that
 also names a hybrid KEM is reported at low severity (`mark_hybrid` in `pqcscan/findings.py`).
 
+**Added 2027-01-01: classical names where nothing else reads.** Bearer's rules and CBOMkit cover seven languages
+between them, so a repository written in Rust or C (rustls, wolfSSL) had an inventory of its certificates and
+little else. In every language with no source scanner, the name search now also looks for the names of
+classical public-key algorithms, weak algorithms and the common symmetric ones. These are inventory entries
+marked "pqc-scan name search"; they never become PQC findings, because a name does not show use. The coverage
+table calls such a language "names only". A name found this way joins the asset another scanner reported under
+the same name, so the inventory has one RSA row, not two.
+
 Known gap: in JavaScript, TypeScript, PHP and Ruby, a hash or symmetric cipher that is neither quantum-vulnerable
 nor on Bearer's weak list (SHA-256, AES-GCM) is not inventoried. The coverage statement marks these languages
 "rule-derived only".
@@ -245,7 +253,7 @@ pqcscan/                # Python package, the engine and CLI
   target.py             # URL and form parsing, hardened clone
   pipeline.py           # triage, authorization, result posting
   scanners.py, scan.py  # scan stage: one adapter per tool, raw output
-  pqnames.py, tokens.py # name search for post-quantum algorithms (scan stage), and its output check (report stage)
+  pqnames.py, tokens.py # name search for algorithm names (scan stage), and its output check (report stage)
   findings.py           # validation of Bearer output against shipped rule metadata
   cbom/                 # derive.py, merge.py, classify.py, validate.py
   report.py, summary.py, render.py, sarif.py, sanitize.py   # report stage

@@ -1,10 +1,10 @@
 {
   "bomFormat" : "CycloneDX",
   "specVersion" : "1.6",
-  "serialNumber" : "urn:uuid:68837700-2b78-4c69-9b16-b6571396ade6",
+  "serialNumber" : "urn:uuid:3f029bb8-5a21-4b0a-99a8-eb210e611bb5",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-12-31T18:56:17Z",
+    "timestamp" : "2027-01-01T16:29:36Z",
     "tools" : {
       "services" : [
         {
@@ -19,7 +19,51 @@
   "components" : [
     {
       "type" : "cryptographic-asset",
-      "bom-ref" : "61bf0008-41dc-4222-9063-c116958a956e",
+      "bom-ref" : "887bc6a4-a20f-442b-98b4-86114bdb94cc",
+      "name" : "key@887bc6a4-a20f-442b-98b4-86114bdb94cc",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "java/src/main/java/demo/App.java",
+            "line" : 13,
+            "offset" : 37,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key",
+          "size" : 2048
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "eb8ac6cc-4bd4-4153-9ca5-b54553b2fbd7",
+      "name" : "secret-key@eb8ac6cc-4bd4-4153-9ca5-b54553b2fbd7",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "java/src/main/java/demo/App.java",
+            "line" : 23,
+            "offset" : 28,
+            "additionalContext" : "javax.crypto.KeyGenerator#getInstance(Ljava/lang/String;)Ljavax/crypto/KeyGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key",
+          "size" : 256
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "90306443-c594-43c5-aff4-177a4394101e",
       "name" : "SHA-256",
       "evidence" : {
         "occurrences" : [
@@ -45,29 +89,7 @@
     },
     {
       "type" : "cryptographic-asset",
-      "bom-ref" : "e833bfc8-b600-4d56-912e-3e30ab279772",
-      "name" : "key@e833bfc8-b600-4d56-912e-3e30ab279772",
-      "evidence" : {
-        "occurrences" : [
-          {
-            "location" : "java/src/main/java/demo/App.java",
-            "line" : 13,
-            "offset" : 37,
-            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
-          }
-        ]
-      },
-      "cryptoProperties" : {
-        "assetType" : "related-crypto-material",
-        "relatedCryptoMaterialProperties" : {
-          "type" : "secret-key",
-          "size" : 2048
-        }
-      }
-    },
-    {
-      "type" : "cryptographic-asset",
-      "bom-ref" : "36f083d8-9cd7-4bf4-8659-e11caf04df32",
+      "bom-ref" : "25be79c6-4164-4d16-9ba9-19ec635265c0",
       "name" : "RSA-2048",
       "evidence" : {
         "occurrences" : [
@@ -93,29 +115,7 @@
     },
     {
       "type" : "cryptographic-asset",
-      "bom-ref" : "4dc85f28-8ff7-4c77-90ff-49cee7e89377",
-      "name" : "secret-key@4dc85f28-8ff7-4c77-90ff-49cee7e89377",
-      "evidence" : {
-        "occurrences" : [
-          {
-            "location" : "java/src/main/java/demo/App.java",
-            "line" : 23,
-            "offset" : 28,
-            "additionalContext" : "javax.crypto.KeyGenerator#getInstance(Ljava/lang/String;)Ljavax/crypto/KeyGenerator;"
-          }
-        ]
-      },
-      "cryptoProperties" : {
-        "assetType" : "related-crypto-material",
-        "relatedCryptoMaterialProperties" : {
-          "type" : "secret-key",
-          "size" : 256
-        }
-      }
-    },
-    {
-      "type" : "cryptographic-asset",
-      "bom-ref" : "ab69d266-f0e7-4f2e-aab0-6e23c357465e",
+      "bom-ref" : "52073b73-4fba-40f6-84f2-ead91c1c1395",
       "name" : "AES-128-GCM",
       "evidence" : {
         "occurrences" : [
@@ -142,7 +142,7 @@
     },
     {
       "type" : "cryptographic-asset",
-      "bom-ref" : "412e76cf-30b5-4c4f-944a-33d69e0a3cfe",
+      "bom-ref" : "1f9b2637-0094-457d-953d-76f6313b79a0",
       "name" : "RSA-PKCS1-1.5-SHA-256",
       "evidence" : {
         "occurrences" : [
@@ -165,7 +165,7 @@
     },
     {
       "type" : "cryptographic-asset",
-      "bom-ref" : "bee78f45-1184-4df8-af19-832f069ba4aa",
+      "bom-ref" : "6ddc9e86-5026-4d18-a7b7-210a02eff051",
       "name" : "MD5",
       "evidence" : {
         "occurrences" : [
@@ -190,7 +190,7 @@
     },
     {
       "type" : "cryptographic-asset",
-      "bom-ref" : "0c64cfdf-8b98-470f-bc3d-b68fe047d0a9",
+      "bom-ref" : "702a01ff-01cc-4da3-8bd6-2b5257bbd853",
       "name" : "AES-256",
       "evidence" : {
         "occurrences" : [
@@ -216,8 +216,30 @@
     },
     {
       "type" : "cryptographic-asset",
-      "bom-ref" : "39e00e13-73a5-4141-8907-35f171ec7827",
-      "name" : "private-key@39e00e13-73a5-4141-8907-35f171ec7827",
+      "bom-ref" : "7efda5b1-cd4f-4f03-84a4-57fea0c92ea8",
+      "name" : "private-key@7efda5b1-cd4f-4f03-84a4-57fea0c92ea8",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "python/app.py",
+            "line" : 8,
+            "offset" : 18,
+            "additionalContext" : "generate_private_key"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "private-key",
+          "size" : 2048
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "df88cc43-ff01-4273-bc9a-bee95593859b",
+      "name" : "private-key@df88cc43-ff01-4273-bc9a-bee95593859b",
       "evidence" : {
         "occurrences" : [
           {
@@ -237,7 +259,7 @@
     },
     {
       "type" : "cryptographic-asset",
-      "bom-ref" : "6ab7bd6c-bf87-4a44-8366-1bbb28f4daf1",
+      "bom-ref" : "615a3e5b-0ea0-4a59-9b37-168641b5da5a",
       "name" : "RSA-2048",
       "evidence" : {
         "occurrences" : [
@@ -263,29 +285,7 @@
     },
     {
       "type" : "cryptographic-asset",
-      "bom-ref" : "f96c8c0b-349f-4513-af87-f70542833224",
-      "name" : "private-key@f96c8c0b-349f-4513-af87-f70542833224",
-      "evidence" : {
-        "occurrences" : [
-          {
-            "location" : "python/app.py",
-            "line" : 8,
-            "offset" : 18,
-            "additionalContext" : "generate_private_key"
-          }
-        ]
-      },
-      "cryptoProperties" : {
-        "assetType" : "related-crypto-material",
-        "relatedCryptoMaterialProperties" : {
-          "type" : "private-key",
-          "size" : 2048
-        }
-      }
-    },
-    {
-      "type" : "cryptographic-asset",
-      "bom-ref" : "cc1b44e3-6445-45de-a919-ef0058e95ea1",
+      "bom-ref" : "f41600af-8733-411a-ac5d-2413907b8368",
       "name" : "EC-secp256r1",
       "evidence" : {
         "occurrences" : [
@@ -311,7 +311,7 @@
     },
     {
       "type" : "cryptographic-asset",
-      "bom-ref" : "e7cf7f03-020d-44a3-840f-42c45444a4c9",
+      "bom-ref" : "3921b1c2-91bf-41ac-a58b-2bf919a079f9",
       "name" : "SHA-1",
       "evidence" : {
         "occurrences" : [
@@ -337,7 +337,7 @@
     },
     {
       "type" : "cryptographic-asset",
-      "bom-ref" : "9f614f00-97cc-43d9-bac5-ffabe317b961",
+      "bom-ref" : "d6c55aee-a3e6-4097-ab9b-bdb3baf8c419",
       "name" : "SHA-256",
       "evidence" : {
         "occurrences" : [
@@ -363,7 +363,7 @@
     },
     {
       "type" : "cryptographic-asset",
-      "bom-ref" : "7d1793f8-bf00-45db-b1ab-b9e04fba343c",
+      "bom-ref" : "6d5fc7ef-a012-4a7e-a570-902b5ae4196d",
       "name" : "RSA-2048",
       "evidence" : {
         "occurrences" : [
@@ -386,7 +386,7 @@
     },
     {
       "type" : "cryptographic-asset",
-      "bom-ref" : "c0f824b5-e454-4ba9-9925-26c379cc178d",
+      "bom-ref" : "0ad1913e-a6c3-4020-85e9-151d3303be65",
       "name" : "NATIVEPRNG",
       "evidence" : {
         "occurrences" : [
@@ -406,7 +406,7 @@
     },
     {
       "type" : "cryptographic-asset",
-      "bom-ref" : "110f7949-fce4-4fe2-bb7a-6df875ac4ad2",
+      "bom-ref" : "23c483c2-9bec-4664-add6-c6592d64af45",
       "name" : "ECDSA-secp256r1",
       "evidence" : {
         "occurrences" : [
@@ -429,39 +429,39 @@
   ],
   "dependencies" : [
     {
-      "ref" : "4dc85f28-8ff7-4c77-90ff-49cee7e89377",
+      "ref" : "eb8ac6cc-4bd4-4153-9ca5-b54553b2fbd7",
       "dependsOn" : [
-        "0c64cfdf-8b98-470f-bc3d-b68fe047d0a9"
+        "702a01ff-01cc-4da3-8bd6-2b5257bbd853"
       ]
     },
     {
-      "ref" : "e833bfc8-b600-4d56-912e-3e30ab279772",
+      "ref" : "887bc6a4-a20f-442b-98b4-86114bdb94cc",
       "dependsOn" : [
-        "36f083d8-9cd7-4bf4-8659-e11caf04df32"
+        "25be79c6-4164-4d16-9ba9-19ec635265c0"
       ]
     },
     {
-      "ref" : "412e76cf-30b5-4c4f-944a-33d69e0a3cfe",
+      "ref" : "1f9b2637-0094-457d-953d-76f6313b79a0",
       "dependsOn" : [
-        "61bf0008-41dc-4222-9063-c116958a956e"
+        "90306443-c594-43c5-aff4-177a4394101e"
       ]
     },
     {
-      "ref" : "39e00e13-73a5-4141-8907-35f171ec7827",
+      "ref" : "df88cc43-ff01-4273-bc9a-bee95593859b",
       "dependsOn" : [
-        "cc1b44e3-6445-45de-a919-ef0058e95ea1"
+        "f41600af-8733-411a-ac5d-2413907b8368"
       ]
     },
     {
-      "ref" : "f96c8c0b-349f-4513-af87-f70542833224",
+      "ref" : "7efda5b1-cd4f-4f03-84a4-57fea0c92ea8",
       "dependsOn" : [
-        "6ab7bd6c-bf87-4a44-8366-1bbb28f4daf1"
+        "615a3e5b-0ea0-4a59-9b37-168641b5da5a"
       ]
     },
     {
-      "ref" : "110f7949-fce4-4fe2-bb7a-6df875ac4ad2",
+      "ref" : "23c483c2-9bec-4664-add6-c6592d64af45",
       "dependsOn" : [
-        "c0f824b5-e454-4ba9-9925-26c379cc178d"
+        "0ad1913e-a6c3-4020-85e9-151d3303be65"
       ]
     }
   ]

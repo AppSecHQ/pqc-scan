@@ -55,7 +55,18 @@ def test_sample_app_report(tmp_path):
     # Post-quantum algorithms are in the inventory, found by name: ML-DSA in Rust, which no other scanner reads.
     assert by_asset["ML-DSA-65"] is None and by_asset["X25519MLKEM768"] is None
     found = {a["name"]: a for a in inventory["assets"] if "pqc-scan name search" in a["detectors"]}
-    assert set(found) == {"ML-KEM", "X25519MLKEM768", "ML-DSA-65"} and all(a["risk"] == ["post-quantum"] for a in found.values())
+    post_quantum = {name for name, a in found.items() if a["risk"] == ["post-quantum"]}
+    assert post_quantum == {"ML-KEM", "X25519MLKEM768", "ML-DSA-65"}
+    # In C and Rust, which no other scanner reads, classical algorithms are found by name too. One that another
+    # scanner also reported elsewhere is the same asset; Triple DES and Ed448 are in the C file only.
+    assert set(found) - post_quantum == {"RSA", "ECDH", "EC-secp256r1", "MD5", "3DES", "Ed448"}
+    assert set(found["MD5"]["detectors"]) == {"bearer-rules", "cbomkit", "pqc-scan name search"}
+    only = {a["name"] for a in inventory["assets"] if a["detectors"] == ["pqc-scan name search"]}
+    assert only == post_quantum | {"3DES", "Ed448"} and inventory["name_search_only"] == 5
+    assert (found["3DES"]["risk"], found["Ed448"]["risk"], found["Ed448"]["transition"]) == (["weak"], ["quantum-vulnerable"], "disallowed-after-2032")
+    assert any(h.startswith("Quantum-vulnerable algorithms are named in code the PQC rules cannot read: Ed448.") for h in summary["highlights"])
+    assert any("3DES" in h and "1 is known only by name" in h for h in summary["highlights"])
+    assert summary["pqc"]["total"] == 18  # a name is an inventory entry, never a finding
     assert any("Standardized post-quantum algorithms are named in the code" in h and "ML-DSA-65" in h for h in summary["highlights"])
     # The X25519 half of the hybrid in go/hybrid is not counted as exposed key exchange.
     assert any(h.startswith("2 places establish or encrypt keys") for h in summary["highlights"])
@@ -63,10 +74,10 @@ def test_sample_app_report(tmp_path):
     key_exchange = next(r for r in summary["pqc"]["by_family"] if r["family"] == "key_agreement")
     assert (key_exchange["count"], key_exchange["hybrid"]) == (3, 1)
 
-    # Coverage: the Rust file is counted and reported as not covered.
+    # Coverage: the Rust and C files are counted, and reported as read for names only.
     coverage = summary["coverage"]
-    rust = next(r for r in coverage["languages"] if r["name"] == "Rust")
-    assert rust["scanners"] == [] and 0 < coverage["pqc_rules_percent"] < 100
+    unread = {r["name"] for r in coverage["languages"] if r["scanners"] == []}
+    assert unread == {"Rust", "C"} and 0 < coverage["pqc_rules_percent"] < 100
 
     report = (out / "report.md").read_text()
     for heading in ("## Summary", "## Coverage", "## Cryptographic inventory", "## PQC findings", "## Where to start", "## Method and limits"):
@@ -77,7 +88,9 @@ def test_sample_app_report(tmp_path):
     assert "after 2030" not in report and "after 2035" not in report  # the dates NIST replaced on 30 December 2026
     assert "`go_pqc_key_agreement` · hybrid, low severity" in report and "| 3 (1 in hybrids, low) |" in report
     assert "1 of these is in hybrid key-exchange code" in report and "so it is listed at **low** severity" in report
-    assert "pqc-scan name search (post-quantum algorithm names, all languages) | completed" in report
+    assert "classical names where no other scanner reads) | completed" in report
+    assert "| **not covered** | **names only** |" in report and "In the other languages algorithms are found by name only" in report
+    assert "| `3DES` | block cipher |  | Classically weak or deprecated |" in report
     comment = (out / "comment.md").read_text()
     assert "| Disallowed after 2027 | 3 |" in comment
     # A closed request still leads to every other completed scan.

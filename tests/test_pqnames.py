@@ -64,6 +64,92 @@ def test_every_reportable_name_has_a_post_quantum_class_and_no_other():
         assert name in pqnames.NAMES and parts <= set(pqnames.NAMES)
 
 
+@pytest.mark.parametrize(
+    "line, names",
+    [
+        # C, as wolfSSL and OpenSSL write it.
+        ("ret = wc_RsaPublicEncrypt(in, inLen, out, outLen, &key, &rng);", ["RSA"]),
+        ("wc_DhGenerateKeyPair(&key, &rng, priv, &privSz, pub, &pubSz);", ["DH"]),
+        ("if (DH_generate_key(dh) != 1)", ["DH"]),
+        ("#define HAVE_FFDHE_2048", ["DH"]),
+        ("wc_DsaSign(hash, sig, &key, &rng);", ["DSA"]),
+        ('{ "ssh-dss", KEY_DSA },', ["DSA"]),
+        ("wc_Des3_CbcEncrypt(&des3, out, in, sz);", ["3DES"]),
+        ("return EVP_des_ede3_cbc();", ["3DES"]),
+        ("wc_Des_CbcEncrypt(&des, out, in, sz);", ["DES"]),
+        ("EC_KEY *key = EC_KEY_new_by_curve_name(NID_X9_62_prime256v1);", ["EC-secp256r1"]),
+        ("#include <openssl/md5.h>", ["MD5"]),
+        ('SSL_CTX_set_cipher_list(ctx, "ECDHE-RSA-AES256-GCM-SHA384");', ["RSA", "ECDH", "AES-256", "SHA-384"]),
+        ("case WC_HASH_TYPE_BLAKE2B:", ["BLAKE2"]),
+        ("ssl->encrypt.arc4 = NULL;", ["RC4"]),
+        # Rust.
+        ("use ed25519_dalek::{Signer, SigningKey};", ["Ed25519"]),
+        ("let cipher = ChaCha20Poly1305::new(&key);", ["ChaCha20-Poly1305"]),
+        ("let cipher = Aes256Gcm::new(&key);", ["AES-256"]),
+        ("type HmacSha256 = Hmac<Sha256>;", ["SHA-256", "HMAC"]),
+        ("let mac = HmacSha1::new_from_slice(key)?;", ["HMAC-SHA-1"]),  # deprecated, but not SHA-1 the broken hash
+        ("SignatureScheme::ECDSA_NISTP384_SHA384,", ["ECDSA", "EC-secp384r1", "SHA-384"]),
+        ("DHKEM_X448_HKDF_SHA512 => 0x0021,", ["X448", "SHA-512", "HKDF"]),
+        ("let rng = ChaCha20Rng::from_seed(seed);", ["ChaCha20"]),
+        ("let digest = sha3_256(data);", ["SHA-3"]),
+        ("Argon2id", ["Argon2"]),
+        ("let scheme = EdDSA;", ["EdDSA"]),
+        # The classical half of a hybrid's name is not an algorithm in use on its own, whichever pair it is.
+        ("x25519_mlkem768,", []),
+        ("MLKEM1024X448 => 0x11ef,", []),
+        ("WOLFSSL_P384_ML_KEM_768 = 12108,", []),
+        ("sntrup761_x25519", []),
+        ("kex = [x25519_mlkem768, X25519]", ["X25519"]),  # but named on its own, it is
+        # Post-quantum signatures are not DSA, and neither is "EccDsa".
+        ("MlDsaSign(key, msg)", []),
+        ("slh_dsa_sign(ctx)", []),
+        ("ecc_key* peerEccDsaKey;", []),
+        # Switched off, not used.
+        ("#define NO_MD4", []),
+        ("#if !defined(NO_RSA) && defined(HAVE_ECC)", []),
+        ("./configure --without-rsa --disable-des3", []),
+        # Ordinary words and identifiers.
+        ("int dw, dh; dh = h - old_h;", []),
+        ("struct dsa_switch *ds = dsa_port_to_switch(dp);", []),
+        ("le nombre des fichiers", []),
+        ('const char *description = des;', []),
+        ("ecc_error_correct(buf, len);", []),  # error-correcting code
+        ("aesthetic_score = 1;", []),
+        ("BCryptOpenAlgorithmProvider(&handle, alg, NULL, 0);", []),
+        ("md5sum \"$file\"", []),
+        ("let rng = rand_chacha::ChaCha8Rng::seed_from_u64(1);", []),
+    ],
+)
+def test_classical_names_in_a_line(line, names):
+    assert pqnames.classical_names_in(line) == names
+
+
+def test_every_classical_name_has_the_class_its_group_says():
+    policy = classify.load_policy()
+    expected = {
+        "quantum-vulnerable": "RSA DSA EdDSA Ed25519 Ed448 X25519 X448 ECDSA ECDH ECIES DH ElGamal EC-secp256r1 EC-secp384r1 EC-secp521r1 EC-secp256k1",
+        "weak": "DSA MD4 MD5 SHA-1 3DES DES RC4 Blowfish",
+        "needs-review": "AES-128 SHA-224 HMAC-SHA-1",
+        "no-known-issue": "AES AES-192 AES-256 SHA-256 SHA-384 SHA-512 SHA-3 ChaCha20 Poly1305 ChaCha20-Poly1305 HMAC HKDF PBKDF2 Argon2 BLAKE2 BLAKE3",
+    }
+    actual: dict[str, set[str]] = {}
+    for name in pqnames.CLASSICAL_NAMES:
+        for flag in policy.classify_name(name).flags:
+            actual.setdefault(flag, set()).add(name)
+    assert actual == {flag: set(names.split()) for flag, names in expected.items()}
+    assert not set(pqnames.CLASSICAL_NAMES) & set(pqnames.NAMES)
+    # Every name a pattern can produce is in the list the report stage accepts.
+    produced = {name for _, name in pqnames._CLASSICAL_TOKENS if isinstance(name, str)}
+    assert produced <= set(pqnames.CLASSICAL_NAMES)
+
+
+def test_classical_names_are_looked_for_only_where_no_other_scanner_reads():
+    assert {".c", ".h", ".cc", ".cpp", ".rs", ".cs", ".swift", ".kt"} <= pqnames.CLASSICAL_EXTENSIONS
+    assert not {".go", ".java", ".py", ".js", ".ts", ".php", ".rb"} & pqnames.CLASSICAL_EXTENSIONS
+    assert pqnames.reads_classical("src/tls/Handshake.CPP") and not pqnames.reads_classical("src/app.py")
+    assert not pqnames.reads_classical("nginx.conf") and not pqnames.reads_classical("sshd_config")
+
+
 def write(root, path, text):
     target = root / path
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -95,6 +181,40 @@ def test_scan_tree_reads_source_and_configuration_and_skips_the_rest(tmp_path):
         ("sig.rs", 1, "ML-DSA-65"),
         ("sshd_config", 1, "X25519MLKEM768"),
     ]  # fmt: skip
+
+
+def test_scan_tree_reads_classical_names_only_in_languages_nothing_else_reads(tmp_path):
+    src = tmp_path / "src"
+    write(src, "crypto/kex.c", "\n".join([
+        "/* Key exchange. Older builds used RSA key transport,",
+        "   and RC4 before that. */",
+        "#include <openssl/ecdh.h>",
+        "/* one line: DES */ int n = 0;",
+        'const char *accept = "*/*";',  # not the end of a comment, and not the start of one
+        "int agree(void) { return ECDH_compute_key(out, len, peer, key, NULL); }",
+        "    /*",
+        "     * MD5 is mentioned in this block only.",
+        "     */",
+        "int sign(void) { return ED25519_sign(sig, msg, len, key); }",
+    ]) + "\n")  # fmt: skip
+    write(src, "src/lib.rs", "use x25519_dalek::PublicKey;\nlet group = NamedGroup::X25519MLKEM768;\n")
+    # Languages another scanner reads: classical names there are that scanner's to report, with more than a name.
+    write(src, "app.py", "key = rsa.generate_private_key(65537, 2048)\n")
+    write(src, "main.go", "priv, _ := rsa.GenerateKey(rand.Reader, 2048)\n")
+    write(src, "nginx.conf", "ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384;\n")
+    # Tests, benchmarks and documentation under any of their usual names.
+    for skipped in ("docs/api.h", "doc/guide.c", "rustls-test/src/lib.rs", "openssl-tests/x.rs", "ci-bench/main.rs", "benches/b.rs", "benchmark/b.c", "src/tests.rs", "src/test.c"):
+        write(src, skipped, "RSA_generate_key_ex(rsa, 2048, e, NULL);\n")
+
+    result = pqnames.scan_tree(src)
+    assert [(h["path"], h["line"], h["name"]) for h in result["hits"]] == [
+        ("crypto/kex.c", 3, "ECDH"), ("crypto/kex.c", 6, "ECDH"), ("crypto/kex.c", 10, "Ed25519"),
+        ("src/lib.rs", 1, "X25519"), ("src/lib.rs", 2, "X25519MLKEM768"),
+    ]  # fmt: skip
+
+    # The report stage holds the same line: a classical name on a file another scanner reads is not accepted.
+    raw = {"hits": [{"path": "a.c", "line": 1, "name": "RSA"}, {"path": "a.py", "line": 1, "name": "RSA"}, {"path": "nginx.conf", "line": 1, "name": "RSA"}]}
+    assert pqnames.normalize(raw) == ([pqnames.NameHit("RSA", "a.c", 1)], 2)
 
 
 def test_scan_tree_stops_at_its_limits_and_says_so(tmp_path, monkeypatch):

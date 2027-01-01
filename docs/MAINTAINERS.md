@@ -81,10 +81,10 @@ tools now report something different for `tests/fixtures/sample-app`, the integr
 difference is intended, then update the expectations and re-record `tests/fixtures/sample-raw` from a
 `--keep-raw` run.
 
-## Post-quantum names and hybrids
+## Algorithm names and hybrids
 
-`pqcscan/pqnames.py` holds the list of post-quantum algorithm names the name search looks for, and which of
-them are hybrid KEMs.
+`pqcscan/pqnames.py` holds the names the name search looks for: post-quantum algorithms and hybrid KEMs, in
+every language, and classical algorithms, in the languages no other scanner reads.
 
 - To add a name, add a pattern to `_TOKENS` and the name to `NAMES` (and to `HYBRID_KEMS` if it combines a
   classical exchange with a post-quantum KEM), then add a line to `test_names_in_a_line` in
@@ -92,6 +92,16 @@ them are hybrid KEMs.
   the search reads every language, so `bike` and `falcon` on their own match ordinary code.
 - Every name needs a class in `crypto-risk.yml`. `test_every_reportable_name_has_a_post_quantum_class_and_no_other`
   fails if one is missing or comes out as quantum-vulnerable.
+- Classical names are in `_CLASSICAL_TOKENS` and `CLASSICAL_NAMES`, tested by `test_classical_names_in_a_line`.
+  Use the name `pqcscan/cbom/derive.py` uses for the same algorithm, so both ways of finding it give one asset.
+  A word that is also an ordinary identifier (`dh`, `dsa`, `des`, `ecc`) must not match on its own: require a
+  neighbouring word, as `_DH`, `_DSA` and `_DES` do, or leave it out. Add the ordinary use you are guarding
+  against to the test as a line that finds nothing.
+- The languages classical names are looked for in are the ones with no entry in `PQC_RULES_LANGUAGES` or
+  `CBOMKIT_LANGUAGES` (`pqcscan/config.py`). When a scanner gains a language, add it there and the name search
+  stops reporting classical names for it.
+- A new name must also pass the search's first filter, `_HINT` or `_CLASSICAL_HINT`: a line matching neither is
+  not looked at further. The tests call the search through the filter, so a missing hint fails them.
 - A key-exchange finding is lowered to low severity when it is part of a hybrid; the rule is `mark_hybrid` in
   `pqcscan/findings.py`. It needs a directory or file named `hybrid`, `xwing` or `composite` and a hybrid KEM
   named in that directory, or a hybrid KEM named on the matched line. The directory name alone is not enough,

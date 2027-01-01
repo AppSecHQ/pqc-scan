@@ -7,6 +7,7 @@ from collections import Counter
 
 from . import __version__
 from .cbom import classify
+from .cbom.derive import DETECTOR_NAMES
 from .findings import HYBRID, Finding, load_families, load_rules
 from .sanitize import clean_text
 
@@ -99,6 +100,11 @@ def _names(views: list[dict], limit: int = 6) -> str:
     return shown + (f" and {len(names) - limit} more" if len(names) > limit else "")
 
 
+def by_name_only(views: list[dict]) -> list[dict]:
+    """Assets no scanner reported except the name search: a name written in code, with no view of how it is used."""
+    return [v for v in views if v["detectors"] == [DETECTOR_NAMES]]
+
+
 def highlights(findings: list[Finding], views: list[dict], coverage: dict, scanners: list[dict]) -> list[str]:
     """The few statements a reader should see first, most urgent first."""
     families = load_families()
@@ -122,13 +128,23 @@ def highlights(findings: list[Finding], views: list[dict], coverage: dict, scann
             f"{_count(hybrid, 'location is', 'locations are')} the classical half of a hybrid key exchange with a "
             "post-quantum KEM. NIST keeps allowing that, so they are listed at low severity."
         )
+    named = [v for v in by_name_only(views) if classify.QUANTUM_VULNERABLE in v["risk"]]
+    if named:
+        out.append(
+            f"Quantum-vulnerable algorithms are named in code the PQC rules cannot read: {_names(named)}. "
+            "They are in the inventory. A name raises no finding, because the search cannot see how it is used."
+        )
     pins = [(fam, by_family[fam]) for fam in ("tls_max_version", "tls_classical_groups", "ssh_classical_kex") if by_family.get(fam)]
     if pins:
         parts = ", ".join(f"{families[fam]['title']} ({n})" for fam, n in pins)
         out.append(f"TLS or SSH is pinned to classical settings in {_count(sum(n for _, n in pins), 'place', 'places')}: {parts}. These are usually the cheapest fixes.")
     weak = [v for v in views if "weak" in v["risk"]]
     if weak:
-        out.append(f"{_count(len(weak), 'asset is', 'assets are')} classically weak or deprecated today: {_names(weak)}.")
+        text = f"{_count(len(weak), 'asset is', 'assets are')} classically weak or deprecated today: {_names(weak)}."
+        mentions = len(by_name_only(weak))
+        if mentions:
+            text += f" {_count(mentions, 'is', 'are')} known only by name, which can be a protocol constant and not a use; check before acting."
+        out.append(text)
     soon = [v for v in views if v["transition"] == "disallowed-after-2027"]
     if soon:
         out.append(
@@ -161,7 +177,7 @@ def highlights(findings: list[Finding], views: list[dict], coverage: dict, scann
         )
     if not findings and not views and not failed:
         out.append("No cryptography was detected in the code the scanners could read.")
-    return out[:8]
+    return out[:10]
 
 
 def build(
@@ -212,6 +228,8 @@ def build(
             "by_transition": {tier: by_transition[tier] for tier in policy.tier_order if by_transition[tier]},
             "transition_source": policy.transition_source,
             "risk_policy_version": policy.version,
+            # Assets known only from the name search: where a name is written, not how the algorithm is used.
+            "name_search_only": len(by_name_only(views)),
             "merge": cbom_stats,
             "assets": [
                 {

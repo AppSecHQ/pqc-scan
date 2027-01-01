@@ -14,7 +14,7 @@ import re
 from dataclasses import dataclass
 
 from ..findings import Finding, WeakHit
-from ..pqnames import NAMES, NameHit
+from ..pqnames import ALL_NAMES, NameHit
 from ..tokens import tok as _tok
 from ..tokens import variants as _variants
 
@@ -207,8 +207,8 @@ def from_finding(finding: Finding) -> list[Derived]:
 
 
 def from_name_hit(hit: NameHit) -> Derived:
-    """A post-quantum algorithm whose name the name search found in a file."""
-    return Derived(hit.name, "algorithm", NAMES[hit.name], hit.path, hit.line, DETECTOR_NAMES, None)
+    """An algorithm whose name the name search found in a file."""
+    return Derived(hit.name, "algorithm", ALL_NAMES[hit.name], hit.path, hit.line, DETECTOR_NAMES, None)
 
 
 def from_weak_hit(hit: WeakHit) -> list[Derived]:

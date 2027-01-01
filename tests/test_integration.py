@@ -86,7 +86,7 @@ def test_cbom_is_valid_and_merges_all_three_sources(report):
         detectors[key] = {p["value"] for p in component["properties"] if p["name"] == "pqcscan:detector"}
     assert detectors[("RSA-2048", "algorithm")] >= {"cbomkit", "bearer-pqc-rules"}
     assert detectors[("MD5", "algorithm")] >= {"cbomkit", "bearer-rules"}  # Java, Python, Go via CBOMkit; the rest via rules
-    assert detectors[("ECDH", "algorithm")] == {"bearer-pqc-rules"}  # JavaScript: only a rule match can see it
+    assert detectors[("ECDH", "algorithm")] == {"bearer-pqc-rules", "pqc-scan name search"}  # JavaScript by rule, C by name
     assert detectors[("pqc-scan-test-fixture.invalid", "certificate")] == {"cbomkit-theia"}
     assert detectors[("RSA-2048", "related-crypto-material")] == {"cbomkit-theia"}  # the key file
     assert detectors[("TLSv1.2", "protocol")] == {"bearer-pqc-rules"}
@@ -96,9 +96,15 @@ def test_post_quantum_names_are_found_and_the_hybrid_is_not_reported_as_high(rep
     """The name search runs in the container too: it reads Rust, which no other scanner does."""
     cbom = load(report, "cbom.cdx.json")
     found = {c["name"]: c for c in cbom["components"] if any(p["value"] == "pqc-scan name search" for p in c["properties"])}
-    assert set(found) == {"ML-KEM", "X25519MLKEM768", "ML-DSA-65"}
+    risk = {name: {p["value"] for p in c["properties"] if p["name"] == "pqcscan:risk"} for name, c in found.items()}
+    assert {name for name, flags in risk.items() if flags == {"post-quantum"}} == {"ML-KEM", "X25519MLKEM768", "ML-DSA-65"}
     assert [o["location"] for o in found["ML-DSA-65"]["evidence"]["occurrences"]] == ["rust/main.rs", "rust/main.rs"]
-    assert all({p["value"] for p in c["properties"] if p["name"] == "pqcscan:risk"} == {"post-quantum"} for c in found.values())
+    # Classical names, in the two languages nothing else reads.
+    assert set(found) - {"ML-KEM", "X25519MLKEM768", "ML-DSA-65"} == {"RSA", "ECDH", "EC-secp256r1", "MD5", "3DES", "Ed448"}
+    assert [(o["location"], o["line"]) for o in found["3DES"]["evidence"]["occurrences"]] == [("c/legacy.c", 21)]
+    assert (risk["3DES"], risk["Ed448"]) == ({"weak"}, {"quantum-vulnerable"})
+    assert "c/legacy.c" in {o["location"] for o in found["ECDH"]["evidence"]["occurrences"]}
+    assert "RC4" not in {c["name"] for c in cbom["components"]}  # named only in a comment and in "#define NO_RC4"
 
     findings = {(f["path"], f["line"]): f for f in load(report, "pqc-findings.json")["findings"]}
     exchange = findings[("go/hybrid/kex.go", 16)]
@@ -114,8 +120,9 @@ def test_key_material_is_never_extracted(report):
 
 def test_coverage_statement_names_what_was_not_read(report):
     coverage = load(report, "summary.json")["coverage"]
-    assert next(r for r in coverage["languages"] if r["name"] == "Rust")["scanners"] == []
-    assert "| Rust |" in (report / "report.md").read_text()
+    assert {r["name"] for r in coverage["languages"] if r["scanners"] == []} == {"Rust", "C"}
+    text = (report / "report.md").read_text()
+    assert "| Rust | 9.3% | **not covered** | **names only** |" in text and "| C | 17.8% | **not covered** | **names only** |" in text
 
 
 def test_recorded_fixture_is_current(report):

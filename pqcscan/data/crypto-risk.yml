@@ -93,6 +93,7 @@ rules:
       - 'SECP256R1-?MLKEM-?768'
       - 'SECP384R1-?MLKEM-?1024'
       - 'MLKEM768-?X25519'
+      - 'MLKEM1024-?X448'
       - 'X-?WING'
     quantum_levels:
       "ML-?KEM-?512": 1
@@ -256,7 +257,7 @@ rules:
       - 'GMAC'
       - 'KMAC\d*'
       - 'POLY1305'
-      - 'X?CHACHA20[A-Z0-9-]*'
+      - 'X?CHA ?CHA ?20[A-Z0-9-]*'
       - 'HKDF[A-Z0-9-]*'
       - 'PBKDF2[A-Z0-9-]*'
       - 'ARGON2[A-Z0-9]*'

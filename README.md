@@ -71,6 +71,12 @@ Post-quantum algorithms are found by name. pqc-scan reads source and configurati
 names such as `ML-KEM-768`, `mldsa65` or `X25519MLKEM768`, leaving out comments, tests and vendored code. That
 shows where a name is written, not how the algorithm is used.
 
+In languages no other scanner reads (C, C++, Rust, C#, Swift, Kotlin and others), classical algorithms are found
+the same way: `RSA`, `ECDSA`, `X25519`, `SHA-1`, `AES` and about forty more names. The report marks those
+languages "names only". A name is an inventory entry, never a finding, because a constant for a protocol value
+looks the same to the search as a call. Ambiguous words such as `dh`, `dsa` and `des` count only next to a word
+that makes them cryptography (`DH_generate_key`, `DsaSign`, `DES_CBC`), and `NO_MD4` is read as switched off.
+
 Classical key exchange that is one half of a hybrid with a post-quantum KEM is reported at low severity, not
 high, because NIST keeps allowing it. pqc-scan decides this from names: the line names a hybrid KEM, or the file
 is in a directory or file called `hybrid`, `xwing` or `composite` and code in that directory names one. The
@@ -93,7 +99,8 @@ table ships with the policy (`pqcscan/data/nist-crypto-status.csv`), and the tes
 ### Coverage
 
 Every report states which languages the repository is written in and which of them the scanners read. A short
-findings list on a repository that is mostly Rust or C means the scanners could not read it, not that it is clean.
+findings list on a repository that is mostly Rust or C means the rules could not read it, not that it is clean:
+for those languages the report has an inventory of the algorithms named in the code, and no findings.
 
 | Scanner | Reads | Contributes |
 |---|---|---|
@@ -101,6 +108,7 @@ findings list on a repository that is mostly Rust or C means the scanners could 
 | CBOMkit sonar-cryptography | Java, Python, Go | Source-level inventory with parameters (key size, mode, padding) |
 | CBOMkit-theia | Any repository | Certificates, key files, OpenSSL and `java.security` configuration |
 | Bearer CLI weak-cryptography rules | Same languages as Bearer | Classically weak algorithms, as inventory entries |
+| pqc-scan name search | Every language, and configuration files | Post-quantum algorithms by name; classical algorithms by name in languages none of the above reads |
 
 ## Run it on your own code
 

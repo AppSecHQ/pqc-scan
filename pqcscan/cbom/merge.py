@@ -16,7 +16,7 @@ from .. import __version__
 from ..config import LIMITS, Limits
 from ..sanitize import clean_text, safe_rel_path, strip_prefix, to_int
 from . import classify
-from .derive import Derived
+from .derive import DETECTOR_NAMES, Derived
 from .validate import bom_errors, component_valid
 
 ASSET_TYPES = ("algorithm", "protocol", "related-crypto-material", "certificate")
@@ -185,7 +185,8 @@ class _Merger:
             occ for entry in self.entries.values()
             if entry["crypto"]["assetType"] in ("algorithm", "protocol") for occ in entry["occurrences"]
         }  # fmt: skip
-        for item in sorted(derived, key=lambda d: (d.name, d.path, d.line, d.rule_id or "")):
+        # Names last: by then every asset a scanner described with more than a name exists to be joined.
+        for item in sorted(derived, key=lambda d: (d.detector == DETECTOR_NAMES, d.name, d.path, d.line, d.rule_id or "")):
             if (item.path, item.line) in covered:
                 # A source-level CBOM tool already described this line, in more detail than a rule match can.
                 self.stats["derived_skipped"] += 1
@@ -200,12 +201,25 @@ class _Merger:
                 if item.mode:
                     algorithm["mode"] = item.mode
                 crypto = {"assetType": "algorithm", "algorithmProperties": algorithm}
-            entry = self._entry(self.policy.canonical(item.name), crypto, "code")
+            name = self.policy.canonical(item.name)
+            entry = (self._same_name(name, crypto) if item.detector == DETECTOR_NAMES else None) or self._entry(name, crypto, "code")
             entry["occurrences"].add((item.path, item.line))
             entry["detectors"].add(item.detector)
             if item.rule_id:
                 (entry["pqc_rules"] if item.family else entry["weak_rules"]).add(item.rule_id)
             self.stats["derived_added"] += 1
+
+    def _same_name(self, name: str, crypto: dict) -> dict | None:
+        """An algorithm already in the inventory under this name, whatever its primitive.
+
+        The name search knows a name and nothing else. Whether the RSA it saw signs or encrypts is a guess, so
+        its locations join the asset another scanner described, and do not start a second row with the same name.
+        """
+        wanted = self._key(name, crypto, "code")
+        if wanted in self.entries:
+            return self.entries[wanted]
+        same = sorted(key for key in self.entries if key[:2] == wanted[:2])
+        return self.entries[same[0]] if same else None
 
     # -- output ----------------------------------------------------------------------------------------------
 

@@ -69,7 +69,7 @@ immediately.
 - pqc-scan's own name search (`pqcscan/pqnames.py`) reads the target's files in the same container. It runs
   fixed patterns over capped lines and files, follows no symlinks, and writes only names from a fixed list,
   relative paths and line numbers. The report stage checks that output like any other scanner's and accepts
-  no name outside the list.
+  no name outside the list, and no classical name on a file in a language another scanner reads.
 - The image contains no `git`. Bearer asks git whether the directory is a repository; a stub answers no. A
   directory can be laid out so that real git executes commands from its configuration, so real git never runs
   inside a target.

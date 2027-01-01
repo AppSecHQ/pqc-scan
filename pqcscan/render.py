@@ -23,7 +23,7 @@ _SCANNER_LABELS = {
     "bearer-weak": "Bearer CLI weak-cryptography rules (inventory input)",
     "cbomkit": "CBOMkit sonar-cryptography (source inventory: Java, Python, Go)",
     "theia": "CBOMkit-theia (certificates, key files, configuration)",
-    "pq-names": "pqc-scan name search (post-quantum algorithm names, all languages)",
+    "pq-names": "pqc-scan name search (post-quantum names in every language, classical names where no other scanner reads)",
 }
 _STATUS_LABELS = {"ok": "completed", "skipped": "not needed", "failed": "FAILED", "timeout": "TIMED OUT", "missing": "DID NOT RUN"}
 
@@ -100,15 +100,24 @@ def _coverage_section(summary: dict, short: bool = False) -> list[str]:
     if not coverage["languages"]:
         lines += ["No source code in a recognised programming language was found.", ""]
     else:
-        lines.append(
+        named = any(s["name"] == "pq-names" and s["status"] == "ok" for s in summary["scanners"])
+        unread = "**names only**" if named else "**not covered**"
+        lead = (
             f"The PQC rules read **{coverage['pqc_rules_percent']}%** of this repository's code; the source-level "
-            f"inventory scanner reads **{coverage['cbomkit_percent']}%**. Code in other languages was not analysed."
+            f"inventory scanner reads **{coverage['cbomkit_percent']}%**."
         )
+        if any(not row["scanners"] for row in coverage["languages"]):
+            lead += (
+                " In the other languages algorithms are found by name only: they are listed in the inventory and raise no findings."
+                if named
+                else " Code in other languages was not analysed."
+            )
+        lines.append(lead)
         lines += ["", "| Language | Share of code | PQC findings | Source inventory |", "|---|---:|---|---|"]
         rows = coverage["languages"] if not short else coverage["languages"][:6]
         for row in rows:
             pqc = "scanned" if "bearer-pqc-rules" in row["scanners"] else "**not covered**"
-            inv = "scanned" if "cbomkit" in row["scanners"] else ("rule-derived only" if "bearer-pqc-rules" in row["scanners"] else "**not covered**")
+            inv = "scanned" if "cbomkit" in row["scanners"] else ("rule-derived only" if "bearer-pqc-rules" in row["scanners"] else unread)
             lines.append(f"| {md_text(row['name'])} | {row['percent']}% | {pqc} | {inv} |")
         if short and len(coverage["languages"]) > len(rows):
             lines.append(f"| {len(coverage['languages']) - len(rows)} more | | | |")
@@ -125,6 +134,8 @@ def _coverage_section(summary: dict, short: bool = False) -> list[str]:
             "- Bearer skips files it recognises as tests. Certificates and key files are reported wherever they are, including test fixtures.",
             "- \"Rule-derived only\" means the inventory for that language comes from Bearer rule matches, which name the "
             "algorithm family but not parameters such as key size or mode.",
+            "- \"Names only\" means the inventory for that language comes from pqc-scan's search for algorithm names. "
+            "It shows where a name is written, not how the algorithm is used or with what key size.",
             "- The names of post-quantum algorithms are looked for in every language listed, and in configuration files.",
             "",
         ]  # fmt: skip
@@ -258,11 +269,13 @@ _METHOD = [
     "in the inventory, because the other scanners read those files.",
     "- **The inventory** merges [CBOMkit](https://github.com/cbomkit) sonar-cryptography (Java, Python, Go source), "
     "CBOMkit-theia (certificates, key files, OpenSSL and `java.security` configuration), entries derived from "
-    "Bearer rule matches, and pqc-scan's own search for the names of post-quantum algorithms. The \"Found by\" "
-    "column says which.",
-    "- **Post-quantum algorithms are found by name.** The name search reads source and configuration files in "
-    "any language for names such as `ML-KEM-768` or `X25519MLKEM768`, leaving out comments, tests and vendored "
-    "code. It shows that the name is written there, not how the algorithm is used.",
+    "Bearer rule matches, and pqc-scan's own search for algorithm names. The \"Found by\" column says which.",
+    "- **The name search.** It reads source and configuration files in any language for the names of "
+    "post-quantum algorithms, such as `ML-KEM-768` or `X25519MLKEM768`. In languages no other scanner reads "
+    "(C, C++, Rust, C#, Swift, Kotlin and others) it also looks for the names of classical algorithms, such as "
+    "`RSA`, `ECDSA`, `SHA-1` and `AES`. Comments, tests, benchmarks, documentation and vendored code are left "
+    "out. It shows that a name is written there, not how the algorithm is used: a constant for a protocol value "
+    "counts the same as a call. Names found this way are inventory entries, never PQC findings.",
     "- **Hybrid key exchange.** A key-exchange finding is lowered to low severity when its line names a hybrid "
     "KEM, or when its file is in a directory or file named `hybrid`, `xwing` or `composite` and code in that "
     "directory names a hybrid KEM. This is a judgement from names, so check the marked locations.",
